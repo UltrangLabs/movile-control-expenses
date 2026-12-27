@@ -232,9 +232,9 @@ export function DashboardView() {
                                         <span className="flex-1 text-xs text-white truncate">{acc.name}</span>
                                         <span
                                             className="text-xs font-semibold"
-                                            style={{ color: acc.balance >= 0 ? "#39b8a2" : "#ef4444" }}
+                                            style={{ color: acc.initialBalance >= 0 ? "#39b8a2" : "#ef4444" }}
                                         >
-                                            {currencyFormatHelper(acc.balance)}
+                                            {currencyFormatHelper(acc.initialBalance)}
                                         </span>
                                     </div>
                                 );

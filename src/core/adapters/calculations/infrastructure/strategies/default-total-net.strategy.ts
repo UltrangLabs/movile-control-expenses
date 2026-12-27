@@ -4,6 +4,6 @@ import type { AccountEntity } from "src/features/accounts/core/domain/entities/a
 
 export class DefaultTotalNetStrategy implements TotalNetStrategy {
     public calculateTotalNet(accounts: AccountEntity[]): number {
-        return accounts.reduce((accumulatedBalance, account) => accumulatedBalance + account.balance, 0);
+        return accounts.reduce((accumulatedBalance, account) => accumulatedBalance + account.initialBalance, 0);
     }
 }

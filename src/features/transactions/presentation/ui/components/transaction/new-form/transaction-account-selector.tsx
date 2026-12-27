@@ -27,9 +27,9 @@ export function TransactionAccountSelector() {
                             <p className="font-semibold text-white">{currentAccount?.name}</p>
                             <p
                                 className="text-xs"
-                                style={{ color: currentAccount && currentAccount.balance >= 0 ? "#39b8a2" : "#ef4444" }}
+                                style={{ color: currentAccount && currentAccount.initialBalance >= 0 ? "#39b8a2" : "#ef4444" }}
                             >
-                                {currentAccount ? currencyFormatHelper(currentAccount.balance) : "—"}
+                                {currentAccount ? currencyFormatHelper(currentAccount.initialBalance) : "—"}
                             </p>
                         </div>
                     </div>
@@ -57,8 +57,8 @@ export function TransactionAccountSelector() {
                                     {acc.icon}
                                 </span>
                                 <span className="flex-1 text-left text-white font-medium">{acc.name}</span>
-                                <span style={{ color: acc.balance >= 0 ? "#39b8a2" : "#ef4444" }}>
-                                    {currencyFormatHelper(acc.balance)}
+                                <span style={{ color: acc.initialBalance >= 0 ? "#39b8a2" : "#ef4444" }}>
+                                    {currencyFormatHelper(acc.initialBalance)}
                                 </span>
                             </button>
                         ))}

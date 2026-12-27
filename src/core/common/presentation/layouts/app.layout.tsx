@@ -11,12 +11,14 @@ import { NotificationToast } from "src/shared/ui/components/notification-toast";
 import { SideNav } from "src/shared/ui/components/side-nav";
 import { TopHeader } from "src/shared/ui/components/top-header";
 
+import { useAccountPanel } from "src/features/accounts/presentation/hooks/logic/accounts/use-account-panel.hook";
 import { useGetAccounts } from "src/features/accounts/presentation/hooks/use-cases/accounts/get-accounts.hook";
 import { useGetBudget } from "src/features/transactions/presentation/hooks/use-cases/budget/get-budget.hook";
 import { useGetTransactions } from "src/features/transactions/presentation/hooks/use-cases/transactions/get-transactions.hook";
 
 export const AppLayout = (): ReactElement => {
     const { pathname } = useLocation();
+    const { handleCreateOpen } = useAccountPanel();
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
     // The views read these same queries from the cache, so they only mount once the data is ready
@@ -27,7 +29,10 @@ export const AppLayout = (): ReactElement => {
     const pageTitle = APP_ROUTES.find((route) => matchPath(route.path, pathname))?.title ?? "";
 
     const handleOnSidebarClose = (): void => setIsSidebarOpen(false);
-    const handleOnAddAccount = (): void => setIsSidebarOpen(false);
+    const handleOnAddAccount = (): void => {
+        setIsSidebarOpen(false);
+        handleCreateOpen();
+    };
     const handleOnMenuOpen = (): void => setIsSidebarOpen(true);
 
     if (isLoadingAccounts || isLoadingTransactions || isLoadingBudget) {

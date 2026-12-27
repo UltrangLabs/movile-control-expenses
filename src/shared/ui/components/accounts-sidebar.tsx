@@ -8,6 +8,8 @@ import { ICON_SIZES, THEME_BORDERS, THEME_COLORS } from "src/shared/constants/th
 
 import type { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
 
+import { ACCOUNT_TYPE_LABELS } from "src/features/accounts/presentation/constants/account-type-labels.constant";
+
 interface AccountsSidebarProps {
     accounts: AccountEntity[];
     isOpen: boolean;
@@ -31,6 +33,7 @@ export const AccountsSidebar = (props: AccountsSidebarProps): ReactElement => {
                 role="dialog"
                 aria-modal="true"
                 aria-label="Mis cuentas"
+                inert={!isOpen}
                 className={[
                     "fixed top-0 left-0 z-50 h-full w-80 max-w-[85vw] flex flex-col",
                     isOpen ? "animate-slide-in-left" : "pointer-events-none opacity-0 -translate-x-full",
@@ -87,7 +90,6 @@ export const AccountsSidebar = (props: AccountsSidebarProps): ReactElement => {
                         className="text-2xl font-bold"
                         style={{ color: totalNet >= 0 ? THEME_COLORS.primaryLight : THEME_COLORS.danger }}
                     >
-                        {totalNet < 0 ? "-" : ""}
                         {currencyFormatHelper(totalNet)}
                     </p>
                     <p className="text-xs mt-1" style={{ color: THEME_COLORS.muted }}>
@@ -104,7 +106,7 @@ interface AccountCardProps {
 }
 
 const AccountCard = ({ account }: AccountCardProps): ReactElement => {
-    const isNegative = account.balance < 0;
+    const isNegative = account.initialBalance < 0;
 
     return (
         <div
@@ -124,7 +126,7 @@ const AccountCard = ({ account }: AccountCardProps): ReactElement => {
             <div className="flex-1 min-w-0">
                 <p className="font-semibold text-sm text-white truncate">{account.name}</p>
                 <p className="text-xs" style={{ color: THEME_COLORS.muted }}>
-                    Cuenta
+                    {ACCOUNT_TYPE_LABELS[account.type]}
                 </p>
             </div>
 
@@ -133,8 +135,7 @@ const AccountCard = ({ account }: AccountCardProps): ReactElement => {
                 className="text-sm font-bold flex-shrink-0"
                 style={{ color: isNegative ? THEME_COLORS.danger : THEME_COLORS.primaryLight }}
             >
-                {isNegative ? "-" : "+"}
-                {currencyFormatHelper(account.balance)}
+                {currencyFormatHelper(account.initialBalance)}
             </p>
         </div>
     );

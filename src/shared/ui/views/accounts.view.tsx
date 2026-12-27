@@ -9,15 +9,12 @@ import {
 } from "src/core/adapters/calculations/di/calculations.dependencies";
 import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 
-import type { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
-import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
+import { useGetAccounts } from "src/features/accounts/presentation/hooks/use-cases/accounts/get-accounts.hook";
+import { useGetTransactions } from "src/features/transactions/presentation/hooks/use-cases/transactions/get-transactions.hook";
 
-interface AccountsViewProps {
-    accounts: AccountEntity[];
-    transactions: TransactionEntity[];
-}
-
-export function AccountsView({ accounts, transactions }: AccountsViewProps) {
+export function AccountsView() {
+    const { data: accounts = [] } = useGetAccounts();
+    const { data: transactions = [] } = useGetTransactions();
     const totalNet = calculateTotalNet(accounts);
     const totalIn = calculateMonthlyIncome(transactions);
     const totalOut = calculateMonthlyExpenses(transactions);

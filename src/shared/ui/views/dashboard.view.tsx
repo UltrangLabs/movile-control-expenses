@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowDownRight, ChevronDown, Eye, EyeOff, Wallet } from "lucide-react";
 
 import {
@@ -8,13 +8,13 @@ import {
     calculateTotalNet,
 } from "src/core/adapters/calculations/di/calculations.dependencies";
 import { currencyFormatHelper, dateFormatHelper, timeFormatHelper } from "src/core/adapters/format/di/format.dependencies";
+import { APP_PATHS } from "src/core/common/presentation/routes/routes";
 
 import { ProgressRing } from "src/shared/ui/components/progress-ring";
 
-import type { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
-import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
-
+import { useGetAccounts } from "src/features/accounts/presentation/hooks/use-cases/accounts/get-accounts.hook";
 import { useGetCategories } from "src/features/transactions/presentation/hooks/use-cases/categories/get-categories.hook";
+import { useGetTransactions } from "src/features/transactions/presentation/hooks/use-cases/transactions/get-transactions.hook";
 import { NewTransactionView } from "src/features/transactions/presentation/ui/views/transaction/new-transaction.view";
 
 const MONTHLY_BUDGET = 2000;
@@ -25,14 +25,10 @@ const PROGRESS_RING_STROKE_WIDTH = 14;
 
 const FALLBACK_CATEGORY = { icon: "📦", color: "#6b7280" };
 
-interface DashboardViewProps {
-    readonly accounts: AccountEntity[];
-    readonly transactions: TransactionEntity[];
-    readonly onViewAllExpenses: () => void;
-}
-
-export function DashboardView(props: DashboardViewProps) {
-    const { accounts, transactions, onViewAllExpenses } = props;
+export function DashboardView() {
+    const navigate = useNavigate();
+    const { data: accounts = [] } = useGetAccounts();
+    const { data: transactions = [] } = useGetTransactions();
 
     const [isBalanceVisible, setIsBalanceVisible] = useState<boolean>(true);
     const [searchParams, setSearchParams] = useSearchParams();
@@ -57,7 +53,7 @@ export function DashboardView(props: DashboardViewProps) {
     };
 
     const handleViewAllExpensesClick = () => {
-        onViewAllExpenses();
+        navigate(APP_PATHS.TRANSACTIONS);
     };
 
     const isShowForm = searchParams.get("action") === "new";

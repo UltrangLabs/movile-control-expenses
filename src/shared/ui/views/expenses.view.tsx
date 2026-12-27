@@ -5,20 +5,16 @@ import { useSearchParams } from "react-router-dom";
 
 import { currencyFormatHelper, dateFormatHelper, timeFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 
-import type { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
-import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
-
+import { useGetAccounts } from "src/features/accounts/presentation/hooks/use-cases/accounts/get-accounts.hook";
 import { useGetCategories } from "src/features/transactions/presentation/hooks/use-cases/categories/get-categories.hook";
+import { useGetTransactions } from "src/features/transactions/presentation/hooks/use-cases/transactions/get-transactions.hook";
 import { NewTransactionView } from "src/features/transactions/presentation/ui/views/transaction/new-transaction.view";
-
-interface ExpensesViewProps {
-    readonly accounts: AccountEntity[];
-    readonly transactions: TransactionEntity[];
-}
 
 type Filter = "all" | "expense" | "income";
 
-export function ExpensesView({ accounts, transactions }: ExpensesViewProps) {
+export function ExpensesView() {
+    const { data: accounts = [] } = useGetAccounts();
+    const { data: transactions = [] } = useGetTransactions();
     //TODO: quitar el filtro en la vista y delegar esa logica al caso de uso (datasource)
     const { data: categories = [] } = useGetCategories();
     const [filter, setFilter] = useState<Filter>("all");

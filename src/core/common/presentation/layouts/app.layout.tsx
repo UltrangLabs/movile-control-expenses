@@ -2,10 +2,12 @@ import type { ReactElement } from "react";
 import { useState } from "react";
 import { matchPath, Outlet, useLocation } from "react-router-dom";
 
+import { monthFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 import { APP_ROUTES } from "src/core/common/presentation/routes/routes";
 
 import { AccountsSidebar } from "src/shared/ui/components/accounts-sidebar";
 import { BottomNav } from "src/shared/ui/components/bottom-nav";
+import { NotificationToast } from "src/shared/ui/components/notification-toast";
 import { SideNav } from "src/shared/ui/components/side-nav";
 import { TopHeader } from "src/shared/ui/components/top-header";
 
@@ -38,6 +40,8 @@ export const AppLayout = (): ReactElement => {
 
     return (
         <div className="flex h-screen overflow-hidden bg-background">
+            <NotificationToast />
+
             {/* ── Persistent left sidebar on md+ ── */}
             <SideNav accounts={accounts} />
 
@@ -66,7 +70,7 @@ export const AppLayout = (): ReactElement => {
                     <h1 className="text-xl font-bold text-white">{pageTitle}</h1>
                     <div className="flex items-center gap-3">
                         <span className="text-sm" style={{ color: "#85c9c0" }}>
-                            Julio 2025
+                            {monthFormatHelper(new Date())}
                         </span>
                     </div>
                 </header>

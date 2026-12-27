@@ -14,4 +14,8 @@ export class DateFormatContext implements DateFormatStrategy {
     public formatDate(date: Date | string): string {
         return this.strategy.formatDate(date);
     }
+
+    public formatMonth(date: Date): string {
+        return this.strategy.formatMonth(date);
+    }
 }

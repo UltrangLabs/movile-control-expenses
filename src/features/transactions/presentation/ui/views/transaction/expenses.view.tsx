@@ -1,14 +1,12 @@
-"use client";
-
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
 
 import { currencyFormatHelper, dateFormatHelper, timeFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 
 import { useGetAccounts } from "src/features/accounts/presentation/hooks/use-cases/accounts/get-accounts.hook";
+import { useTransactionPanel } from "src/features/transactions/presentation/hooks/logic/transaction/use-transaction-panel.hook";
 import { useGetCategories } from "src/features/transactions/presentation/hooks/use-cases/categories/get-categories.hook";
 import { useGetTransactions } from "src/features/transactions/presentation/hooks/use-cases/transactions/get-transactions.hook";
-import { NewTransactionView } from "src/features/transactions/presentation/ui/views/transaction/new-transaction.view";
+import { TransactionPanel } from "src/features/transactions/presentation/ui/components/transaction/transaction-panel";
 
 type Filter = "all" | "expense" | "income";
 
@@ -19,13 +17,16 @@ export function ExpensesView() {
     const { data: categories = [] } = useGetCategories();
     const [filter, setFilter] = useState<Filter>("all");
     const [category, setCategory] = useState<string>("all");
-    const [searchParams, setSearchParams] = useSearchParams();
+    const { handlePanelOpen: handleNewExpenseClick } = useTransactionPanel();
 
-    const filtered = transactions.filter((transaction) => {
-        if (filter !== "all" && transaction.type !== filter) return false;
-        if (category !== "all" && transaction.categoryName !== category) return false;
-        return true;
-    });
+    const filtered = transactions
+        .filter((transaction) => {
+            const hasType = filter === "all" || transaction.type === filter;
+            const hasCategory = category === "all" || transaction.categoryName === category;
+
+            return hasType && hasCategory;
+        })
+        .toSorted((first, second) => second.date.getTime() - first.date.getTime());
 
     const totalShown = filtered.reduce((sum, transaction) => {
         return transaction.type === "expense" ? sum - transaction.amount : sum + transaction.amount;
@@ -40,48 +41,9 @@ export function ExpensesView() {
         setCategory(categoryName);
     };
 
-    const isShowForm = searchParams.get("action") === "new";
-
-    const handleNewExpenseClick = () => {
-        setSearchParams({ action: "new" });
-    };
-
-    const handleOnFormClose = (): void => {
-        setSearchParams((prev) => {
-            prev.delete("action");
-            return prev;
-        });
-    };
-
-    const handleOnOverlayClick = (e: React.MouseEvent<HTMLDivElement>): void => {
-        if (e.target === e.currentTarget) handleOnFormClose();
-    };
-
     return (
         <div className="flex flex-col gap-5 p-4 md:p-8 pb-6 animate-slide-up max-w-4xl mx-auto w-full">
-            {/* Form overlay */}
-            {isShowForm && (
-                <>
-                    {/* Desktop: side panel */}
-                    <div className="hidden md:flex fixed inset-0 z-50 items-start justify-end" onClick={handleOnOverlayClick}>
-                        <div
-                            className="h-full w-full max-w-md overflow-y-auto flex flex-col animate-slide-in-left"
-                            style={{
-                                background: "#0c3c46",
-                                borderLeft: "1px solid rgba(38,160,155,0.2)",
-                                boxShadow: "-20px 0 60px rgba(0,0,0,0.4)",
-                            }}
-                        >
-                            <NewTransactionView accounts={accounts} onClose={handleOnFormClose} />
-                        </div>
-                    </div>
-
-                    {/* Mobile: fullscreen */}
-                    <div className="md:hidden fixed inset-0 z-50 overflow-y-auto flex flex-col bg-background">
-                        <NewTransactionView accounts={accounts} onClose={handleOnFormClose} />
-                    </div>
-                </>
-            )}
+            <TransactionPanel />
 
             {/* Summary banner */}
             <div className="rounded-2xl p-4" style={{ background: "#1a5862", border: "1px solid rgba(38,160,155,0.2)" }}>

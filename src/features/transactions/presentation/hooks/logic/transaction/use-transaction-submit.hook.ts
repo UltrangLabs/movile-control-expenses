@@ -1,5 +1,7 @@
 import { useContext } from "react";
 
+import { getErrorMessage } from "src/shared/helpers/error-message.helper";
+
 import { TransactionFormContext } from "src/features/transactions/presentation/context/transaction-form.context";
 import { useBudgetContext } from "src/features/transactions/presentation/hooks/use-budget-context.hook";
 import { useCreateTransaction } from "src/features/transactions/presentation/hooks/use-cases/transactions/create-transaction.hook";
@@ -10,15 +12,19 @@ export interface UseTransactionSubmitReturn {
     isExpense: boolean;
     isSaveDisabled: boolean;
     buttonText: string;
+    errorMessage: string;
     handleSaveClick: () => void;
 }
 
 export const useTransactionSubmit = (): UseTransactionSubmitReturn => {
     const { state, dispatch: dispatchTransaction, categories, onClose } = useContext(TransactionFormContext);
     const { dispatch: budgetDispatch } = useBudgetContext();
-    const { executeMutation: createTransaction, isPending } = useCreateTransaction({
+    const {
+        executeMutation: createTransaction,
+        isPending,
+        errorDetails,
+    } = useCreateTransaction({
         dispatch: budgetDispatch,
-        dispatchTransaction,
         onClose,
     });
 
@@ -26,6 +32,9 @@ export const useTransactionSubmit = (): UseTransactionSubmitReturn => {
     const isValidAmount = state.amount !== "" && !Number.isNaN(numAmount) && numAmount > 0;
     const isSaveDisabled = isPending || !isValidAmount;
     const isExpense = state.txType === "expense";
+
+    const submitError = errorDetails ? getErrorMessage(errorDetails) : "";
+    const errorMessage = state.error || submitError;
 
     let buttonText = isExpense ? "Guardar Gasto" : "Guardar Ingreso";
     if (isPending) buttonText = "Guardando...";
@@ -56,6 +65,7 @@ export const useTransactionSubmit = (): UseTransactionSubmitReturn => {
         isExpense,
         isSaveDisabled,
         buttonText,
+        errorMessage,
         handleSaveClick,
     };
 };

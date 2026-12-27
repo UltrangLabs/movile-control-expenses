@@ -14,6 +14,10 @@ export const dateFormatHelper = (date: Date | string): string => {
     return adapterDateFormatter.formatDate(date);
 };
 
+export const monthFormatHelper = (date: Date): string => {
+    return adapterDateFormatter.formatMonth(date);
+};
+
 export const timeFormatHelper = (date: Date | string): string => {
     return adapterTimeFormatter.formatTime(date);
 };

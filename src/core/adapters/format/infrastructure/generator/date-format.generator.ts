@@ -24,6 +24,10 @@ export class DateFormatGeneratorSingleton implements DateFormatGenerator {
         return this.formatContext.formatDate(date);
     }
 
+    public formatMonth(date: Date): string {
+        return this.formatContext.formatMonth(date);
+    }
+
     public changeStrategy(strategy: DateFormatStrategy): void {
         this.formatContext.setStrategy(strategy);
     }

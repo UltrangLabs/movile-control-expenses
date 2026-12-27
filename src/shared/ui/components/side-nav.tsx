@@ -1,14 +1,16 @@
 import type { ReactElement } from "react";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Bell, Plus, Wallet } from "lucide-react";
 
 import { calculateTotalNet } from "src/core/adapters/calculations/di/calculations.dependencies";
-import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
+import { currencyFormatHelper, monthFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 import { APP_ROUTES } from "src/core/common/presentation/routes/routes";
 
 import { ICON_SIZES, THEME_BORDERS, THEME_COLORS, THEME_GRADIENTS, THEME_SHADOWS } from "src/shared/constants/theme.constant";
 
 import type { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
+
+import { useTransactionPanel } from "src/features/transactions/presentation/hooks/logic/transaction/use-transaction-panel.hook";
 
 interface SideNavProps {
     readonly accounts: AccountEntity[];
@@ -19,13 +21,9 @@ export const SideNav = (props: SideNavProps): ReactElement => {
 
     const location = useLocation();
     const navigate = useNavigate();
-    const [, setSearchParams] = useSearchParams();
+    const { handlePanelOpen: handleOnNewTransaction } = useTransactionPanel();
 
     const totalNet = calculateTotalNet(accounts);
-
-    const handleOnNewTransaction = () => {
-        setSearchParams({ action: "new" });
-    };
 
     return (
         <aside
@@ -129,7 +127,7 @@ export const SideNav = (props: SideNavProps): ReactElement => {
                 <div className="flex flex-col items-end">
                     <span className="text-xs font-medium text-white">Mi cuenta</span>
                     <span className="text-[10px]" style={{ color: THEME_COLORS.muted }}>
-                        Julio 2025
+                        {monthFormatHelper(new Date())}
                     </span>
                 </div>
             </div>

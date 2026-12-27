@@ -1,5 +1,7 @@
 import { type ReactNode, useMemo, useReducer } from "react";
 
+import { formatDateInputValue } from "src/shared/helpers/date-input.helper";
+
 import type { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
 
 import { TransactionFormContext } from "src/features/transactions/presentation/context/transaction-form.context";
@@ -13,8 +15,6 @@ interface TransactionFormProviderProps {
     readonly onClose: () => void;
 }
 
-const ISO_DATE_LENGTH = 10;
-
 export const TransactionFormProvider = ({ children, accounts, onClose }: TransactionFormProviderProps) => {
     const { data: categories = [] } = useGetCategories();
 
@@ -23,7 +23,7 @@ export const TransactionFormProvider = ({ children, accounts, onClose }: Transac
         amount: "",
         categoryId: "",
         description: "",
-        date: new Date().toISOString().slice(0, ISO_DATE_LENGTH),
+        date: formatDateInputValue(new Date()),
         selectedAccount: accounts[0]?.id ?? "",
         isAccountOpen: false,
         error: "",

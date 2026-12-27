@@ -1,13 +1,18 @@
 import { useTransactionSubmit } from "src/features/transactions/presentation/hooks/logic/transaction/use-transaction-submit.hook";
 
 export function TransactionSaveButton() {
-    const { buttonText, isSaveDisabled: isDisabled, isExpense, handleSaveClick } = useTransactionSubmit();
+    const { buttonText, errorMessage, isSaveDisabled: isDisabled, isExpense, handleSaveClick } = useTransactionSubmit();
 
     return (
         <div
             className="sticky bottom-0 px-5 pb-8 pt-4 mt-auto flex-shrink-0"
             style={{ background: "linear-gradient(to top, #0c3c46 70%, transparent)" }}
         >
+            {errorMessage && (
+                <p role="alert" className="mb-3 text-center text-sm text-danger">
+                    {errorMessage}
+                </p>
+            )}
             <button
                 type="button"
                 onClick={handleSaveClick}

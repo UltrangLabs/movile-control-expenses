@@ -1,5 +1,3 @@
-"use client";
-
 import { Plus, TrendingDown, TrendingUp } from "lucide-react";
 
 import {
@@ -42,7 +40,7 @@ export function AccountsView() {
                         </div>
                         <div>
                             <p className="text-[10px]" style={{ color: "#85c9c0" }}>
-                                Ingresos
+                                Ingresos del mes
                             </p>
                             <p className="text-sm font-bold" style={{ color: "#39b8a2" }}>
                                 +{currencyFormatHelper(totalIn)}
@@ -58,7 +56,7 @@ export function AccountsView() {
                         </div>
                         <div>
                             <p className="text-[10px]" style={{ color: "#85c9c0" }}>
-                                Gastos
+                                Gastos del mes
                             </p>
                             <p className="text-sm font-bold" style={{ color: "#ef4444" }}>
                                 -{currencyFormatHelper(totalOut)}

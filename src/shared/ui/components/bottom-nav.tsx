@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Plus } from "lucide-react";
 
 import type { AppRoute } from "src/core/common/presentation/routes/routes";
@@ -7,14 +7,12 @@ import { APP_ROUTES } from "src/core/common/presentation/routes/routes";
 
 import { ICON_SIZES, THEME_BORDERS, THEME_COLORS, THEME_GRADIENTS, THEME_SHADOWS } from "src/shared/constants/theme.constant";
 
+import { useTransactionPanel } from "src/features/transactions/presentation/hooks/logic/transaction/use-transaction-panel.hook";
+
 export const BottomNav = (): ReactElement => {
     const location = useLocation();
     const navigate = useNavigate();
-    const [, setSearchParams] = useSearchParams();
-
-    const handleOnNewTransaction = () => {
-        setSearchParams({ action: "new" });
-    };
+    const { handlePanelOpen: handleOnNewTransaction } = useTransactionPanel();
 
     const routerLeftSlice = 2;
     const routerRightSlice = 4;

@@ -8,7 +8,6 @@ const MAX_DECIMALS = 2;
 export interface UseTransactionAmountReturn {
     amount: string;
     isExpense: boolean;
-    error: string;
     handleAmountKeyClick: CurriedActionHandler<string>;
 }
 
@@ -32,7 +31,6 @@ export const useTransactionAmount = (): UseTransactionAmountReturn => {
     return {
         amount: state.amount,
         isExpense,
-        error: state.error,
         handleAmountKeyClick,
     };
 };

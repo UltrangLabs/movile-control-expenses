@@ -17,10 +17,8 @@ export class DefaultCategoriesGeneratorImpl implements DefaultCategoriesGenerato
             new CategoryEntity({ id: this.uuidGenerator(), name: "Salud", icon: "💊", color: "#ec4899" }),
             new CategoryEntity({ id: this.uuidGenerator(), name: "Compras", icon: "🛍️", color: "#eab308" }),
             new CategoryEntity({ id: this.uuidGenerator(), name: "Servicios", icon: "⚡", color: "#14b8a6" }),
-            new CategoryEntity({ id: this.uuidGenerator(), name: "Compras", icon: "🛍️", color: "#eab308" }),
             new CategoryEntity({ id: this.uuidGenerator(), name: "Educación", icon: "📚", color: "#6366f1" }),
             new CategoryEntity({ id: this.uuidGenerator(), name: "Otros", icon: "📦", color: "#6b7280" }),
-            new CategoryEntity({ id: this.uuidGenerator(), name: "Compras", icon: "🛍️", color: "#eab308" }),
         ];
     }
 }

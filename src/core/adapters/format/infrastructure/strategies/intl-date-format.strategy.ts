@@ -12,4 +12,10 @@ export class IntlDateFormatStrategy implements DateFormatStrategy {
 
         return new Intl.DateTimeFormat("es-ES", options).format(dateObj);
     }
+
+    public formatMonth(date: Date): string {
+        const month = new Intl.DateTimeFormat("es-ES", { month: "long" }).format(date);
+
+        return `${month.charAt(0).toUpperCase()}${month.slice(1)} ${date.getFullYear()}`;
+    }
 }

@@ -3,10 +3,11 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 import { AppLayout } from "src/core/common/presentation/layouts/app.layout";
 import { APP_PATHS } from "src/core/common/presentation/routes/routes";
 
-import { AccountsView } from "src/shared/ui/views/accounts.view";
 import { DashboardView } from "src/shared/ui/views/dashboard.view";
-import { ExpensesView } from "src/shared/ui/views/expenses.view";
 import { MoreView } from "src/shared/ui/views/more-views.view";
+
+import { AccountsView } from "src/features/accounts/presentation/ui/views/accounts.view";
+import { ExpensesView } from "src/features/transactions/presentation/ui/views/transaction/expenses.view";
 
 export const router = createBrowserRouter([
     {

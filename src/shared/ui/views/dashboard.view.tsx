@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import { ArrowDownRight, ChevronDown, Eye, EyeOff, Wallet } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { ArrowDownRight, ChevronRight, Eye, EyeOff, Wallet } from "lucide-react";
 
 import {
     calculateMonthlyExpenses,
@@ -13,9 +13,10 @@ import { APP_PATHS } from "src/core/common/presentation/routes/routes";
 import { ProgressRing } from "src/shared/ui/components/progress-ring";
 
 import { useGetAccounts } from "src/features/accounts/presentation/hooks/use-cases/accounts/get-accounts.hook";
+import { useTransactionPanel } from "src/features/transactions/presentation/hooks/logic/transaction/use-transaction-panel.hook";
 import { useGetCategories } from "src/features/transactions/presentation/hooks/use-cases/categories/get-categories.hook";
 import { useGetTransactions } from "src/features/transactions/presentation/hooks/use-cases/transactions/get-transactions.hook";
-import { NewTransactionView } from "src/features/transactions/presentation/ui/views/transaction/new-transaction.view";
+import { TransactionPanel } from "src/features/transactions/presentation/ui/components/transaction/transaction-panel";
 
 const MONTHLY_BUDGET = 2000;
 const MAX_SCORE = 100;
@@ -31,7 +32,7 @@ export function DashboardView() {
     const { data: transactions = [] } = useGetTransactions();
 
     const [isBalanceVisible, setIsBalanceVisible] = useState<boolean>(true);
-    const [searchParams, setSearchParams] = useSearchParams();
+    const { handlePanelOpen: handleNewExpenseClick } = useTransactionPanel();
     const { data: categories } = useGetCategories();
 
     const totalNet = calculateTotalNet(accounts);
@@ -44,6 +45,7 @@ export function DashboardView() {
         .filter((t) => {
             return t.type === "expense";
         })
+        .toSorted((first, second) => second.date.getTime() - first.date.getTime())
         .slice(0, RECENT_EXPENSES_LIMIT);
 
     const handleToggleBalance = () => {
@@ -52,54 +54,19 @@ export function DashboardView() {
         });
     };
 
+    const handleViewAccountsClick = () => {
+        navigate(APP_PATHS.ACCOUNTS);
+    };
+
     const handleViewAllExpensesClick = () => {
         navigate(APP_PATHS.TRANSACTIONS);
     };
 
-    const isShowForm = searchParams.get("action") === "new";
-
-    const handleNewExpenseClick = () => {
-        setSearchParams({ action: "new" });
-    };
-
-    const handleOnFormClose = (): void => {
-        setSearchParams((prev) => {
-            prev.delete("action");
-            return prev;
-        });
-    };
-
-    const handleOnOverlayClick = (e: React.MouseEvent<HTMLDivElement>): void => {
-        if (e.target === e.currentTarget) handleOnFormClose();
-    };
-
     return (
         <div className="p-4 md:p-8 pb-6 animate-slide-up">
-            {/* Form overlay */}
-            {isShowForm && (
-                <>
-                    {/* Desktop: side panel */}
-                    <div className="hidden md:flex fixed inset-0 z-50 items-start justify-end" onClick={handleOnOverlayClick}>
-                        <div
-                            className="h-full w-full max-w-md overflow-y-auto flex flex-col animate-slide-in-left"
-                            style={{
-                                background: "#0c3c46",
-                                borderLeft: "1px solid rgba(38,160,155,0.2)",
-                                boxShadow: "-20px 0 60px rgba(0,0,0,0.4)",
-                            }}
-                        >
-                            <NewTransactionView accounts={accounts} onClose={handleOnFormClose} />
-                        </div>
-                    </div>
+            <TransactionPanel />
 
-                    {/* Mobile: fullscreen */}
-                    <div className="md:hidden fixed inset-0 z-50 overflow-y-auto flex flex-col bg-background">
-                        <NewTransactionView accounts={accounts} onClose={handleOnFormClose} />
-                    </div>
-                </>
-            )}
-
-            {/* ─── Desktop: 2-column grid ─── */}
+            {/* One column on phones, two on large tablets */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
                 {/* Left / top column */}
                 <div className="lg:col-span-2 flex flex-col gap-5">
@@ -121,11 +88,13 @@ export function DashboardView() {
                             {isBalanceVisible ? currencyFormatHelper(totalNet) : "•••••"}
                         </p>
                         <button
+                            type="button"
+                            onClick={handleViewAccountsClick}
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors hover:bg-white/10"
                             style={{ background: "rgba(38,160,155,0.15)", color: "#39b8a2" }}
                         >
                             Todas las cuentas
-                            <ChevronDown size={12} />
+                            <ChevronRight size={12} />
                         </button>
                     </div>
 
@@ -226,8 +195,8 @@ export function DashboardView() {
                     </button>
                 </div>
 
-                {/* Right column — progress ring, only shown on lg+ */}
-                <div className="hidden lg:flex flex-col gap-5">
+                {/* Budget and accounts */}
+                <div className="flex flex-col gap-5">
                     <div
                         className="rounded-2xl p-5 flex flex-col items-center gap-4"
                         style={{ background: "#1a5862", border: "1px solid rgba(38,160,155,0.2)" }}
@@ -273,11 +242,6 @@ export function DashboardView() {
                         </div>
                     </div>
                 </div>
-            </div>
-
-            {/* Mobile-only progress ring (shown below stats on small screens) */}
-            <div className="lg:hidden flex flex-col items-center gap-4 mt-5">
-                <ProgressRing percentage={pctSpent} size={PROGRESS_RING_SIZE} strokeWidth={PROGRESS_RING_STROKE_WIDTH} />
             </div>
         </div>
     );

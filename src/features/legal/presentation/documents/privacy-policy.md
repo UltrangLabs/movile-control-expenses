@@ -1,0 +1,69 @@
+# Política de Privacidad
+
+**Última actualización:** 26 de diciembre de 2026
+
+**Ultrang** ("Empresa", "nosotros", "nos") está comprometida con la protección de la privacidad de sus datos personales. Esta Política de Privacidad ("Política") describe cómo se tratan sus datos cuando utiliza nuestra aplicación móvil PocketCap (la "Aplicación").
+
+**En resumen:** los datos que usted registra se guardan en su dispositivo. Ultrang no los recibe, no los ve y no los comparte.
+
+**1. Información que trata la Aplicación**
+
+- **Información que usted registra:** nombre, tipo, ícono y saldo inicial de sus cuentas; monto, fecha, categoría, cuenta y descripción de sus gastos e ingresos; sus categorías y su presupuesto. Usted decide qué escribir. No necesita indicar su nombre, su correo ni números de cuenta o de tarjeta, y le recomendamos no escribirlos en los nombres ni en las descripciones.
+- **Información recopilada automáticamente:** solo la fecha en que acepta estos documentos, que se guarda en su dispositivo. La Aplicación no usa herramientas de análisis, publicidad ni identificadores de seguimiento, y no accede a su ubicación, contactos, cámara ni micrófono.
+- **Información de terceros:** ninguna. La Aplicación no se conecta a bancos, tarjetas ni otros servicios financieros.
+
+No es necesario crear una cuenta de usuario.
+
+**2. Uso de su información**
+
+La información se procesa solo en su dispositivo, para:
+
+- Calcular los saldos de sus cuentas y su patrimonio total.
+- Mostrar sus movimientos, su presupuesto y sus reportes.
+- Crear y restaurar respaldos cuando usted lo pide.
+
+**3. Almacenamiento y copias de seguridad**
+
+Sus datos se guardan en el almacenamiento privado de la Aplicación en su dispositivo. Pueden salir de él solo en estos casos:
+
+- **Respaldo creado por usted:** la opción "Crear respaldo" guarda un archivo en la carpeta Documentos y le permite compartirlo. **Ese archivo no está cifrado:** quien lo tenga puede leer su información financiera. Usted decide dónde guardarlo y con quién compartirlo. Si lo envía a otra aplicación o servicio, se aplica la política de privacidad de ese servicio.
+- **Copia de seguridad de Android:** si la tiene activada en su dispositivo, Android puede incluir los datos de la Aplicación en la copia de seguridad de su cuenta de Google. Esa copia la gestiona Google según su propia política de privacidad, y Ultrang no tiene acceso a ella. Puede desactivarla en los ajustes de su dispositivo.
+
+**4. Compartición de los datos**
+
+Ultrang no recibe la información que usted registra, por lo que no la vende, alquila, comercializa ni comparte con terceros.
+
+**5. Permisos**
+
+- **Internet:** lo requiere el componente de Android que muestra la Aplicación. PocketCap no envía sus datos por internet.
+- **Almacenamiento (solo en Android 10 o versiones anteriores):** se usa para guardar en Documentos los respaldos que usted crea.
+
+**6. Seguridad**
+
+Android impide que otras aplicaciones accedan al almacenamiento privado de PocketCap. La Aplicación no tiene contraseña propia: cualquier persona que pueda desbloquear su dispositivo podrá ver sus datos. Le recomendamos proteger su dispositivo con PIN, contraseña o huella.
+
+**7. Privacidad infantil**
+
+PocketCap no está dirigida a menores de 13 años, y no recopilamos información personal de ellos.
+
+**8. Retención y eliminación de datos**
+
+Usted tiene el control de sus datos, que se conservan mientras no los elimine.
+
+- **Dentro de la Aplicación:** puede eliminar sus transacciones, cuentas y categorías. Debe quedar al menos una categoría.
+- **Todos los datos:** desinstale la Aplicación o borre sus datos desde los ajustes de Android.
+- **Copias:** los archivos de respaldo y las copias de seguridad de Android no se eliminan al desinstalar. Debe borrarlos usted, desde donde los haya guardado o desde los ajustes de su cuenta de Google.
+
+Ultrang no guarda copias, así que no puede recuperar datos eliminados.
+
+**9. Cambios en esta Política**
+
+Si la Aplicación cambia la forma en que trata sus datos, actualizaremos esta Política y su fecha antes de publicar ese cambio.
+
+**10. Contacto**
+
+Si tiene preguntas o comentarios sobre esta Política, escríbanos a:
+
+**ultrang.labs@gmail.com**
+
+Si nos escribe, recibiremos su dirección de correo y lo que incluya en el mensaje, y los usaremos solo para responderle.

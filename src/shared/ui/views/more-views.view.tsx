@@ -1,6 +1,9 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { APP_PATHS } from "src/core/common/presentation/routes/routes";
+
+import { LegalDialog } from "src/features/legal/presentation/ui/components/legal/legal-dialog";
 
 interface MoreItem {
     readonly icon: string;
@@ -8,10 +11,17 @@ interface MoreItem {
     readonly desc: string;
     /** It is missing while the screen does not exist. */
     readonly path?: string;
+    /** For the options that open a window instead of a screen. */
+    readonly onSelect?: () => void;
 }
 
 export function MoreView() {
     const navigate = useNavigate();
+    const [isLegalOpen, setIsLegalOpen] = useState(false);
+
+    const handleLegalOpen = (): void => setIsLegalOpen(true);
+    const handleLegalClose = (): void => setIsLegalOpen(false);
+
     const items: MoreItem[] = [
         { icon: "🏷️", label: "Categorías", desc: "Crea, ordena y personaliza tus categorías", path: APP_PATHS.CATEGORIES },
         { icon: "🎯", label: "Presupuestos", desc: "Define límites de gasto por categoría" },
@@ -26,12 +36,31 @@ export function MoreView() {
         { icon: "🔒", label: "Seguridad", desc: "PIN y autenticación biométrica" },
         { icon: "⚙️", label: "Configuración", desc: "Moneda, idioma y preferencias" },
         { icon: "❓", label: "Ayuda", desc: "Centro de soporte y tutoriales" },
+        {
+            icon: "📄",
+            label: "Términos y Privacidad",
+            desc: "Condiciones de uso y cómo cuidamos tus datos",
+            onSelect: handleLegalOpen,
+        },
     ];
     return (
         <div className="p-4 md:p-8 animate-slide-up">
+            {isLegalOpen && (
+                <LegalDialog onClose={handleLegalClose}>
+                    <button
+                        type="button"
+                        onClick={handleLegalClose}
+                        className="mt-4 min-h-12 w-full rounded-xl border border-border-strong text-sm font-semibold text-white"
+                    >
+                        Cerrar
+                    </button>
+                </LegalDialog>
+            )}
             <div className="max-w-2xl mx-auto space-y-3">
                 {items.map((item) => {
                     const handleItemClick = (): void => {
+                        item.onSelect?.();
+
                         if (item.path) {
                             navigate(item.path);
                         }

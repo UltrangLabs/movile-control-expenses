@@ -14,6 +14,8 @@ import { TopHeader } from "src/shared/ui/components/top-header";
 
 import { useAccountPanel } from "src/features/accounts/presentation/hooks/logic/accounts/use-account-panel.hook";
 import { useGetAccounts } from "src/features/accounts/presentation/hooks/use-cases/accounts/get-accounts.hook";
+import { useCheckTermsAccepted } from "src/features/legal/presentation/hooks/use-cases/terms/check-terms-accepted.hook";
+import { TermsGate } from "src/features/legal/presentation/ui/components/legal/terms-gate";
 import { useGetBudget } from "src/features/transactions/presentation/hooks/use-cases/budget/get-budget.hook";
 import { useGetTransactions } from "src/features/transactions/presentation/hooks/use-cases/transactions/get-transactions.hook";
 
@@ -29,6 +31,8 @@ export const AppLayout = (): ReactElement => {
     const { isLoading: isLoadingTransactions } = useGetTransactions();
     const { isLoading: isLoadingBudget } = useGetBudget();
 
+    const { data: isTermsAccepted, isLoading: isLoadingTerms } = useCheckTermsAccepted();
+
     const pageTitle = getPageTitle(pathname);
 
     const handleOnSidebarClose = (): void => setIsSidebarOpen(false);
@@ -38,7 +42,7 @@ export const AppLayout = (): ReactElement => {
     };
     const handleOnMenuOpen = (): void => setIsSidebarOpen(true);
 
-    if (isLoadingAccounts || isLoadingTransactions || isLoadingBudget) {
+    if (isLoadingAccounts || isLoadingTransactions || isLoadingBudget || isLoadingTerms) {
         return (
             <div className="flex h-screen items-center justify-center bg-background">
                 <span className="text-white font-semibold">Cargando...</span>
@@ -49,6 +53,7 @@ export const AppLayout = (): ReactElement => {
     return (
         <div className="flex h-screen overflow-hidden bg-background">
             <NotificationToast />
+            {!isTermsAccepted && <TermsGate />}
 
             {/* ── Persistent left sidebar on md+ ── */}
             <SideNav />

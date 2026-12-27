@@ -1,0 +1,54 @@
+import z from "zod";
+
+import { ACCOUNT_TYPE } from "src/features/accounts/core/domain/enums/account-type.enum";
+import { BACKUP_VERSION } from "src/features/backup/core/domain/entities/backup.entity";
+import { CATEGORY_ICON } from "src/features/transactions/core/domain/enums/category-icon.enum";
+import { TRANSACTION_TYPE } from "src/features/transactions/core/domain/enums/transaction.enum";
+
+const COLOR_REGEX = /^#[0-9a-f]{6}$/i;
+
+const DateSchema = z.iso.datetime().transform((value) => new Date(value));
+
+const AccountSchema = z.object({
+    id: z.uuid(),
+    name: z.string().min(1),
+    type: z.enum(ACCOUNT_TYPE),
+    icon: z.string().min(1),
+    initialBalance: z.number(),
+});
+
+const CategorySchema = z.object({
+    id: z.uuid(),
+    name: z.string().min(1),
+    // As when the app opens, an unknown icon does not invalidate the category
+    icon: z.enum(CATEGORY_ICON).catch(CATEGORY_ICON.OTHER),
+    color: z.string().regex(COLOR_REGEX),
+});
+
+const TransactionSchema = z.object({
+    id: z.uuid(),
+    type: z.enum(TRANSACTION_TYPE),
+    amount: z.number().positive(),
+    categoryId: z.uuid(),
+    description: z.string(),
+    accountId: z.uuid(),
+    date: DateSchema,
+});
+
+const checkHasUniqueIds = (items: { id: string }[]): boolean => new Set(items.map(({ id }) => id)).size === items.length;
+
+export const BackupValidateSchema = z
+    .object({
+        version: z.literal(BACKUP_VERSION),
+        createdAt: DateSchema,
+        accounts: z.array(AccountSchema).refine(checkHasUniqueIds),
+        categories: z.array(CategorySchema).min(1).refine(checkHasUniqueIds),
+        transactions: z.array(TransactionSchema).refine(checkHasUniqueIds),
+        budget: z.number().nonnegative(),
+    })
+    .refine(({ accounts, categories, transactions }) => {
+        const accountIds = new Set(accounts.map(({ id }) => id));
+        const categoryIds = new Set(categories.map(({ id }) => id));
+
+        return transactions.every(({ accountId, categoryId }) => accountIds.has(accountId) && categoryIds.has(categoryId));
+    });

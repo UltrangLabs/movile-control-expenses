@@ -1,5 +1,7 @@
 import { Preferences } from "@capacitor/preferences";
 
+import { STORAGE_KEYS } from "src/core/common/infrastructure/constants/storage-keys.constant";
+
 import { BudgetDataSource } from "src/features/transactions/core/domain/datasources/budget.datasource";
 import { BudgetEntity } from "src/features/transactions/core/domain/entities/budget.entity";
 
@@ -8,7 +10,7 @@ import type { BudgetMapper } from "src/features/transactions/core/infrastructure
 import type { CreateBudgetDto } from "src/features/transactions/core/application/dtos/budget/create-budget.dto";
 
 export class BudgetDataSourcePreferences implements BudgetDataSource {
-    private readonly storageKey = "budget";
+    private readonly storageKey = STORAGE_KEYS.BUDGET;
 
     public constructor(private readonly budgetMapper: BudgetMapper) {}
 
@@ -28,6 +30,6 @@ export class BudgetDataSourcePreferences implements BudgetDataSource {
 
     public async resetAll(): Promise<void> {
         await Preferences.remove({ key: this.storageKey });
-        await Preferences.remove({ key: "transactions" });
+        await Preferences.remove({ key: STORAGE_KEYS.TRANSACTIONS });
     }
 }

@@ -3,6 +3,8 @@ import { Preferences } from "@capacitor/preferences";
 import type { UUIDHelper } from "src/core/common/domain/types/uuid.type";
 import { CustomError } from "src/core/errors/domain/entities/custom-error.error";
 
+import { STORAGE_KEYS } from "src/core/common/infrastructure/constants/storage-keys.constant";
+
 import type { CategoryDatasource } from "src/features/transactions/core/domain/datasources/category.datasource";
 import { CategoryEntity } from "src/features/transactions/core/domain/entities/category.entity";
 import type { DefaultCategoriesGenerator } from "src/features/transactions/core/domain/generators/default-categories.generator";
@@ -12,7 +14,7 @@ import type { CategoryMapper } from "src/features/transactions/core/infrastructu
 import type { SaveCategoryDto } from "src/features/transactions/core/application/dtos/categories/save-category.dto";
 
 export class CategoryDataSourcePreferences implements CategoryDatasource {
-    private readonly storageKey = "categories";
+    private readonly storageKey = STORAGE_KEYS.CATEGORIES;
 
     public constructor(
         private readonly defaultCategoriesGenerator: DefaultCategoriesGenerator,

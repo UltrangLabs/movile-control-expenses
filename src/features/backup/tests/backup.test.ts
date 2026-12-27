@@ -1,0 +1,129 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const { storage, failure, files } = vi.hoisted(() => ({
+    storage: new Map<string, string>(),
+    failure: { key: "" },
+    files: new Map<string, string>(),
+}));
+
+vi.mock("@capacitor/preferences", () => ({
+    Preferences: {
+        get: async ({ key }: { key: string }): Promise<{ value: string | null }> => ({ value: storage.get(key) ?? null }),
+        set: async ({ key, value }: { key: string; value: string }): Promise<void> => {
+            if (key === failure.key) {
+                failure.key = "";
+                throw new Error("Storage is full");
+            }
+
+            storage.set(key, value);
+        },
+        remove: async ({ key }: { key: string }): Promise<void> => {
+            storage.delete(key);
+        },
+    },
+}));
+
+vi.mock("src/features/backup/core/infrastructure/datasources/files/browser-backup-file.datasource", () => ({
+    BrowserBackupFileDataSource: class {
+        public async saveFile(fileName: string, content: string): Promise<string> {
+            files.set(fileName, content);
+
+            return fileName;
+        }
+    },
+}));
+
+const { ExecuteExportBackupUseCase, ExecuteReadBackupUseCase, ExecuteRestoreBackupUseCase } =
+    await import("src/features/backup/core/di/backup.dependency");
+const { ExecuteCreateAccountUseCase } = await import("src/features/accounts/core/di/account.dependency");
+const { ExecuteCreateTransactionUseCase, ExecuteGetCategoriesUseCase, ExecuteSaveBudgetUseCase } =
+    await import("src/features/transactions/core/di/transaction.dependency");
+
+const createAppData = async (): Promise<void> => {
+    const account = await ExecuteCreateAccountUseCase({ name: "Visa", type: "card", icon: "💳", initialBalance: -20.5 });
+    const [category] = await ExecuteGetCategoriesUseCase();
+
+    await ExecuteSaveBudgetUseCase({ amount: 500 });
+    await ExecuteCreateTransactionUseCase({
+        type: "expense",
+        amount: 12.34,
+        categoryId: category.id,
+        description: "Café",
+        accountId: account.id,
+        date: new Date(2026, 0, 31, 23, 59),
+    });
+};
+
+const exportContent = async (): Promise<string> => files.get(await ExecuteExportBackupUseCase()) ?? "";
+
+describe("backup", () => {
+    beforeEach(() => {
+        storage.clear();
+        files.clear();
+        failure.key = "";
+    });
+
+    it("leaves the data as it was when the backup was created", async () => {
+        await createAppData();
+        const content = await exportContent();
+        const savedData = new Map(storage);
+
+        await createAppData();
+        await ExecuteRestoreBackupUseCase(await ExecuteReadBackupUseCase(content));
+
+        expect(new Map(storage)).toEqual(savedData);
+    });
+
+    it("can export and restore an app without transactions or budget", async () => {
+        const backup = await ExecuteReadBackupUseCase(await exportContent());
+
+        await ExecuteRestoreBackupUseCase(backup);
+
+        expect(backup).toMatchObject({ transactions: [], budget: 0 });
+    });
+
+    it.each(["accounts", "categories", "transactions", "budget"])(
+        "recovers the previous data when saving %s fails",
+        async (key) => {
+            const backup = await ExecuteReadBackupUseCase(await exportContent());
+            await createAppData();
+            const previousData = new Map(storage);
+            failure.key = key;
+
+            await expect(ExecuteRestoreBackupUseCase(backup)).rejects.toThrow("Tus datos no cambiaron");
+
+            expect(new Map(storage)).toEqual(previousData);
+        },
+    );
+
+    it("rejects files that are not a complete backup", async () => {
+        await createAppData();
+        const backup = JSON.parse(await exportContent());
+        const [transaction] = backup.transactions;
+        const invalidContents = [
+            "",
+            "hola",
+            "null",
+            "[]",
+            "{}",
+            JSON.stringify({ ...backup, accounts: undefined }),
+            JSON.stringify({ ...backup, accounts: [] }),
+            JSON.stringify({ ...backup, categories: [] }),
+            JSON.stringify({ ...backup, budget: -1 }),
+            JSON.stringify({ ...backup, transactions: [transaction, transaction] }),
+            JSON.stringify({ ...backup, transactions: [{ ...transaction, amount: "12" }] }),
+            JSON.stringify({ ...backup, transactions: [{ ...transaction, date: "ayer" }] }),
+            JSON.stringify({ ...backup, transactions: [{ ...transaction, categoryId: crypto.randomUUID() }] }),
+        ];
+
+        for (const content of invalidContents) {
+            await expect(ExecuteReadBackupUseCase(content), content).rejects.toThrow("no es un respaldo válido");
+        }
+    });
+
+    it("explains that a backup from a newer version needs an update", async () => {
+        const backup = JSON.parse(await exportContent());
+
+        await expect(ExecuteReadBackupUseCase(JSON.stringify({ ...backup, version: 2 }))).rejects.toThrow("versión más nueva");
+    });
+});

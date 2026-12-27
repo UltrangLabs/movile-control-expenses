@@ -3,6 +3,8 @@ import { Preferences } from "@capacitor/preferences";
 import type { UUIDHelper } from "src/core/common/domain/types/uuid.type";
 import { CustomError } from "src/core/errors/domain/entities/custom-error.error";
 
+import { STORAGE_KEYS } from "src/core/common/infrastructure/constants/storage-keys.constant";
+
 import type { AccountDatasource } from "src/features/accounts/core/domain/datasources/account.datasource";
 import { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
 import type { DefaultAccountsGenerator } from "src/features/accounts/core/domain/generators/default-accounts.generator";
@@ -12,7 +14,7 @@ import type { AccountMapper } from "src/features/accounts/core/infrastructure/ma
 import type { SaveAccountDto } from "src/features/accounts/core/application/dtos/accounts/save-account.dto";
 
 export class AccountDataSourcePreferences implements AccountDatasource {
-    private readonly storageKey = "accounts";
+    private readonly storageKey = STORAGE_KEYS.ACCOUNTS;
 
     public constructor(
         private readonly defaultAccountsGenerator: DefaultAccountsGenerator,

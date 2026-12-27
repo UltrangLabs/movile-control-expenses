@@ -38,7 +38,13 @@ export class CategoryMapperImpl implements CategoryMapper {
     }
 
     public toArrayEntities(rawArray: unknown[]): CategoryEntity[] {
-        if (!Array.isArray(rawArray)) return [];
+        // An empty list would be saved over the damaged data with the next change
+        if (!Array.isArray(rawArray))
+            throw CustomError.badRequest({
+                payload: [{ message: "Las categorías guardadas están dañadas", path: "categories" }],
+                path: "categories",
+            });
+
         return rawArray.map((item) => this.toEntity(item));
     }
 }

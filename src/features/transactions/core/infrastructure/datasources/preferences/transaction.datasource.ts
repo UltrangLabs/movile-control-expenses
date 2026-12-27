@@ -4,6 +4,7 @@ import type { UUIDHelper } from "src/core/common/domain/types/uuid.type";
 import { CustomError } from "src/core/errors/domain/entities/custom-error.error";
 
 import { STORAGE_KEYS } from "src/core/common/infrastructure/constants/storage-keys.constant";
+import { runExclusiveWrite } from "src/core/common/infrastructure/helpers/exclusive-write.helper";
 
 import { TransactionDataSource } from "src/features/transactions/core/domain/datasources/transaction.datasource";
 import { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
@@ -29,7 +30,7 @@ export class TransactionDataSourcePreferences implements TransactionDataSource {
         const rawTransaction = rawData.find((transaction) => transaction.id === id);
         if (!rawTransaction)
             throw CustomError.notFound({
-                message: "Transaction not found",
+                message: "La transacción ya no existe",
                 path: "search transaction",
             });
 
@@ -56,36 +57,38 @@ export class TransactionDataSourcePreferences implements TransactionDataSource {
     }
 
     public async saveTransaction(transaction: TransactionEntity): Promise<void> {
-        try {
-            const transactions = await this.getTransactions();
-            const index = transactions.findIndex((t) => t.id === transaction.id);
+        return await runExclusiveWrite(async () => {
+            try {
+                const transactions = await this.getTransactions();
+                const index = transactions.findIndex((t) => t.id === transaction.id);
 
-            const newTransaction = new TransactionEntity({
-                id: transaction.id,
-                type: transaction.type,
-                amount: transaction.amount,
-                categoryId: transaction.categoryId,
-                description: transaction.description,
-                accountId: transaction.accountId,
-                date: transaction.date,
-            });
+                const newTransaction = new TransactionEntity({
+                    id: transaction.id,
+                    type: transaction.type,
+                    amount: transaction.amount,
+                    categoryId: transaction.categoryId,
+                    description: transaction.description,
+                    accountId: transaction.accountId,
+                    date: transaction.date,
+                });
 
-            if (index !== -1) {
-                transactions[index] = newTransaction;
-            } else {
-                transactions.push(newTransaction);
+                if (index !== -1) {
+                    transactions[index] = newTransaction;
+                } else {
+                    transactions.push(newTransaction);
+                }
+
+                await Preferences.set({
+                    key: this.storageKey,
+                    value: JSON.stringify(transactions),
+                });
+            } catch {
+                throw CustomError.internalServer({
+                    message: "No se pudo guardar la transacción",
+                    path: "saveTransaction",
+                });
             }
-
-            await Preferences.set({
-                key: this.storageKey,
-                value: JSON.stringify(transactions),
-            });
-        } catch {
-            throw CustomError.internalServer({
-                message: "Error saving transaction",
-                path: "saveTransaction",
-            });
-        }
+        });
     }
 
     public async createTransaction(dto: CreateTransactionDto): Promise<TransactionEntity> {
@@ -117,22 +120,26 @@ export class TransactionDataSourcePreferences implements TransactionDataSource {
     }
 
     public async replaceCategory(categoryId: string, replacementId: string): Promise<void> {
-        const transactions = await this.getTransactions();
-        const updatedTransactions = transactions.map((transaction) => {
-            return transaction.categoryId === categoryId
-                ? new TransactionEntity({ ...transaction, categoryId: replacementId })
-                : transaction;
-        });
+        return await runExclusiveWrite(async () => {
+            const transactions = await this.getTransactions();
+            const updatedTransactions = transactions.map((transaction) => {
+                return transaction.categoryId === categoryId
+                    ? new TransactionEntity({ ...transaction, categoryId: replacementId })
+                    : transaction;
+            });
 
-        await Preferences.set({ key: this.storageKey, value: JSON.stringify(updatedTransactions) });
+            await Preferences.set({ key: this.storageKey, value: JSON.stringify(updatedTransactions) });
+        });
     }
 
     public async deleteTransaction(id: string): Promise<void> {
-        const transactions = await this.getTransactions();
-        const filtered = transactions.filter((exp) => exp.id !== id);
-        await Preferences.set({
-            key: this.storageKey,
-            value: JSON.stringify(filtered),
+        return await runExclusiveWrite(async () => {
+            const transactions = await this.getTransactions();
+            const filtered = transactions.filter((exp) => exp.id !== id);
+            await Preferences.set({
+                key: this.storageKey,
+                value: JSON.stringify(filtered),
+            });
         });
     }
 }

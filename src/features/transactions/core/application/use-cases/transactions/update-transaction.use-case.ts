@@ -18,7 +18,7 @@ export class UpdateTransactionUseCase {
 
         if (!searchTransaction) {
             throw CustomError.notFound({
-                message: "Transaction not found",
+                message: "La transacción ya no existe",
                 path: "updateTransaction",
             });
         }

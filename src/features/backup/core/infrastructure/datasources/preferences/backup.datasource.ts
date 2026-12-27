@@ -3,6 +3,7 @@ import { Preferences } from "@capacitor/preferences";
 import { CustomError } from "src/core/errors/domain/entities/custom-error.error";
 
 import { STORAGE_KEYS } from "src/core/common/infrastructure/constants/storage-keys.constant";
+import { runExclusiveWrite } from "src/core/common/infrastructure/helpers/exclusive-write.helper";
 
 import type { BackupDatasource } from "src/features/backup/core/domain/datasources/backup.datasource";
 import { BACKUP_VERSION, BackupEntity } from "src/features/backup/core/domain/entities/backup.entity";
@@ -35,24 +36,26 @@ export class BackupDataSourcePreferences implements BackupDatasource {
     }
 
     public async restoreBackup(backup: BackupEntity): Promise<void> {
-        const { accounts, categories, transactions, budget } = backup;
-        const previousValues = await this.readStoredValues();
+        return await runExclusiveWrite(async () => {
+            const { accounts, categories, transactions, budget } = backup;
+            const previousValues = await this.readStoredValues();
 
-        try {
-            await this.writeValues([
-                { key: STORAGE_KEYS.ACCOUNTS, value: JSON.stringify(accounts) },
-                { key: STORAGE_KEYS.CATEGORIES, value: JSON.stringify(categories) },
-                { key: STORAGE_KEYS.TRANSACTIONS, value: JSON.stringify(transactions) },
-                { key: STORAGE_KEYS.BUDGET, value: JSON.stringify(budget) },
-            ]);
-        } catch {
-            await this.writeValues(previousValues);
+            try {
+                await this.writeValues([
+                    { key: STORAGE_KEYS.ACCOUNTS, value: JSON.stringify(accounts) },
+                    { key: STORAGE_KEYS.CATEGORIES, value: JSON.stringify(categories) },
+                    { key: STORAGE_KEYS.TRANSACTIONS, value: JSON.stringify(transactions) },
+                    { key: STORAGE_KEYS.BUDGET, value: JSON.stringify(budget) },
+                ]);
+            } catch {
+                await this.writeValues(previousValues);
 
-            throw CustomError.internalServer({
-                message: "No se pudo restaurar el respaldo. Tus datos no cambiaron.",
-                path: "restoreBackup",
-            });
-        }
+                throw CustomError.internalServer({
+                    message: "No se pudo restaurar el respaldo. Tus datos no cambiaron.",
+                    path: "restoreBackup",
+                });
+            }
+        });
     }
 
     private async readStoredValues(): Promise<StoredValue[]> {

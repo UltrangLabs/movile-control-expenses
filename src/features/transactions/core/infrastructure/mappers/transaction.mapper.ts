@@ -17,6 +17,16 @@ export class TransactionMapperImpl implements TransactionMapper {
             });
         }
 
+        const date = new Date(rawObject.date as string | number | Date);
+
+        // An invalid date would be lost when the list is saved again
+        if (Number.isNaN(date.getTime())) {
+            throw CustomError.badRequest({
+                payload: [{ message: "Hay una transacción con la fecha dañada", path: "date" }],
+                path: "date",
+            });
+        }
+
         return new TransactionEntity({
             id: rawObject.id as string,
             type: rawObject.type as TransactionType,
@@ -24,7 +34,7 @@ export class TransactionMapperImpl implements TransactionMapper {
             categoryId: rawObject.categoryId as string,
             description: rawObject.description as string,
             accountId: rawObject.accountId,
-            date: new Date(rawObject.date as string | number | Date),
+            date,
         });
     }
 

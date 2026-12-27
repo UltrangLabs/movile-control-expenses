@@ -4,6 +4,7 @@ import { Plus, X } from "lucide-react";
 import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 
 import { ICON_SIZES, THEME_BORDERS, THEME_COLORS } from "src/shared/constants/theme.constant";
+import { useBackHandler } from "src/shared/hooks/use-back-handler.hook";
 
 import type { AccountWithBalance } from "src/features/accounts/core/domain/interfaces/account-with-balance.interface";
 
@@ -19,6 +20,8 @@ interface AccountsSidebarProps {
 export const AccountsSidebar = (props: AccountsSidebarProps): ReactElement => {
     const { isOpen, onClose: handleOnClose, onAddAccount: handleOnAddAccount } = props;
     const { accounts, totalNet } = useAccountBalances();
+
+    useBackHandler(handleOnClose, isOpen);
 
     return (
         <>

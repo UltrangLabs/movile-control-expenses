@@ -38,6 +38,15 @@ export const getPageTitle = (pathname: string): string => {
     return [...APP_ROUTES, ...SUB_PAGES].find(({ path }) => matchPath(path, pathname))?.title ?? "";
 };
 
+/** Page that opens when going back, or null from the home page. */
+export const getParentPath = (pathname: string): string | null => {
+    if (pathname === APP_PATHS.HOME) {
+        return null;
+    }
+
+    return SUB_PAGES.some(({ path }) => matchPath(path, pathname)) ? APP_PATHS.MORE : APP_PATHS.HOME;
+};
+
 /** A sub page also marks its parent as active. */
 export const checkIsActiveRoute = (routePath: string, pathname: string): boolean => {
     return matchPath({ path: routePath, end: routePath === APP_PATHS.HOME }, pathname) !== null;

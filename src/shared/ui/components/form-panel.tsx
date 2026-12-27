@@ -1,6 +1,8 @@
 import type { ReactElement, ReactNode } from "react";
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
 
+import { useBackHandler } from "src/shared/hooks/use-back-handler.hook";
+
 interface FormPanelProps {
     readonly label: string;
     readonly children: ReactNode;
@@ -10,6 +12,8 @@ interface FormPanelProps {
 /** Full screen on phones, side panel on tablets. */
 export const FormPanel = (props: FormPanelProps): ReactElement => {
     const { label, children, onClose: handleClose } = props;
+
+    useBackHandler(handleClose);
 
     return (
         <Dialog open onClose={handleClose} aria-label={label} className="relative z-50">

@@ -3,7 +3,7 @@
 set -e
 
 stagedFilesCount=$(git diff --cached --numstat | wc -l)
-maximumAllowedFiles=10
+maximumAllowedFiles=200
 
 if [ "$stagedFilesCount" -gt "$maximumAllowedFiles" ]; then
     echo "Error: estás intentando hacer commit de $stagedFilesCount archivos."

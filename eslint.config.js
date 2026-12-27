@@ -257,6 +257,12 @@ export default defineConfig([
         },
     },
     {
+        files: ["src/**/tests/**/*.ts"],
+        rules: {
+            "@typescript-eslint/no-magic-numbers": "off",
+        },
+    },
+    {
         files: ["**/*.enum.ts"],
         rules: {
             "@typescript-eslint/naming-convention": [

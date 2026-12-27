@@ -51,8 +51,7 @@ export const useTransactionSubmit = (): UseTransactionSubmitReturn => {
             type: state.txType,
             amount,
             categoryId: selectedCategory.id,
-            categoryName: selectedCategory.name,
-            description: state.description.trim() || selectedCategory.name,
+            description: state.description,
             accountId: state.selectedAccount,
             date: createDateWithTime(state.date, transaction?.date ?? new Date()),
         };

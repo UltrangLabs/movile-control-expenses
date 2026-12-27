@@ -16,7 +16,6 @@ const createTransaction = (accountId: string, type: TransactionType, amount: num
         type,
         amount,
         categoryId: "category",
-        categoryName: "Ocio",
         description: "Ocio",
         accountId,
         date: new Date(2020, 0, 1),

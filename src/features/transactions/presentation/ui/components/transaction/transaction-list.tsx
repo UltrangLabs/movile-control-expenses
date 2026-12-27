@@ -7,8 +7,6 @@ import { useTransactionPanel } from "src/features/transactions/presentation/hook
 import { useGetCategories } from "src/features/transactions/presentation/hooks/use-cases/categories/get-categories.hook";
 import { TransactionItem } from "src/features/transactions/presentation/ui/components/transaction/transaction-item";
 
-const FALLBACK_CATEGORY = { icon: "📦", color: "#6b7280" };
-
 interface TransactionListProps {
     readonly transactions: TransactionEntity[];
 }
@@ -21,15 +19,14 @@ export const TransactionList = ({ transactions }: TransactionListProps): ReactEl
     return (
         <ul className="space-y-2">
             {transactions.map((transaction) => {
-                const category = categories.find(({ id }) => id === transaction.categoryId) ?? FALLBACK_CATEGORY;
+                const category = categories.find(({ id }) => id === transaction.categoryId);
                 const account = accounts.find(({ id }) => id === transaction.accountId);
 
                 return (
                     <TransactionItem
                         key={transaction.id}
                         transaction={transaction}
-                        categoryIcon={category.icon}
-                        categoryColor={category.color}
+                        category={category}
                         accountName={account?.name ?? "—"}
                         onEdit={handleEditOpen}
                     />

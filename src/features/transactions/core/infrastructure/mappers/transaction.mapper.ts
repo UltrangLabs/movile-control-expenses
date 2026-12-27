@@ -22,7 +22,6 @@ export class TransactionMapperImpl implements TransactionMapper {
             type: rawObject.type as TransactionType,
             amount: rawObject.amount as number,
             categoryId: rawObject.categoryId as string,
-            categoryName: rawObject.categoryName as string,
             description: rawObject.description as string,
             accountId: rawObject.accountId,
             date: new Date(rawObject.date as string | number | Date),

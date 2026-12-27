@@ -22,7 +22,7 @@ export function DashboardView() {
     const { data: transactions = [] } = useGetTransactions();
 
     const [isBalanceVisible, setIsBalanceVisible] = useState<boolean>(true);
-    const { handlePanelOpen: handleNewExpenseClick } = useTransactionPanel();
+    const { handleCreateOpen: handleNewExpenseClick } = useTransactionPanel();
     const { data: budgetData } = useGetBudget();
     const budget = budgetData?.amount ?? 0;
 

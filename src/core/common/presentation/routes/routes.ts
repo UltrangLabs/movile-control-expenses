@@ -1,3 +1,4 @@
+import { matchPath } from "react-router-dom";
 import type { LucideIcon } from "lucide-react";
 import { Home, MoreHorizontal, TrendingDown, Wallet } from "lucide-react";
 
@@ -6,6 +7,7 @@ export const APP_PATHS = {
     TRANSACTIONS: "/transactions",
     ACCOUNTS: "/accounts",
     MORE: "/more",
+    CATEGORIES: "/more/categories",
 } as const;
 
 export interface AppRoute {
@@ -22,3 +24,15 @@ export const APP_ROUTES: AppRoute[] = [
     { id: "accounts", path: APP_PATHS.ACCOUNTS, label: "Cuentas", title: "Cuentas", icon: Wallet },
     { id: "more", path: APP_PATHS.MORE, label: "Más", title: "Más", icon: MoreHorizontal },
 ];
+
+/** Pages without their own button in the navigation bars. */
+const SUB_PAGES = [{ path: APP_PATHS.CATEGORIES, title: "Categorías" }];
+
+export const getPageTitle = (pathname: string): string => {
+    return [...APP_ROUTES, ...SUB_PAGES].find(({ path }) => matchPath(path, pathname))?.title ?? "";
+};
+
+/** A sub page also marks its parent as active. */
+export const checkIsActiveRoute = (routePath: string, pathname: string): boolean => {
+    return matchPath({ path: routePath, end: routePath === APP_PATHS.HOME }, pathname) !== null;
+};

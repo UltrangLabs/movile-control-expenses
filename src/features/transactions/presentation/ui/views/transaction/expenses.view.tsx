@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 
 import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 
 import { useTransactionPanel } from "src/features/transactions/presentation/hooks/logic/transaction/use-transaction-panel.hook";
 import { useGetCategories } from "src/features/transactions/presentation/hooks/use-cases/categories/get-categories.hook";
 import { useGetTransactions } from "src/features/transactions/presentation/hooks/use-cases/transactions/get-transactions.hook";
+import { CategoryIconImage } from "src/features/transactions/presentation/ui/components/category/category-icon-image";
 import { TransactionList } from "src/features/transactions/presentation/ui/components/transaction/transaction-list";
 import { TransactionPanel } from "src/features/transactions/presentation/ui/components/transaction/transaction-panel";
 
@@ -16,12 +17,12 @@ export function ExpensesView() {
     const { data: categories = [] } = useGetCategories();
     const [filter, setFilter] = useState<Filter>("all");
     const [category, setCategory] = useState<string>("all");
-    const { handlePanelOpen: handleNewExpenseClick } = useTransactionPanel();
+    const { handleCreateOpen: handleNewExpenseClick } = useTransactionPanel();
 
     const filtered = transactions
         .filter((transaction) => {
             const hasType = filter === "all" || transaction.type === filter;
-            const hasCategory = category === "all" || transaction.categoryName === category;
+            const hasCategory = category === "all" || transaction.categoryId === category;
 
             return hasType && hasCategory;
         })
@@ -36,8 +37,8 @@ export function ExpensesView() {
         setFilter(filterType);
     };
 
-    const handleCategoryClick = (categoryName: string) => () => {
-        setCategory(categoryName);
+    const handleCategoryClick = (categoryId: string) => () => {
+        setCategory(categoryId);
     };
 
     return (
@@ -105,10 +106,10 @@ export function ExpensesView() {
                     <CategoryChip
                         key={categoryItem.id}
                         label={categoryItem.name}
-                        isActive={category === categoryItem.name}
-                        onClick={handleCategoryClick(categoryItem.name)}
+                        isActive={category === categoryItem.id}
+                        onClick={handleCategoryClick(categoryItem.id)}
                         color={categoryItem.color}
-                        icon={categoryItem.icon}
+                        icon={<CategoryIconImage icon={categoryItem.icon} />}
                     />
                 ))}
             </div>
@@ -154,7 +155,7 @@ function CategoryChip({
     isActive: boolean;
     onClick: () => void;
     color: string;
-    icon: string;
+    icon: ReactNode;
 }>) {
     const handleChipClick = () => {
         onClick();

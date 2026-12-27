@@ -2,19 +2,24 @@ import type { ReactElement } from "react";
 
 import { currencyFormatHelper, dateFormatHelper, timeFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 
+import type { CategoryEntity } from "src/features/transactions/core/domain/entities/category.entity";
 import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
+import { CATEGORY_COLOR } from "src/features/transactions/core/domain/enums/category-color.enum";
+import { CATEGORY_ICON } from "src/features/transactions/core/domain/enums/category-icon.enum";
 import { TRANSACTION_TYPE } from "src/features/transactions/core/domain/enums/transaction.enum";
+
+import { CategoryIconImage } from "src/features/transactions/presentation/ui/components/category/category-icon-image";
 
 interface TransactionItemProps {
     readonly transaction: TransactionEntity;
-    readonly categoryIcon: string;
-    readonly categoryColor: string;
+    /** It is missing only while the categories load. */
+    readonly category: CategoryEntity | undefined;
     readonly accountName: string;
     readonly onEdit: (transactionId: string) => void;
 }
 
 export const TransactionItem = (props: TransactionItemProps): ReactElement => {
-    const { transaction, categoryIcon, categoryColor, accountName, onEdit } = props;
+    const { transaction, category, accountName, onEdit } = props;
     const isExpense = transaction.type === TRANSACTION_TYPE.EXPENSE;
 
     const handleItemClick = (): void => onEdit(transaction.id);
@@ -29,12 +34,14 @@ export const TransactionItem = (props: TransactionItemProps): ReactElement => {
                 <span
                     aria-hidden="true"
                     className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-lg"
-                    style={{ background: `${categoryColor}25` }}
+                    style={{ background: `${category?.color ?? CATEGORY_COLOR.GRAY}25` }}
                 >
-                    {categoryIcon}
+                    <CategoryIconImage icon={category?.icon ?? CATEGORY_ICON.OTHER} />
                 </span>
                 <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-white">{transaction.description}</span>
+                    <span className="block truncate text-sm font-semibold text-white">
+                        {transaction.description || category?.name}
+                    </span>
                     <span className="block text-xs text-foreground-muted">
                         {dateFormatHelper(transaction.date)} · {timeFormatHelper(transaction.date)} ·{" "}
                         <span className="text-foreground-secondary">{accountName}</span>

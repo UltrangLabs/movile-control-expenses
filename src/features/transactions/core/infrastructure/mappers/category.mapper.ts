@@ -1,6 +1,7 @@
 import { CustomError } from "src/core/errors/domain/entities/custom-error.error";
 
 import { CategoryEntity } from "src/features/transactions/core/domain/entities/category.entity";
+import { CATEGORY_ICON } from "src/features/transactions/core/domain/enums/category-icon.enum";
 
 export interface CategoryMapper {
     toEntity(rawObject: unknown): CategoryEntity;
@@ -11,15 +12,27 @@ export class CategoryMapperImpl implements CategoryMapper {
     public toEntity(rawObject: unknown): CategoryEntity {
         const { id, name, icon, color } = rawObject as Record<string, unknown>;
 
-        if (!id || typeof id !== "string") throw CustomError.badRequest({ payload: [], path: "id" });
-        if (!name || typeof name !== "string") throw CustomError.badRequest({ payload: [], path: "name" });
-        if (!icon || typeof icon !== "string") throw CustomError.badRequest({ payload: [], path: "icon" });
-        if (!color || typeof color !== "string") throw CustomError.badRequest({ payload: [], path: "color" });
+        if (!id || typeof id !== "string")
+            throw CustomError.badRequest({
+                payload: [{ message: "Hay una categoría con datos dañados", path: "id" }],
+                path: "id",
+            });
+        if (!name || typeof name !== "string")
+            throw CustomError.badRequest({
+                payload: [{ message: "Hay una categoría con datos dañados", path: "name" }],
+                path: "name",
+            });
+        if (!color || typeof color !== "string")
+            throw CustomError.badRequest({
+                payload: [{ message: "Hay una categoría con datos dañados", path: "color" }],
+                path: "color",
+            });
 
         return new CategoryEntity({
             id,
             name,
-            icon,
+            // An icon outside the catalog must not prevent the app from opening
+            icon: Object.values(CATEGORY_ICON).find((knownIcon) => knownIcon === icon) ?? CATEGORY_ICON.OTHER,
             color,
         });
     }

@@ -9,5 +9,7 @@ export abstract class TransactionDataSource {
     public abstract saveTransaction(transaction: TransactionEntity): Promise<void>;
     public abstract createTransaction(createDto: CreateTransactionDto): Promise<TransactionEntity>;
     public abstract updateTransaction(id: string, updateDto: UpdateTransactionDto): Promise<TransactionEntity>;
+    /** Moves every transaction of a category to another one. */
+    public abstract replaceCategory(categoryId: string, replacementId: string): Promise<void>;
     public abstract deleteTransaction(id: string): Promise<void>;
 }

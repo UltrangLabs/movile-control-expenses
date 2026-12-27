@@ -1,6 +1,8 @@
 import type { UUIDHelper } from "src/core/common/domain/types/uuid.type";
 
 import { CategoryEntity } from "src/features/transactions/core/domain/entities/category.entity";
+import { CATEGORY_COLOR } from "src/features/transactions/core/domain/enums/category-color.enum";
+import { CATEGORY_ICON } from "src/features/transactions/core/domain/enums/category-icon.enum";
 
 export interface DefaultCategoriesGenerator {
     create(): CategoryEntity[];
@@ -11,14 +13,54 @@ export class DefaultCategoriesGeneratorImpl implements DefaultCategoriesGenerato
 
     public create(): CategoryEntity[] {
         return [
-            new CategoryEntity({ id: this.uuidGenerator(), name: "Alimentos", icon: "🍔", color: "#f97316" }),
-            new CategoryEntity({ id: this.uuidGenerator(), name: "Transporte", icon: "🚗", color: "#3b82f6" }),
-            new CategoryEntity({ id: this.uuidGenerator(), name: "Ocio", icon: "🎬", color: "#a855f7" }),
-            new CategoryEntity({ id: this.uuidGenerator(), name: "Salud", icon: "💊", color: "#ec4899" }),
-            new CategoryEntity({ id: this.uuidGenerator(), name: "Compras", icon: "🛍️", color: "#eab308" }),
-            new CategoryEntity({ id: this.uuidGenerator(), name: "Servicios", icon: "⚡", color: "#14b8a6" }),
-            new CategoryEntity({ id: this.uuidGenerator(), name: "Educación", icon: "📚", color: "#6366f1" }),
-            new CategoryEntity({ id: this.uuidGenerator(), name: "Otros", icon: "📦", color: "#6b7280" }),
+            new CategoryEntity({
+                id: this.uuidGenerator(),
+                name: "Alimentos",
+                icon: CATEGORY_ICON.FOOD,
+                color: CATEGORY_COLOR.ORANGE,
+            }),
+            new CategoryEntity({
+                id: this.uuidGenerator(),
+                name: "Transporte",
+                icon: CATEGORY_ICON.TRANSPORT,
+                color: CATEGORY_COLOR.BLUE,
+            }),
+            new CategoryEntity({
+                id: this.uuidGenerator(),
+                name: "Ocio",
+                icon: CATEGORY_ICON.LEISURE,
+                color: CATEGORY_COLOR.PURPLE,
+            }),
+            new CategoryEntity({
+                id: this.uuidGenerator(),
+                name: "Salud",
+                icon: CATEGORY_ICON.HEALTH,
+                color: CATEGORY_COLOR.PINK,
+            }),
+            new CategoryEntity({
+                id: this.uuidGenerator(),
+                name: "Compras",
+                icon: CATEGORY_ICON.SHOPPING,
+                color: CATEGORY_COLOR.YELLOW,
+            }),
+            new CategoryEntity({
+                id: this.uuidGenerator(),
+                name: "Servicios",
+                icon: CATEGORY_ICON.SERVICES,
+                color: CATEGORY_COLOR.TEAL,
+            }),
+            new CategoryEntity({
+                id: this.uuidGenerator(),
+                name: "Educación",
+                icon: CATEGORY_ICON.EDUCATION,
+                color: CATEGORY_COLOR.INDIGO,
+            }),
+            new CategoryEntity({
+                id: this.uuidGenerator(),
+                name: "Otros",
+                icon: CATEGORY_ICON.OTHER,
+                color: CATEGORY_COLOR.GRAY,
+            }),
         ];
     }
 }

@@ -1,6 +1,7 @@
 import type { CategoryEntity } from "src/features/transactions/core/domain/entities/category.entity";
 
 import { useTransactionInputs } from "src/features/transactions/presentation/hooks/logic/transaction/use-transaction-inputs.hook";
+import { CategoryIconImage } from "src/features/transactions/presentation/ui/components/category/category-icon-image";
 
 interface CategoryItemProps {
     readonly categories: CategoryEntity[];
@@ -28,7 +29,7 @@ function CategoryItem({ categories, categoryItem, selectedId, onSelect: handleSe
                 }}
                 aria-hidden="true"
             >
-                {categoryItem.icon}
+                <CategoryIconImage icon={categoryItem.icon} />
             </div>
             <span
                 className="text-[10px] font-medium text-center w-12 truncate"

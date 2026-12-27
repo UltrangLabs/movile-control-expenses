@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
 import { useState } from "react";
-import { matchPath, Outlet, useLocation } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 
 import { monthFormatHelper } from "src/core/adapters/format/di/format.dependencies";
-import { APP_ROUTES } from "src/core/common/presentation/routes/routes";
+import { getPageTitle } from "src/core/common/presentation/routes/routes";
 
 import { AccountsSidebar } from "src/shared/ui/components/accounts-sidebar";
 import { BottomNav } from "src/shared/ui/components/bottom-nav";
@@ -26,7 +26,7 @@ export const AppLayout = (): ReactElement => {
     const { isLoading: isLoadingTransactions } = useGetTransactions();
     const { isLoading: isLoadingBudget } = useGetBudget();
 
-    const pageTitle = APP_ROUTES.find((route) => matchPath(route.path, pathname))?.title ?? "";
+    const pageTitle = getPageTitle(pathname);
 
     const handleOnSidebarClose = (): void => setIsSidebarOpen(false);
     const handleOnAddAccount = (): void => {

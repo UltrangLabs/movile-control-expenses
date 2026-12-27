@@ -24,6 +24,10 @@ export class TransactionRepositoryImpl implements TransactionRepository {
         return this.transactionDataSource.updateTransaction(id, updateDto);
     }
 
+    public replaceCategory(categoryId: string, replacementId: string): Promise<void> {
+        return this.transactionDataSource.replaceCategory(categoryId, replacementId);
+    }
+
     public deleteTransaction(id: string): Promise<void> {
         return this.transactionDataSource.deleteTransaction(id);
     }

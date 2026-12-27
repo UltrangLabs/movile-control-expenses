@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Bell, Plus, Wallet } from "lucide-react";
 
 import { currencyFormatHelper, monthFormatHelper } from "src/core/adapters/format/di/format.dependencies";
-import { APP_ROUTES } from "src/core/common/presentation/routes/routes";
+import { APP_ROUTES, checkIsActiveRoute } from "src/core/common/presentation/routes/routes";
 
 import { ICON_SIZES, THEME_BORDERS, THEME_COLORS, THEME_GRADIENTS, THEME_SHADOWS } from "src/shared/constants/theme.constant";
 
@@ -14,7 +14,7 @@ export const SideNav = (): ReactElement => {
     const { accounts, totalNet } = useAccountBalances();
     const location = useLocation();
     const navigate = useNavigate();
-    const { handlePanelOpen: handleOnNewTransaction } = useTransactionPanel();
+    const { handleCreateOpen: handleOnNewTransaction } = useTransactionPanel();
 
     return (
         <aside
@@ -41,7 +41,7 @@ export const SideNav = (): ReactElement => {
             {/* Nav links */}
             <nav className="flex-1 px-3 space-y-1 overflow-y-auto">
                 {APP_ROUTES.map((item) => {
-                    const isActive = location.pathname === item.path;
+                    const isActive = checkIsActiveRoute(item.path, location.pathname);
                     const handleNavClick = () => {
                         navigate(item.path);
                     };

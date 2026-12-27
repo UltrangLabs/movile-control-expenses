@@ -31,6 +31,6 @@ export class DataSourceFactoryImpl implements TransactionsDataSourceFactory {
     }
 
     public createCategoryDataSource(): CategoryDatasource {
-        return new CategoryDataSourcePreferences(this.defaultCategoriesGenerator, this.categoryMapper);
+        return new CategoryDataSourcePreferences(this.defaultCategoriesGenerator, this.categoryMapper, this.uuidGen);
     }
 }

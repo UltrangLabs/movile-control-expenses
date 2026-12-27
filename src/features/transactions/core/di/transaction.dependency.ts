@@ -11,11 +11,16 @@ import { CategoriesRepositoryImpl } from "src/features/transactions/core/infrast
 import { TransactionRepositoryImpl } from "src/features/transactions/core/infrastructure/repositories/transaction.repository";
 
 import { BudgetDtoFactoryImpl } from "src/features/transactions/core/application/factories/budget-dto.factory";
+import { CategoryDtoFactoryImpl } from "src/features/transactions/core/application/factories/category-dto.factory";
 import { TransactionDtoFactoryImpl } from "src/features/transactions/core/application/factories/transaction-dto.factory";
 import { GetBudgetUseCase } from "src/features/transactions/core/application/use-cases/budget/get-budget.use-case";
 import { ResetAppUseCase } from "src/features/transactions/core/application/use-cases/budget/reset-app.use-case";
 import { SaveBudgetUseCase } from "src/features/transactions/core/application/use-cases/budget/save-budget.use-case";
+import { CreateCategoryUseCase } from "src/features/transactions/core/application/use-cases/categories/create-category.use-case";
+import { DeleteCategoryUseCase } from "src/features/transactions/core/application/use-cases/categories/delete-category.use-case";
 import { GetCategoriesUseCase } from "src/features/transactions/core/application/use-cases/categories/get-categories.use-case";
+import { ReorderCategoriesUseCase } from "src/features/transactions/core/application/use-cases/categories/reorder-categories.use-case";
+import { UpdateCategoryUseCase } from "src/features/transactions/core/application/use-cases/categories/update-category.use-case";
 import { CreateTransactionUseCase } from "src/features/transactions/core/application/use-cases/transactions/create-transaction.use-case";
 import { DeleteTransactionUseCase } from "src/features/transactions/core/application/use-cases/transactions/delete-transaction.use-case";
 import { GetTransactionsUseCase } from "src/features/transactions/core/application/use-cases/transactions/get-transactions.use-case";
@@ -51,12 +56,14 @@ const categoriesRepository = new CategoriesRepositoryImpl(categoriesDataSource);
 
 //* 4. Validators
 
-const { budgetValidatorContainer, transactionValidatorContainer } = validatorTransactionFeatureContainer;
+const { budgetValidatorContainer, categoryValidatorContainer, transactionValidatorContainer } =
+    validatorTransactionFeatureContainer;
 const { createTransactionValidator, updateTransactionValidator } = transactionValidatorContainer;
 const { createBudgetValidator } = budgetValidatorContainer;
 
 //* 5. Factories
 const transactionDtoFactory = new TransactionDtoFactoryImpl(createTransactionValidator, updateTransactionValidator);
+const categoryDtoFactory = new CategoryDtoFactoryImpl(categoryValidatorContainer.saveCategoryValidator);
 const budgetDtoFactory = new BudgetDtoFactoryImpl(createBudgetValidator);
 
 //* 6. Use Cases
@@ -73,6 +80,10 @@ const resetAppUseCase = new ResetAppUseCase(budgetRepository);
 
 // Categories Use Cases
 const getCategoriesUseCase = new GetCategoriesUseCase(categoriesRepository);
+const createCategoryUseCase = new CreateCategoryUseCase(categoriesRepository, categoryDtoFactory);
+const updateCategoryUseCase = new UpdateCategoryUseCase(categoriesRepository, categoryDtoFactory);
+const deleteCategoryUseCase = new DeleteCategoryUseCase(categoriesRepository, transactionRepository);
+const reorderCategoriesUseCase = new ReorderCategoriesUseCase(categoriesRepository);
 
 //* 7. Use Cases Actions
 // Transactions actions
@@ -88,3 +99,7 @@ export const ExecuteResetAppUseCase = resetAppUseCase.execute.bind(resetAppUseCa
 
 // Categories actions
 export const ExecuteGetCategoriesUseCase = getCategoriesUseCase.execute.bind(getCategoriesUseCase);
+export const ExecuteCreateCategoryUseCase = createCategoryUseCase.execute.bind(createCategoryUseCase);
+export const ExecuteUpdateCategoryUseCase = updateCategoryUseCase.execute.bind(updateCategoryUseCase);
+export const ExecuteDeleteCategoryUseCase = deleteCategoryUseCase.execute.bind(deleteCategoryUseCase);
+export const ExecuteReorderCategoriesUseCase = reorderCategoriesUseCase.execute.bind(reorderCategoriesUseCase);

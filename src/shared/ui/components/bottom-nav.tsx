@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Plus } from "lucide-react";
 
 import type { AppRoute } from "src/core/common/presentation/routes/routes";
-import { APP_ROUTES } from "src/core/common/presentation/routes/routes";
+import { APP_ROUTES, checkIsActiveRoute } from "src/core/common/presentation/routes/routes";
 
 import { ICON_SIZES, THEME_BORDERS, THEME_COLORS, THEME_GRADIENTS, THEME_SHADOWS } from "src/shared/constants/theme.constant";
 
@@ -12,7 +12,7 @@ import { useTransactionPanel } from "src/features/transactions/presentation/hook
 export const BottomNav = (): ReactElement => {
     const location = useLocation();
     const navigate = useNavigate();
-    const { handlePanelOpen: handleOnNewTransaction } = useTransactionPanel();
+    const { handleCreateOpen: handleOnNewTransaction } = useTransactionPanel();
 
     const routerLeftSlice = 2;
     const routerRightSlice = 4;
@@ -33,7 +33,7 @@ export const BottomNav = (): ReactElement => {
                 }}
             >
                 {navItemsLeft.map((item) => {
-                    const isActive = location.pathname === item.path;
+                    const isActive = checkIsActiveRoute(item.path, location.pathname);
                     const handleNavClick = () => {
                         navigate(item.path);
                     };
@@ -59,7 +59,7 @@ export const BottomNav = (): ReactElement => {
                 </div>
 
                 {navItemsRight.map((item) => {
-                    const isActive = location.pathname === item.path;
+                    const isActive = checkIsActiveRoute(item.path, location.pathname);
                     const handleNavClick = () => {
                         navigate(item.path);
                     };

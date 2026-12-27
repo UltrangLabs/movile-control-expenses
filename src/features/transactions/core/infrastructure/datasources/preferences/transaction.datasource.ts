@@ -49,7 +49,6 @@ export class TransactionDataSourcePreferences implements TransactionDataSource {
                 type: transaction.type,
                 amount: transaction.amount,
                 categoryId: transaction.categoryId,
-                categoryName: transaction.categoryName,
                 description: transaction.description,
                 accountId: transaction.accountId,
                 date: transaction.date,
@@ -79,7 +78,6 @@ export class TransactionDataSourcePreferences implements TransactionDataSource {
             type: dto.type,
             amount: dto.amount,
             categoryId: dto.categoryId,
-            categoryName: dto.categoryName,
             description: dto.description,
             accountId: dto.accountId,
             date: dto.date,
@@ -94,13 +92,23 @@ export class TransactionDataSourcePreferences implements TransactionDataSource {
             type: dto.type,
             amount: dto.amount,
             categoryId: dto.categoryId,
-            categoryName: dto.categoryName,
             description: dto.description,
             accountId: dto.accountId,
             date: dto.date,
         });
 
         return updatedTransaction;
+    }
+
+    public async replaceCategory(categoryId: string, replacementId: string): Promise<void> {
+        const transactions = await this.getTransactions();
+        const updatedTransactions = transactions.map((transaction) => {
+            return transaction.categoryId === categoryId
+                ? new TransactionEntity({ ...transaction, categoryId: replacementId })
+                : transaction;
+        });
+
+        await Preferences.set({ key: this.storageKey, value: JSON.stringify(updatedTransactions) });
     }
 
     public async deleteTransaction(id: string): Promise<void> {

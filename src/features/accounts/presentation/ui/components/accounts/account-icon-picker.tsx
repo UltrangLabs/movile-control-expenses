@@ -1,5 +1,7 @@
 import type { ReactElement } from "react";
 
+import { OptionGrid } from "src/shared/ui/components/option-grid";
+
 import { ACCOUNT_ICON, type AccountIcon } from "src/features/accounts/core/domain/enums/account-icon.enum";
 
 const ICON_LABELS: Record<AccountIcon, string> = {
@@ -13,33 +15,13 @@ const ICON_LABELS: Record<AccountIcon, string> = {
     [ACCOUNT_ICON.TRAVEL]: "Viaje",
 };
 
+const ICON_OPTIONS = Object.values(ACCOUNT_ICON).map((icon) => ({ value: icon, label: ICON_LABELS[icon], content: icon }));
+
 interface AccountIconPickerProps {
     readonly selectedIcon: string;
     readonly onSelect: (icon: AccountIcon) => void;
 }
 
-export const AccountIconPicker = ({ selectedIcon, onSelect }: AccountIconPickerProps): ReactElement => {
-    return (
-        <div role="group" aria-label="Ícono" className="grid grid-cols-4 gap-3">
-            {Object.values(ACCOUNT_ICON).map((icon) => {
-                const isSelected = icon === selectedIcon;
-                const handleIconClick = (): void => onSelect(icon);
-
-                return (
-                    <button
-                        key={icon}
-                        type="button"
-                        onClick={handleIconClick}
-                        aria-label={ICON_LABELS[icon]}
-                        aria-pressed={isSelected}
-                        className={`h-14 rounded-2xl border-2 bg-surface text-2xl transition-colors ${
-                            isSelected ? "border-primary-light" : "border-transparent"
-                        }`}
-                    >
-                        {icon}
-                    </button>
-                );
-            })}
-        </div>
-    );
+export const AccountIconPicker = ({ selectedIcon, onSelect: handleSelect }: AccountIconPickerProps): ReactElement => {
+    return <OptionGrid label="Ícono" options={ICON_OPTIONS} selectedValue={selectedIcon} onSelect={handleSelect} />;
 };

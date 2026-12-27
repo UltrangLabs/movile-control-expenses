@@ -39,8 +39,7 @@ const getInitialState = (accounts: AccountWithBalance[], transaction?: Transacti
         txType: transaction.type,
         amount: String(transaction.amount),
         categoryId: transaction.categoryId,
-        // The category name is the default description, so it must follow a category change
-        description: transaction.description === transaction.categoryName ? "" : transaction.description,
+        description: transaction.description,
         date: formatDateInputValue(transaction.date),
         selectedAccount: transaction.accountId,
     };

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 9 to 11: only with end-to-end encryption, or directly from one device to another -->
+<full-backup-content>
+    <include domain="sharedpref" path="CapacitorStorage.xml" requireFlags="clientSideEncryption" />
+    <include domain="sharedpref" path="CapacitorStorage.xml" requireFlags="deviceToDeviceTransfer" />
+</full-backup-content>

@@ -27,7 +27,7 @@ La información se procesa solo en su dispositivo, para:
 Sus datos se guardan en el almacenamiento privado de la Aplicación en su dispositivo. Pueden salir de él solo en estos casos:
 
 - **Respaldo creado por usted:** la opción "Crear respaldo" guarda un archivo en la carpeta Documentos y le permite compartirlo. **Ese archivo no está cifrado:** quien lo tenga puede leer su información financiera. Usted decide dónde guardarlo y con quién compartirlo. Si lo envía a otra aplicación o servicio, se aplica la política de privacidad de ese servicio.
-- **Copia de seguridad de Android:** si la tiene activada en su dispositivo, Android puede incluir los datos de la Aplicación en la copia de seguridad de su cuenta de Google. Esa copia la gestiona Google según su propia política de privacidad, y Ultrang no tiene acceso a ella. Puede desactivarla en los ajustes de su dispositivo.
+- **Copia de seguridad de Android:** si la tiene activada en su dispositivo, Android puede incluir los datos de la Aplicación en la copia de seguridad de su cuenta de Google, solo en Android 9 o posterior y si esa copia está cifrada de extremo a extremo. Esa copia la gestiona Google según su propia política de privacidad, y Ultrang no tiene acceso a ella. Puede desactivarla en los ajustes de su dispositivo.
 
 **4. Compartición de los datos**
 

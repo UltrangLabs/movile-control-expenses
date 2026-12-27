@@ -56,6 +56,8 @@ const createAppData = async (): Promise<void> => {
 
 const exportContent = async (): Promise<string> => files.get(await ExecuteExportBackupUseCase()) ?? "";
 
+const createFile = (content: string): File => new File([content], "backup.json");
+
 describe("backup", () => {
     beforeEach(() => {
         storage.clear();
@@ -69,13 +71,13 @@ describe("backup", () => {
         const savedData = new Map(storage);
 
         await createAppData();
-        await ExecuteRestoreBackupUseCase(await ExecuteReadBackupUseCase(content));
+        await ExecuteRestoreBackupUseCase(await ExecuteReadBackupUseCase(createFile(content)));
 
         expect(new Map(storage)).toEqual(savedData);
     });
 
     it("can export and restore an app without transactions or budget", async () => {
-        const backup = await ExecuteReadBackupUseCase(await exportContent());
+        const backup = await ExecuteReadBackupUseCase(createFile(await exportContent()));
 
         await ExecuteRestoreBackupUseCase(backup);
 
@@ -85,7 +87,7 @@ describe("backup", () => {
     it.each(["accounts", "categories", "transactions", "budget"])(
         "recovers the previous data when saving %s fails",
         async (key) => {
-            const backup = await ExecuteReadBackupUseCase(await exportContent());
+            const backup = await ExecuteReadBackupUseCase(createFile(await exportContent()));
             await createAppData();
             const previousData = new Map(storage);
             failure.key = key;
@@ -113,17 +115,36 @@ describe("backup", () => {
             JSON.stringify({ ...backup, transactions: [transaction, transaction] }),
             JSON.stringify({ ...backup, transactions: [{ ...transaction, amount: "12" }] }),
             JSON.stringify({ ...backup, transactions: [{ ...transaction, date: "ayer" }] }),
+            JSON.stringify({ ...backup, transactions: [{ ...transaction, description: "a".repeat(1001) }] }),
+            JSON.stringify(backup).replace('"budget":500', '"budget":1e999'),
             JSON.stringify({ ...backup, transactions: [{ ...transaction, categoryId: crypto.randomUUID() }] }),
         ];
 
         for (const content of invalidContents) {
-            await expect(ExecuteReadBackupUseCase(content), content).rejects.toThrow("no es un respaldo válido");
+            await expect(ExecuteReadBackupUseCase(createFile(content)), content).rejects.toThrow("no es un respaldo válido");
         }
     });
 
     it("explains that a backup from a newer version needs an update", async () => {
         const backup = JSON.parse(await exportContent());
 
-        await expect(ExecuteReadBackupUseCase(JSON.stringify({ ...backup, version: 2 }))).rejects.toThrow("versión más nueva");
+        await expect(ExecuteReadBackupUseCase(createFile(JSON.stringify({ ...backup, version: 2 })))).rejects.toThrow(
+            "versión más nueva",
+        );
+    });
+
+    it("rejects a huge file without reading it", async () => {
+        const text = vi.fn(async () => "{}");
+
+        await expect(ExecuteReadBackupUseCase({ size: 20_000_001, text })).rejects.toThrow("no es un respaldo válido");
+        expect(text).not.toHaveBeenCalled();
+    });
+
+    it("ignores the fields that the app does not know", async () => {
+        const content = (await exportContent()).replace("{", '{"__proto__":{"isAdmin":true},"script":"x",');
+        const backup = await ExecuteReadBackupUseCase(createFile(content));
+
+        expect(backup).not.toHaveProperty("script");
+        expect({}).not.toHaveProperty("isAdmin");
     });
 });

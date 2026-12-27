@@ -9,7 +9,7 @@ import { ExecuteReadBackupUseCase } from "src/features/backup/core/di/backup.dep
 export const useReadBackup = (): MutationResult<BackupEntity, Error, File> => {
     const { mutate, isPending, isError, error, isSuccess } = useMutation({
         meta: { hasInlineError: true },
-        mutationFn: async (file: File) => ExecuteReadBackupUseCase(await file.text()),
+        mutationFn: (file: File) => ExecuteReadBackupUseCase(file),
     });
 
     return {

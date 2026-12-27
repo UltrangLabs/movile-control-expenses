@@ -7,19 +7,22 @@ import { TRANSACTION_TYPE } from "src/features/transactions/core/domain/enums/tr
 
 const COLOR_REGEX = /^#[0-9a-f]{6}$/i;
 
+// Far above what the forms allow, so it only stops manipulated files
+const MAX_TEXT_CHARACTERS = 1000;
+
 const DateSchema = z.iso.datetime().transform((value) => new Date(value));
 
 const AccountSchema = z.object({
     id: z.uuid(),
-    name: z.string().min(1),
+    name: z.string().min(1).max(MAX_TEXT_CHARACTERS),
     type: z.enum(ACCOUNT_TYPE),
-    icon: z.string().min(1),
+    icon: z.string().min(1).max(MAX_TEXT_CHARACTERS),
     initialBalance: z.number(),
 });
 
 const CategorySchema = z.object({
     id: z.uuid(),
-    name: z.string().min(1),
+    name: z.string().min(1).max(MAX_TEXT_CHARACTERS),
     // As when the app opens, an unknown icon does not invalidate the category
     icon: z.enum(CATEGORY_ICON).catch(CATEGORY_ICON.OTHER),
     color: z.string().regex(COLOR_REGEX),
@@ -30,7 +33,7 @@ const TransactionSchema = z.object({
     type: z.enum(TRANSACTION_TYPE),
     amount: z.number().positive(),
     categoryId: z.uuid(),
-    description: z.string(),
+    description: z.string().max(MAX_TEXT_CHARACTERS),
     accountId: z.uuid(),
     date: DateSchema,
 });

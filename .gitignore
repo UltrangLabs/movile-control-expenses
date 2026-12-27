@@ -28,3 +28,14 @@ dist-ssr
 .docs/demo
 references/
 scratch_replace.js
+
+# Keys and passwords: never in the repository
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+google-services.json

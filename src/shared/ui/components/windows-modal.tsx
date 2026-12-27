@@ -1,57 +1,29 @@
-import { Fragment } from "react";
-import { Dialog, DialogPanel, Transition, TransitionChild } from "@headlessui/react";
-import { PlusCircleIcon } from "@heroicons/react/24/solid";
+import type { ReactElement, ReactNode } from "react";
+import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
 
-import { useTransactionModal } from "src/features/transactions/presentation/hooks/logic/transaction/use-transaction-modal.hook";
-
-interface TransactionModalProps {
-    children: React.ReactNode;
+interface WindowsModalProps {
+    /** Name of the window for assistive technology. */
+    readonly label: string;
+    readonly children: ReactNode;
+    readonly onClose: () => void;
+    /** Use "alertdialog" when the user must answer before continuing. */
+    readonly role?: "dialog" | "alertdialog";
 }
 
-export default function TransactionModal({ children }: TransactionModalProps) {
-    const { isModalOpen, handleShowModal, handleCloseModal } = useTransactionModal();
+/** Centered window for short content, such as confirmations and notices. For forms, use FormPanel. */
+export const WindowsModal = (props: WindowsModalProps): ReactElement => {
+    const { label, children, onClose: handleClose, role = "dialog" } = props;
 
     return (
-        <>
-            <div className="fixed right-5 bottom-5 flex items-center justify-center">
-                <button type="button" onClick={handleShowModal}>
-                    <PlusCircleIcon className="w-16 h-16 text-primary rounded-full" />
-                </button>
+        <Dialog open onClose={handleClose} role={role} aria-label={label} className="relative z-50">
+            <DialogBackdrop className="fixed inset-0 bg-black/50 animate-in fade-in" />
+            <div className="fixed inset-0 overflow-y-auto">
+                <div className="flex min-h-full items-center justify-center p-4">
+                    <DialogPanel className="w-full max-w-sm rounded-2xl bg-surface p-5 shadow-xl animate-in fade-in zoom-in-95">
+                        {children}
+                    </DialogPanel>
+                </div>
             </div>
-
-            <Transition appear show={isModalOpen} as={Fragment}>
-                <Dialog as="div" className="relative z-10" onClose={handleCloseModal}>
-                    <TransitionChild
-                        as={Fragment}
-                        enter="ease-out duration-300"
-                        enterFrom="opacity-0"
-                        enterTo="opacity-100"
-                        leave="ease-in duration-200"
-                        leaveFrom="opacity-100"
-                        leaveTo="opacity-0"
-                    >
-                        <div className="fixed inset-0 bg-black/75" />
-                    </TransitionChild>
-
-                    <div className="fixed inset-0 overflow-y-auto">
-                        <div className="flex min-h-full items-center justify-center p-4 text-center">
-                            <TransitionChild
-                                as={Fragment}
-                                enter="ease-out duration-300"
-                                enterFrom="opacity-0 scale-95"
-                                enterTo="opacity-100 scale-100"
-                                leave="ease-in duration-200"
-                                leaveFrom="opacity-100 scale-100"
-                                leaveTo="opacity-0 scale-95"
-                            >
-                                <DialogPanel className="w-full max-w-3xl transform overflow-hidden rounded-2xl bg-bg-surface p-6 text-left align-middle shadow-xl transition-all">
-                                    {children}
-                                </DialogPanel>
-                            </TransitionChild>
-                        </div>
-                    </div>
-                </Dialog>
-            </Transition>
-        </>
+        </Dialog>
     );
-}
+};

@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 
-import { AccountsSidebar } from "src/shared/presentation/ui/components/accounts-sidebar";
-import { BottomNav } from "src/shared/presentation/ui/components/bottom-nav";
-import { SideNav } from "src/shared/presentation/ui/components/side-nav";
-import { TopHeader } from "src/shared/presentation/ui/components/top-header";
-import { AccountsView } from "src/shared/presentation/ui/views/accounts.view";
-import { DashboardView } from "src/shared/presentation/ui/views/dashboard.view";
-import { ExpensesView } from "src/shared/presentation/ui/views/expenses.view";
-import { MoreView } from "src/shared/presentation/ui/views/more-views.view";
+import { AccountsSidebar } from "src/shared/ui/components/accounts-sidebar";
+import { BottomNav } from "src/shared/ui/components/bottom-nav";
+import { SideNav } from "src/shared/ui/components/side-nav";
+import { TopHeader } from "src/shared/ui/components/top-header";
+import { AccountsView } from "src/shared/ui/views/accounts.view";
+import { DashboardView } from "src/shared/ui/views/dashboard.view";
+import { ExpensesView } from "src/shared/ui/views/expenses.view";
+import { MoreView } from "src/shared/ui/views/more-views.view";
 
 import { useGetAccounts } from "src/features/accounts/presentation/hooks/use-cases/accounts/get-accounts.hook";
 import { useGetBudget } from "src/features/transactions/presentation/hooks/use-cases/budget/get-budget.hook";

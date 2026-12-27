@@ -1,6 +1,6 @@
-import type { UUIDHelper } from "src/shared/core/helpers/generators.helper";
-
 import { CategoryEntity } from "src/features/transactions/core/domain/entities/category.entity";
+
+import type { UUIDHelper } from "src/core/common/domain/types/uuid.type";
 
 export interface DefaultCategoriesGenerator {
     create(): CategoryEntity[];

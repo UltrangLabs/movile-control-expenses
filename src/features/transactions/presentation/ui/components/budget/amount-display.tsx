@@ -1,4 +1,4 @@
-import { currencyFormatHelper } from "src/shared/core/helpers/format.helper";
+import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 
 type AmountDisplayProps = {
     readonly label?: string;

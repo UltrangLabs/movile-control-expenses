@@ -1,0 +1,19 @@
+import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
+
+import type { MonthlyExpensesStrategy } from "src/core/adapters/calculations/domain/interface/strategies/monthly-expenses-strategy.interface";
+
+export class MonthlyExpensesContext implements MonthlyExpensesStrategy {
+    private strategy!: MonthlyExpensesStrategy;
+
+    public constructor(strategy: MonthlyExpensesStrategy) {
+        this.setStrategy(strategy);
+    }
+
+    public setStrategy(strategy: MonthlyExpensesStrategy): void {
+        this.strategy = strategy;
+    }
+
+    public calculateMonthlyExpenses(transactions: TransactionEntity[]): number {
+        return this.strategy.calculateMonthlyExpenses(transactions);
+    }
+}

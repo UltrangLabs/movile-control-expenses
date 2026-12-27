@@ -1,5 +1,3 @@
-import { uuidHelper } from "src/shared/core/helpers/generators.helper";
-
 import { DefaultAccountsGeneratorImpl } from "src/features/accounts/core/domain/generators/default-accounts.generator";
 
 import { AccountDataSourcePreferences } from "src/features/accounts/core/infrastructure/datasources/preferences/accounts.datasource";
@@ -7,6 +5,8 @@ import { AccountMapper } from "src/features/accounts/core/infrastructure/mappers
 import { AccountsRepositoryImpl } from "src/features/accounts/core/infrastructure/repositories/accounts.repository";
 
 import { GetAccountsUseCase } from "src/features/accounts/core/application/use-cases/accounts/get-accounts.use-case";
+
+import { uuidHelper } from "src/core/adapters/uuid/di/uuid.dependencies";
 
 //* Generators / Mappers
 export const defaultAccountsFactory = new DefaultAccountsGeneratorImpl(uuidHelper);

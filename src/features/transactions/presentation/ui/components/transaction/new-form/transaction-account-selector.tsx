@@ -1,7 +1,6 @@
 import { ChevronDown } from "lucide-react";
 
-import { currencyFormatHelper } from "src/shared/core/helpers/format.helper";
-
+import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 import { useTransactionAccount } from "src/features/transactions/presentation/hooks/logic/transaction/use-transaction-account.hook";
 
 export function TransactionAccountSelector() {

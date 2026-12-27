@@ -1,4 +1,4 @@
-import type { EntityValidator } from "src/shared/core/adapters/validators/domain/interfaces/entity-validator.interface";
+import type { EntityValidator } from "src/core/adapters/validators/domain/interfaces/entity-validator.interface";
 
 export interface CreateBudgetDto {
     amount: number;

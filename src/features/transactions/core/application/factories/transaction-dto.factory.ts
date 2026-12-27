@@ -1,5 +1,3 @@
-import type { EntityValidator } from "src/shared/core/adapters/validators/domain/interfaces/entity-validator.interface";
-
 import {
     type CreateTransactionDto,
     CreateTransactionDtoImpl,
@@ -9,6 +7,8 @@ import {
     UpdateTransactionDtoImpl,
 } from "src/features/transactions/core/application/dtos/transactions/update-transaction.dto";
 import type { TransactionDtoFactory } from "src/features/transactions/core/application/factories/interfaces/transaction-dto-factory.interface";
+
+import type { EntityValidator } from "src/core/adapters/validators/domain/interfaces/entity-validator.interface";
 
 export class TransactionDtoFactoryImpl implements TransactionDtoFactory {
     public constructor(

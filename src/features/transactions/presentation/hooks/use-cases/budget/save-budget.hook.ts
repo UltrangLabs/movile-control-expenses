@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import type { MutationResult } from "src/shared/presentation/interfaces/tan-stack.interface";
+import type { MutationResult } from "src/shared/interfaces/tan-stack.interface";
 
 import type { BudgetEntity } from "src/features/transactions/core/domain/entities/budget.entity";
 

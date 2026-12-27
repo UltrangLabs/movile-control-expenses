@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import type { QueryResult } from "src/shared/presentation/interfaces/tan-stack.interface";
+import type { QueryResult } from "src/shared/interfaces/tan-stack.interface";
 
 import type { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
 

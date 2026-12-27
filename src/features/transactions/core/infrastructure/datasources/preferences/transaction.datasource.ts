@@ -1,8 +1,5 @@
 import { Preferences } from "@capacitor/preferences";
 
-import { CustomError } from "src/shared/core/errors/custom-error.error";
-import type { UUIDHelper } from "src/shared/core/helpers/generators.helper";
-
 import { TransactionDataSource } from "src/features/transactions/core/domain/datasources/transaction.datasource";
 import { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
 
@@ -10,6 +7,9 @@ import type { TransactionMapper } from "src/features/transactions/core/infrastru
 
 import type { CreateTransactionDto } from "src/features/transactions/core/application/dtos/transactions/create-transaction.dto";
 import type { UpdateTransactionDto } from "src/features/transactions/core/application/dtos/transactions/update-transaction.dto";
+
+import type { UUIDHelper } from "src/core/common/domain/types/uuid.type";
+import { CustomError } from "src/core/errors/domain/entities/custom-error.error";
 
 export class TransactionDataSourcePreferences implements TransactionDataSource {
     private readonly storageKey = "transactions";

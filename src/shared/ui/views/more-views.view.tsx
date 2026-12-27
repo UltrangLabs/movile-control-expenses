@@ -15,7 +15,7 @@ export function MoreView() {
     const items: MoreItem[] = [
         { icon: "🏷️", label: "Categorías", desc: "Crea, ordena y personaliza tus categorías", path: APP_PATHS.CATEGORIES },
         { icon: "🎯", label: "Presupuestos", desc: "Define límites de gasto por categoría" },
-        { icon: "📊", label: "Reportes", desc: "Análisis detallado de tus finanzas" },
+        { icon: "📊", label: "Reportes", desc: "Análisis detallado de tus finanzas", path: APP_PATHS.REPORTS },
         { icon: "🔔", label: "Notificaciones", desc: "Alertas y recordatorios" },
         { icon: "🔒", label: "Seguridad", desc: "PIN y autenticación biométrica" },
         { icon: "⚙️", label: "Configuración", desc: "Moneda, idioma y preferencias" },

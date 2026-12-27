@@ -1,11 +1,9 @@
 import { type ReactElement, useState } from "react";
-import { Link } from "react-router-dom";
-import { ChevronLeft, Plus } from "lucide-react";
-
-import { APP_PATHS } from "src/core/common/presentation/routes/routes";
+import { Plus } from "lucide-react";
 
 import { ICON_SIZES } from "src/shared/constants/theme.constant";
 import { FormPanel } from "src/shared/ui/components/form-panel";
+import { SubPageHeader } from "src/shared/ui/components/sub-page-header";
 
 import { useCategoryPanel } from "src/features/transactions/presentation/hooks/logic/category/use-category-panel.hook";
 import { useGetCategories } from "src/features/transactions/presentation/hooks/use-cases/categories/get-categories.hook";
@@ -28,15 +26,7 @@ export const CategoriesView = (): ReactElement => {
 
     return (
         <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-4 pb-10 animate-slide-up md:p-8">
-            <div className="flex items-center gap-1">
-                <Link
-                    to={APP_PATHS.MORE}
-                    aria-label="Volver a Más"
-                    className="-ml-2 flex h-11 w-11 items-center justify-center rounded-full text-foreground-secondary"
-                >
-                    <ChevronLeft size={ICON_SIZES.huge} />
-                </Link>
-                <h2 className="flex-1 text-base font-bold text-white">Mis Categorías</h2>
+            <SubPageHeader title="Mis Categorías">
                 <button
                     type="button"
                     onClick={handleCreateOpen}
@@ -46,7 +36,7 @@ export const CategoriesView = (): ReactElement => {
                     <Plus size={ICON_SIZES.small} />
                     Nueva
                 </button>
-            </div>
+            </SubPageHeader>
             <p className="text-xs text-foreground-muted">Arrastra para cambiar el orden en que aparecen al registrar un gasto.</p>
 
             <CategoryList categories={categories} onEdit={handleEditOpen} onDelete={handleDeleteOpen} />

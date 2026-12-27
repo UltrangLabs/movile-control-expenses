@@ -7,6 +7,7 @@ import { DashboardView } from "src/shared/ui/views/dashboard.view";
 import { MoreView } from "src/shared/ui/views/more-views.view";
 
 import { AccountsView } from "src/features/accounts/presentation/ui/views/accounts.view";
+import { ReportsView } from "src/features/reports/presentation/ui/views/reports.view";
 import { CategoriesView } from "src/features/transactions/presentation/ui/views/category/categories.view";
 import { ExpensesView } from "src/features/transactions/presentation/ui/views/transaction/expenses.view";
 
@@ -20,6 +21,7 @@ export const router = createBrowserRouter([
             { path: APP_PATHS.ACCOUNTS, element: <AccountsView /> },
             { path: APP_PATHS.MORE, element: <MoreView /> },
             { path: APP_PATHS.CATEGORIES, element: <CategoriesView /> },
+            { path: APP_PATHS.REPORTS, element: <ReportsView /> },
             { path: "*", element: <Navigate to={APP_PATHS.HOME} replace /> },
         ],
     },

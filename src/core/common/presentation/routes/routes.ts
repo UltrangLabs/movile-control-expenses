@@ -8,6 +8,7 @@ export const APP_PATHS = {
     ACCOUNTS: "/accounts",
     MORE: "/more",
     CATEGORIES: "/more/categories",
+    REPORTS: "/more/reports",
 } as const;
 
 export interface AppRoute {
@@ -26,7 +27,10 @@ export const APP_ROUTES: AppRoute[] = [
 ];
 
 /** Pages without their own button in the navigation bars. */
-const SUB_PAGES = [{ path: APP_PATHS.CATEGORIES, title: "Categorías" }];
+const SUB_PAGES = [
+    { path: APP_PATHS.CATEGORIES, title: "Categorías" },
+    { path: APP_PATHS.REPORTS, title: "Reportes" },
+];
 
 export const getPageTitle = (pathname: string): string => {
     return [...APP_ROUTES, ...SUB_PAGES].find(({ path }) => matchPath(path, pathname))?.title ?? "";

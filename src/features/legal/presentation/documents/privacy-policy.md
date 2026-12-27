@@ -36,11 +36,14 @@ Ultrang no recibe la información que usted registra, por lo que no la vende, al
 **5. Permisos**
 
 - **Internet:** lo requiere el componente de Android que muestra la Aplicación. PocketCap no envía sus datos por internet.
+- **Huella y rostro:** se usa para pedir a su dispositivo que verifique su identidad, solo si activa esa opción.
 - **Almacenamiento (solo en Android 10 o versiones anteriores):** se usa para guardar en Documentos los respaldos que usted crea.
 
 **6. Seguridad**
 
-Android impide que otras aplicaciones accedan al almacenamiento privado de PocketCap. La Aplicación no tiene contraseña propia: cualquier persona que pueda desbloquear su dispositivo podrá ver sus datos. Le recomendamos proteger su dispositivo con PIN, contraseña o huella.
+Android impide que otras aplicaciones accedan al almacenamiento privado de PocketCap. La Aplicación no tiene contraseña propia. Le recomendamos proteger su dispositivo con PIN, contraseña o huella.
+
+En "Más", "Seguridad", puede activar o desactivar la verificación de identidad al abrir la Aplicación. **La verificación la realiza su dispositivo**, con el bloqueo que usted ya tiene configurado. PocketCap solo recibe si fue correcta o no: no recibe, ve ni guarda su huella, su rostro, su PIN ni su contraseña. Lo único que guarda es si la opción está activada. Quien conozca el bloqueo de su dispositivo también podrá abrir la Aplicación.
 
 **7. Privacidad infantil**
 

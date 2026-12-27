@@ -33,7 +33,7 @@ export function MoreView() {
             path: APP_PATHS.BACKUP,
         },
         { icon: "🔔", label: "Notificaciones", desc: "Alertas y recordatorios" },
-        { icon: "🔒", label: "Seguridad", desc: "PIN y autenticación biométrica" },
+        { icon: "🔒", label: "Seguridad", desc: "Verifica tu identidad al abrir la app", path: APP_PATHS.SECURITY },
         { icon: "⚙️", label: "Configuración", desc: "Moneda, idioma y preferencias" },
         { icon: "❓", label: "Ayuda", desc: "Centro de soporte y tutoriales" },
         {

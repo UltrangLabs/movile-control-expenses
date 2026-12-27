@@ -10,6 +10,7 @@ export const APP_PATHS = {
     CATEGORIES: "/more/categories",
     REPORTS: "/more/reports",
     BACKUP: "/more/backup",
+    SECURITY: "/more/security",
 } as const;
 
 export interface AppRoute {
@@ -32,6 +33,7 @@ const SUB_PAGES = [
     { path: APP_PATHS.CATEGORIES, title: "Categorías" },
     { path: APP_PATHS.REPORTS, title: "Reportes" },
     { path: APP_PATHS.BACKUP, title: "Respaldo y Restauración" },
+    { path: APP_PATHS.SECURITY, title: "Seguridad" },
 ];
 
 export const getPageTitle = (pathname: string): string => {

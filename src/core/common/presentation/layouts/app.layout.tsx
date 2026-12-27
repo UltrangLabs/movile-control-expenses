@@ -3,7 +3,6 @@ import { useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 
 import { monthFormatHelper } from "src/core/adapters/format/di/format.dependencies";
-import { useDeviceBackButton } from "src/core/common/presentation/hooks/use-device-back-button.hook";
 import { getPageTitle } from "src/core/common/presentation/routes/routes";
 
 import { AccountsSidebar } from "src/shared/ui/components/accounts-sidebar";
@@ -20,8 +19,6 @@ import { useGetBudget } from "src/features/transactions/presentation/hooks/use-c
 import { useGetTransactions } from "src/features/transactions/presentation/hooks/use-cases/transactions/get-transactions.hook";
 
 export const AppLayout = (): ReactElement => {
-    useDeviceBackButton();
-
     const { pathname } = useLocation();
     const { handleCreateOpen } = useAccountPanel();
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);

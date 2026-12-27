@@ -27,9 +27,4 @@ export class BudgetDataSourcePreferences implements BudgetDataSource {
         });
         return new BudgetEntity(createBudgetDto.amount);
     }
-
-    public async resetAll(): Promise<void> {
-        await Preferences.remove({ key: this.storageKey });
-        await Preferences.remove({ key: STORAGE_KEYS.TRANSACTIONS });
-    }
 }

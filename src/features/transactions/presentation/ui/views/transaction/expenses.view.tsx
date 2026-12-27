@@ -2,33 +2,28 @@ import { type ReactNode, useState } from "react";
 
 import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 
+import type { TransactionType } from "src/features/transactions/core/domain/enums/transaction.enum";
+
 import { useTransactionPanel } from "src/features/transactions/presentation/hooks/logic/transaction/use-transaction-panel.hook";
 import { useGetCategories } from "src/features/transactions/presentation/hooks/use-cases/categories/get-categories.hook";
-import { useGetTransactions } from "src/features/transactions/presentation/hooks/use-cases/transactions/get-transactions.hook";
+import { useGetFilteredTransactions } from "src/features/transactions/presentation/hooks/use-cases/transactions/get-filtered-transactions.hook";
 import { CategoryIconImage } from "src/features/transactions/presentation/ui/components/category/category-icon-image";
 import { TransactionList } from "src/features/transactions/presentation/ui/components/transaction/transaction-list";
 import { TransactionPanel } from "src/features/transactions/presentation/ui/components/transaction/transaction-panel";
 
-type Filter = "all" | "expense" | "income";
+type Filter = "all" | TransactionType;
 
 export function ExpensesView() {
-    const { data: transactions = [] } = useGetTransactions();
-    //TODO: quitar el filtro en la vista y delegar esa logica al caso de uso (datasource)
     const { data: categories = [] } = useGetCategories();
     const [filter, setFilter] = useState<Filter>("all");
     const [category, setCategory] = useState<string>("all");
+    const { data: transactions = [], isLoading } = useGetFilteredTransactions({
+        type: filter === "all" ? undefined : filter,
+        categoryId: category === "all" ? undefined : category,
+    });
     const { handleCreateOpen: handleNewExpenseClick } = useTransactionPanel();
 
-    const filtered = transactions
-        .filter((transaction) => {
-            const hasType = filter === "all" || transaction.type === filter;
-            const hasCategory = category === "all" || transaction.categoryId === category;
-
-            return hasType && hasCategory;
-        })
-        .toSorted((first, second) => second.date.getTime() - first.date.getTime());
-
-    const totalShown = filtered.reduce((sum, transaction) => {
+    const totalShown = transactions.reduce((sum, transaction) => {
         return transaction.type === "expense" ? sum - transaction.amount : sum + transaction.amount;
     }, 0);
 
@@ -55,7 +50,7 @@ export function ExpensesView() {
                     {currencyFormatHelper(Math.abs(totalShown))}
                 </p>
                 <p className="text-xs mt-1" style={{ color: "#85c9c0" }}>
-                    {filtered.length} movimiento{filtered.length !== 1 ? "s" : ""}
+                    {transactions.length} movimiento{transactions.length !== 1 ? "s" : ""}
                 </p>
             </div>
 
@@ -115,7 +110,7 @@ export function ExpensesView() {
             </div>
 
             {/* Transaction list */}
-            {filtered.length === 0 ? (
+            {transactions.length === 0 && !isLoading ? (
                 <div className="flex flex-col items-center justify-center py-16 gap-3">
                     <span className="text-5xl" aria-hidden="true">
                         🔍
@@ -125,7 +120,7 @@ export function ExpensesView() {
                     </p>
                 </div>
             ) : (
-                <TransactionList transactions={filtered} />
+                <TransactionList transactions={transactions} />
             )}
 
             {/* New expense CTA */}

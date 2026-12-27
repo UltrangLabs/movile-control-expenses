@@ -1,6 +1,7 @@
 import { TransactionDataSource } from "src/features/transactions/core/domain/datasources/transaction.datasource";
 import { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
 import { TransactionRepository } from "src/features/transactions/core/domain/repositories/transaction.repository";
+import type { TransactionFilters } from "src/features/transactions/core/domain/types/transaction-filters.type";
 
 import type { CreateTransactionDto } from "src/features/transactions/core/application/dtos/transactions/create-transaction.dto";
 import type { UpdateTransactionDto } from "src/features/transactions/core/application/dtos/transactions/update-transaction.dto";
@@ -34,5 +35,9 @@ export class TransactionRepositoryImpl implements TransactionRepository {
 
     public getTransactions(): Promise<TransactionEntity[]> {
         return this.transactionDataSource.getTransactions();
+    }
+
+    public getFilteredTransactions(filters: TransactionFilters): Promise<TransactionEntity[]> {
+        return this.transactionDataSource.getFilteredTransactions(filters);
     }
 }

@@ -105,14 +105,9 @@ export const SideNav = (): ReactElement => {
             >
                 <button
                     aria-label="Notificaciones"
-                    className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors relative"
+                    className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
                 >
                     <Bell size={ICON_SIZES.medium} color={THEME_COLORS.muted} />
-                    <span
-                        aria-hidden="true"
-                        className="absolute top-1 right-1 w-2 h-2 rounded-full border-2"
-                        style={{ background: THEME_COLORS.primaryLight, borderColor: THEME_COLORS.background }}
-                    />
                 </button>
                 <div className="flex flex-col items-end">
                     <span className="text-xs font-medium text-white">Mi cuenta</span>

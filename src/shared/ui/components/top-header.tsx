@@ -5,12 +5,10 @@ import { ICON_SIZES, THEME_COLORS } from "src/shared/constants/theme.constant";
 
 interface TopHeaderProps {
     onMenuOpen: () => void;
-    notificationCount?: number;
 }
 
 export const TopHeader = (props: TopHeaderProps): ReactElement => {
-    const defaultNotificationCount = 2;
-    const { onMenuOpen: handleOnMenuOpen, notificationCount = defaultNotificationCount } = props;
+    const { onMenuOpen: handleOnMenuOpen } = props;
 
     return (
         <header className="flex items-center justify-between px-5 py-4 relative z-10">
@@ -25,17 +23,10 @@ export const TopHeader = (props: TopHeaderProps): ReactElement => {
             <h1 className="text-lg font-bold tracking-wide text-white">PocketCap</h1>
 
             <button
-                aria-label={`Notificaciones${notificationCount > 0 ? `, ${notificationCount} sin leer` : ""}`}
-                className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors relative"
+                aria-label="Notificaciones"
+                className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
             >
                 <Bell size={ICON_SIZES.extraLarge} color={THEME_COLORS.foregroundSecondary} />
-                {notificationCount > 0 && (
-                    <span
-                        aria-hidden="true"
-                        className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full border-2"
-                        style={{ background: THEME_COLORS.primaryLight, borderColor: THEME_COLORS.background }}
-                    />
-                )}
             </button>
         </header>
     );

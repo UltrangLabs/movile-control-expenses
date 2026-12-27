@@ -7,6 +7,7 @@ import { STORAGE_KEYS } from "src/core/common/infrastructure/constants/storage-k
 
 import { TransactionDataSource } from "src/features/transactions/core/domain/datasources/transaction.datasource";
 import { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
+import type { TransactionFilters } from "src/features/transactions/core/domain/types/transaction-filters.type";
 
 import type { TransactionMapper } from "src/features/transactions/core/infrastructure/mappers/transaction.mapper";
 
@@ -39,6 +40,19 @@ export class TransactionDataSourcePreferences implements TransactionDataSource {
         const { value } = await Preferences.get({ key: this.storageKey });
         const rawData = value ? JSON.parse(value) : [];
         return this.transactionMapper.toArrayEntities(rawData);
+    }
+
+    public async getFilteredTransactions({ type, categoryId }: TransactionFilters): Promise<TransactionEntity[]> {
+        const transactions = await this.getTransactions();
+
+        return transactions
+            .filter((transaction) => {
+                const hasType = !type || transaction.type === type;
+                const hasCategory = !categoryId || transaction.categoryId === categoryId;
+
+                return hasType && hasCategory;
+            })
+            .toSorted((first, second) => second.date.getTime() - first.date.getTime());
     }
 
     public async saveTransaction(transaction: TransactionEntity): Promise<void> {

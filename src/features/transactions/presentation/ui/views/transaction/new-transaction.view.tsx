@@ -1,4 +1,3 @@
-/* eslint-disable react/jsx-handler-names */
 import type { AccountWithBalance } from "src/features/accounts/core/domain/interfaces/account-with-balance.interface";
 import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
 
@@ -18,9 +17,9 @@ interface NewExpenseViewProps {
     readonly onClose: () => void;
 }
 
-export function NewTransactionView({ accounts, transaction, onClose }: NewExpenseViewProps) {
+export function NewTransactionView({ accounts, transaction, onClose: handleClose }: NewExpenseViewProps) {
     return (
-        <TransactionFormProvider accounts={accounts} transaction={transaction} onClose={onClose}>
+        <TransactionFormProvider accounts={accounts} transaction={transaction} onClose={handleClose}>
             <div className="flex flex-col min-h-full animate-slide-up">
                 <TransactionHeader />
 

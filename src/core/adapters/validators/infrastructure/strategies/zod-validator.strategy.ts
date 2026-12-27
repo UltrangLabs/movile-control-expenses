@@ -1,11 +1,9 @@
-import type { z, ZodSchema, ZodTypeAny } from "zod";
+import type { ZodSchema } from "zod";
 
 import type { EntityValidator } from "src/core/adapters/validators/domain/interfaces/entity-validator.interface";
 import type { ValidatorsStrategy } from "src/core/adapters/validators/domain/interfaces/strategies/validators-strategy.interface";
 
 import { ZodValidatorAdapter } from "src/core/adapters/validators/infrastructure/adapters/zod/zod-validator.adapter";
-
-export type InferSchema<T extends ZodTypeAny> = z.infer<T>;
 
 export class ZodValidatorsStrategy implements ValidatorsStrategy {
     public createValidator<TExpectedData>(schema: unknown): EntityValidator<TExpectedData> {

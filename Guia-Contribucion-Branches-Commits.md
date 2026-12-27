@@ -111,7 +111,7 @@ Scope Ubicación
 - **`public`**: `public/`
 - **`deps`**: `package.json`, `pnpm-lock.yaml`
 - **`tools`**: `vite.config.ts`, `eslint.config.js`, `commitlint...`, `tsconfig...`
-- **`root`**: Archivos base de la app (`App.tsx`, `main.tsx`, `index.html`)
+- **`root`**: Archivos base de la app (`main.tsx`, `index.html`)
 - **`ci`**: `.github/`, `.husky/`
 
 ---

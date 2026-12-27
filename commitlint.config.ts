@@ -20,7 +20,7 @@ const commitlintConfiguration: UserConfig = {
                 "public", // Para public/
                 "deps", // Para dependencias (package.json, pnpm-lock.yaml)
                 "tools", // Para herramientas (vite, eslint, tsconfig, commitlint, etc.)
-                "root", // Para App.tsx, main.tsx, index.html y assets base
+                "root", // Para main.tsx, index.html y assets base
                 "ci", // Para .github/, .husky/, y flujos de trabajo
             ],
         ],

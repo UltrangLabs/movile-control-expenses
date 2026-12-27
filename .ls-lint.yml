@@ -124,4 +124,3 @@ ignore:
   - "*.json"
   - .wakatime-project
   - "main.tsx"
-  - "src/**/App.tsx"

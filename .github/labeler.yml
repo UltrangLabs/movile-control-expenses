@@ -39,7 +39,6 @@ root:
   - changed-files:
     - any-glob-to-any-file:
       - 'src/App.css'
-      - 'src/App.tsx'
       - 'src/main.tsx'
       - 'src/index.css'
       - 'index.html'

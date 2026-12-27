@@ -115,7 +115,7 @@ Scope Carpeta
 - **public**: `public/`
 - **deps**: dependencias (`package.json`, `pnpm-lock.yaml`)
 - **tools**: configuración de herramientas (`vite`, `eslint`, etc.)
-- **root**: Configuración principal (`App.tsx`, `main.tsx`, etc.)
+- **root**: Configuración principal (`main.tsx`, etc.)
 - **ci**: GitHub Actions, Husky, CI
 
 ## Ejemplos válidos

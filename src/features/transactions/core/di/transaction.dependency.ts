@@ -1,3 +1,5 @@
+import { uuidHelper } from "src/core/adapters/uuid/di/uuid.dependencies";
+
 import { DefaultCategoriesGeneratorImpl } from "src/features/transactions/core/domain/generators/default-categories.generator";
 
 import { DataSourceFactoryImpl } from "src/features/transactions/core/infrastructure/factories/create-all-datasource.factory";
@@ -19,7 +21,6 @@ import { DeleteTransactionUseCase } from "src/features/transactions/core/applica
 import { GetTransactionsUseCase } from "src/features/transactions/core/application/use-cases/transactions/get-transactions.use-case";
 import { UpdateTransactionUseCase } from "src/features/transactions/core/application/use-cases/transactions/update-transaction.use-case";
 
-import { uuidHelper } from "src/core/adapters/uuid/di/uuid.dependencies";
 import { validatorTransactionFeatureContainer } from "src/features/transactions/core/di/transaction-validators.dependency";
 
 //* Factories

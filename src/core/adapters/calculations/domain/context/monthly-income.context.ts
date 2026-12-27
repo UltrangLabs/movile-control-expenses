@@ -1,6 +1,6 @@
-import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
-
 import type { MonthlyIncomeStrategy } from "src/core/adapters/calculations/domain/interface/strategies/monthly-income-strategy.interface";
+
+import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
 
 export class MonthlyIncomeContext implements MonthlyIncomeStrategy {
     private strategy!: MonthlyIncomeStrategy;

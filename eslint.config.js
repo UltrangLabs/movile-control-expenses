@@ -17,6 +17,8 @@ export default defineConfig([
         "build",
         "android",
         ".agents",
+        "references",
+        "scratch_replace.js",
         "**/*.config.js",
         "**/*.config.mjs",
         "**/*.config.ts",
@@ -154,13 +156,13 @@ export default defineConfig([
                     groups: [
                         ["^react", "^@?\\w"],
 
+                        ["^src/core/"],
+
+                        ["^src/core/.*/domain/"],
+
+                        ["^src/core/.*/infrastructure/"],
+
                         ["^src/shared/"],
-
-                        ["^src/shared/.*/domain/"],
-
-                        ["^src/shared/.*/infrastructure/"],
-
-                        ["^src/shared/.*/application/"],
 
                         ["^src/features/.*/domain/"],
 

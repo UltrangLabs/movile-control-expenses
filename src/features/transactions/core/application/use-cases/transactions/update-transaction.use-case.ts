@@ -1,9 +1,9 @@
+import { CustomError } from "src/core/errors/domain/entities/custom-error.error";
+
 import { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
 import { TransactionRepository } from "src/features/transactions/core/domain/repositories/transaction.repository";
 
 import type { TransactionDtoFactory } from "src/features/transactions/core/application/factories/interfaces/transaction-dto-factory.interface";
-
-import { CustomError } from "src/core/errors/domain/entities/custom-error.error";
 
 export class UpdateTransactionUseCase {
     public constructor(

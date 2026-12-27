@@ -1,8 +1,9 @@
 import { UuidGeneratorContext } from "src/core/adapters/uuid/domain/context/uuid-generator.context";
 import type { UuidGenerator } from "src/core/adapters/uuid/domain/interface/uuid-generator.interface";
 import type { UuidStrategy } from "src/core/adapters/uuid/domain/interface/uuid-strategy.interface";
-import { UuidLibraryStrategy } from "src/core/adapters/uuid/infrastructure/strategies/uuid-library.strategy";
 import type { Uuid } from "src/core/common/domain/types/uuid.type";
+
+import { UuidLibraryStrategy } from "src/core/adapters/uuid/infrastructure/strategies/uuid-library.strategy";
 
 export class UuidGeneratorSingleton implements UuidGenerator {
     private static instance: UuidGeneratorSingleton;

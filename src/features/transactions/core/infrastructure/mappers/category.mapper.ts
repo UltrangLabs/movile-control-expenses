@@ -1,6 +1,6 @@
-import { CategoryEntity } from "src/features/transactions/core/domain/entities/category.entity";
-
 import { CustomError } from "src/core/errors/domain/entities/custom-error.error";
+
+import { CategoryEntity } from "src/features/transactions/core/domain/entities/category.entity";
 
 export interface CategoryMapper {
     toEntity(rawObject: unknown): CategoryEntity;

@@ -1,9 +1,10 @@
-import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
-
 import { MonthlyIncomeContext } from "src/core/adapters/calculations/domain/context/monthly-income.context";
 import type { MonthlyIncomeGenerator } from "src/core/adapters/calculations/domain/interface/generators/monthly-income-generator.interface";
 import type { MonthlyIncomeStrategy } from "src/core/adapters/calculations/domain/interface/strategies/monthly-income-strategy.interface";
+
 import { DefaultMonthlyIncomeStrategy } from "src/core/adapters/calculations/infrastructure/strategies/default-monthly-income.strategy";
+
+import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
 
 export class MonthlyIncomeGeneratorSingleton implements MonthlyIncomeGenerator {
     private static instance: MonthlyIncomeGeneratorSingleton;

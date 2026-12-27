@@ -1,6 +1,6 @@
-import { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
-
 import { CustomError } from "src/core/errors/domain/entities/custom-error.error";
+
+import { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
 
 export class AccountMapper {
     public toArrayEntities(objects: unknown[]): AccountEntity[] {

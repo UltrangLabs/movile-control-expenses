@@ -1,9 +1,10 @@
-import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
-
 import { MonthlyExpensesContext } from "src/core/adapters/calculations/domain/context/monthly-expenses.context";
 import type { MonthlyExpensesGenerator } from "src/core/adapters/calculations/domain/interface/generators/monthly-expenses-generator.interface";
 import type { MonthlyExpensesStrategy } from "src/core/adapters/calculations/domain/interface/strategies/monthly-expenses-strategy.interface";
+
 import { DefaultMonthlyExpensesStrategy } from "src/core/adapters/calculations/infrastructure/strategies/default-monthly-expenses.strategy";
+
+import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
 
 export class MonthlyExpensesGeneratorSingleton implements MonthlyExpensesGenerator {
     private static instance: MonthlyExpensesGeneratorSingleton;

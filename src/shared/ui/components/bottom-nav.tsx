@@ -2,10 +2,10 @@ import type { ReactElement } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Plus } from "lucide-react";
 
-import { ICON_SIZES, THEME_BORDERS, THEME_COLORS, THEME_GRADIENTS, THEME_SHADOWS } from "src/shared/constants/theme.constant";
-
 import type { AppRoute } from "src/core/common/presentation/routes/routes";
 import { APP_ROUTES } from "src/core/common/presentation/routes/routes";
+
+import { ICON_SIZES, THEME_BORDERS, THEME_COLORS, THEME_GRADIENTS, THEME_SHADOWS } from "src/shared/constants/theme.constant";
 
 export const BottomNav = (): ReactElement => {
     const location = useLocation();

@@ -1,6 +1,7 @@
 import { CurrencyFormatContext } from "src/core/adapters/format/domain/context/currency-format.context";
 import type { CurrencyFormatGenerator } from "src/core/adapters/format/domain/interface/currency/currency-format-generator.interface";
 import type { CurrencyFormatStrategy } from "src/core/adapters/format/domain/interface/currency/currency-format-strategy.interface";
+
 import { IntlCurrencyFormatStrategy } from "src/core/adapters/format/infrastructure/strategies/intl-currency-format.strategy";
 
 export class CurrencyFormatGeneratorSingleton implements CurrencyFormatGenerator {

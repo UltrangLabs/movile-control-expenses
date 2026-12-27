@@ -1,12 +1,12 @@
 import type { ReactElement } from "react";
 import { Plus, X } from "lucide-react";
 
+import { calculateTotalNet } from "src/core/adapters/calculations/di/calculations.dependencies";
+import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
+
 import { ICON_SIZES, THEME_BORDERS, THEME_COLORS } from "src/shared/constants/theme.constant";
 
 import type { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
-
-import { calculateTotalNet } from "src/core/adapters/calculations/di/calculations.dependencies";
-import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 
 interface AccountsSidebarProps {
     accounts: AccountEntity[];

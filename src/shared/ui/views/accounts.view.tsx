@@ -2,15 +2,15 @@
 
 import { Plus, TrendingDown, TrendingUp } from "lucide-react";
 
-import type { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
-import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
-
 import {
     calculateMonthlyExpenses,
     calculateMonthlyIncome,
     calculateTotalNet,
 } from "src/core/adapters/calculations/di/calculations.dependencies";
 import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
+
+import type { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
+import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
 
 interface AccountsViewProps {
     accounts: AccountEntity[];

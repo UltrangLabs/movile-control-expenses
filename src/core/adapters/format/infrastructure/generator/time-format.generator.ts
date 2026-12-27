@@ -1,6 +1,7 @@
 import { TimeFormatContext } from "src/core/adapters/format/domain/context/time-format.context";
 import type { TimeFormatGenerator } from "src/core/adapters/format/domain/interface/time/time-format-generator.interface";
 import type { TimeFormatStrategy } from "src/core/adapters/format/domain/interface/time/time-format-strategy.interface";
+
 import { IntlTimeFormatStrategy } from "src/core/adapters/format/infrastructure/strategies/intl-time-format.strategy";
 
 export class TimeFormatGeneratorSingleton implements TimeFormatGenerator {

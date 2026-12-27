@@ -1,6 +1,6 @@
-import { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
-
 import type { UUIDHelper } from "src/core/common/domain/types/uuid.type";
+
+import { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
 
 export interface DefaultAccountsGenerator {
     create(): AccountEntity[];

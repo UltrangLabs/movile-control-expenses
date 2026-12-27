@@ -23,7 +23,7 @@ When generating or modifying code, you MUST strictly adhere to the following con
 - **Enums (`*.enum.ts` files):** NEVER use the native `enum` keyword. Instead, use a Plain Old Javascript Object (POJO) with `as const` and extract its type using `typeof` and `keyof typeof`. The exported object must be `UPPER_CASE` and the extracted type `PascalCase`.
 
     ```typescript
-    // src/shared/accounts/domain/account-type.enum.ts
+    // src/features/accounts/core/domain/enums/account-type.enum.ts
     export const ACCOUNT_TYPE = {
         CASH: "cash",
         BANK: "bank",
@@ -63,10 +63,10 @@ When generating or modifying code, you MUST strictly adhere to the following con
 Imports must be sorted automatically and cleanly exactly in this order:
 
 1. React and third-party libraries (`^react`, `^@?\w`).
-2. Global shared resources (`^src/shared/`).
-3. Shared Domain resources (`^src/shared/.*/domain/`).
-4. Shared Infrastructure resources (`^src/shared/.*/infrastructure/`).
-5. Shared Application resources (`^src/shared/.*/application/`).
+2. Core resources, including DI (`^src/core/`).
+3. Core Domain resources (`^src/core/.*/domain/`).
+4. Core Infrastructure resources (`^src/core/.*/infrastructure/`).
+5. Global shared resources (`^src/shared/`).
 6. Feature Domain resources (`^src/features/.*/domain/`).
 7. Feature Infrastructure resources (`^src/features/.*/infrastructure/`).
 8. Feature Application resources (`^src/features/.*/application/`).

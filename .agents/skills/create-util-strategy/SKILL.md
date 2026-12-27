@@ -5,7 +5,7 @@ description: crear una nueva utilidad aplicando el patrón Strategy en el core d
 
 ## Estructura de Directorios
 
-Toda nueva estrategia debe encapsularse como un adaptador dentro de `src/shared/core/adapters/[feature]/` siguiendo esta estructura:
+Toda nueva estrategia debe encapsularse como un adaptador dentro de `src/core/adapters/[feature]/` siguiendo esta estructura:
 
 ```text
 adapters/
@@ -34,7 +34,7 @@ adapters/
 Crea la interfaz que define el contrato de la utilidad en `domain/interface/`.
 
 ```typescript
-// src/shared/core/adapters/[feature]/domain/interface/[feature]-strategy.interface.ts
+// src/core/adapters/[feature]/domain/interface/strategies/[feature]-strategy.interface.ts
 export interface FeatureStrategy {
     executeMethod(param: string): string;
 }
@@ -45,8 +45,8 @@ export interface FeatureStrategy {
 Crea la interfaz que define el contrato para el generador, el cual debe extender la estrategia e incluir métodos adicionales como cambiar la estrategia en tiempo de ejecución.
 
 ```typescript
-// src/shared/core/adapters/[feature]/domain/interface/[feature]-generator.interface.ts
-import type { FeatureStrategy } from "./[feature]-strategy.interface";
+// src/core/adapters/[feature]/domain/interface/generators/[feature]-generator.interface.ts
+import type { FeatureStrategy } from "src/core/adapters/[feature]/domain/interface/strategies/[feature]-strategy.interface";
 
 export interface FeatureGenerator extends FeatureStrategy {
     changeStrategy(strategy: FeatureStrategy): void;
@@ -58,8 +58,8 @@ export interface FeatureGenerator extends FeatureStrategy {
 El contexto mantiene una referencia a la estrategia y delega la ejecución. **Nota importante:** En el constructor se debe utilizar el método de seteo (ej. `setStrategy`) para la asignación.
 
 ```typescript
-// src/shared/core/adapters/[feature]/domain/context/[feature].context.ts
-import type { FeatureStrategy } from "../interface/[feature]-strategy.interface";
+// src/core/adapters/[feature]/domain/context/[feature].context.ts
+import type { FeatureStrategy } from "src/core/adapters/[feature]/domain/interface/strategies/[feature]-strategy.interface";
 
 export class FeatureContext implements FeatureStrategy {
     private strategy: FeatureStrategy;
@@ -83,8 +83,8 @@ export class FeatureContext implements FeatureStrategy {
 Crea las implementaciones reales (usando librerías específicas o código nativo) en `infrastructure/strategies/`.
 
 ```typescript
-// src/shared/core/adapters/[feature]/infrastructure/strategies/custom-[feature].strategy.ts
-import type { FeatureStrategy } from "../../domain/interface/[feature]-strategy.interface";
+// src/core/adapters/[feature]/infrastructure/strategies/custom-[feature].strategy.ts
+import type { FeatureStrategy } from "src/core/adapters/[feature]/domain/interface/strategies/[feature]-strategy.interface";
 
 export class CustomFeatureStrategy implements FeatureStrategy {
     public executeMethod(param: string): string {
@@ -99,11 +99,11 @@ export class CustomFeatureStrategy implements FeatureStrategy {
 Crea una clase Singleton que actúe como proxy hacia el contexto. Ésta será la única forma de acceder a las funcionalidades del feature desde otras partes del sistema, garantizando un punto de control centralizado y un patrón Singleton por cada contexto.
 
 ```typescript
-// src/shared/core/adapters/[feature]/infrastructure/generator/[feature].generator.ts
-import type { FeatureStrategy } from "../../domain/interface/[feature]-strategy.interface";
-import type { FeatureGenerator } from "../../domain/interface/[feature]-generator.interface";
-import { FeatureContext } from "../../domain/context/[feature].context";
-import { CustomFeatureStrategy } from "../strategies/custom-[feature].strategy";
+// src/core/adapters/[feature]/infrastructure/generator/[feature].generator.ts
+import type { FeatureStrategy } from "src/core/adapters/[feature]/domain/interface/strategies/[feature]-strategy.interface";
+import type { FeatureGenerator } from "src/core/adapters/[feature]/domain/interface/generators/[feature]-generator.interface";
+import { FeatureContext } from "src/core/adapters/[feature]/domain/context/[feature].context";
+import { CustomFeatureStrategy } from "src/core/adapters/[feature]/infrastructure/strategies/custom-[feature].strategy";
 
 export class FeatureGeneratorSingleton implements FeatureGenerator {
     private static instance: FeatureGeneratorSingleton;
@@ -131,29 +131,28 @@ export class FeatureGeneratorSingleton implements FeatureGenerator {
 }
 ```
 
-### 6. Configurar la Inyección de Dependencias (DI)
+### 6. Configurar la Inyección de Dependencias (DI) y exponer las funciones
 
-Instancia el generador y expórtalo en la capa de `di/`. No olvides tiparlo explícitamente con su interfaz de dominio para no filtrar tipos de la infraestructura.
-
-```typescript
-// src/shared/core/adapters/[feature]/di/[feature].dependencies.ts
-import type { FeatureGenerator } from "../domain/interface/[feature]-generator.interface";
-import { FeatureGeneratorSingleton } from "../infrastructure/generator/[feature].generator";
-
-export const adapterFeatureGenerator: FeatureGenerator = FeatureGeneratorSingleton.getInstance();
-```
-
-### 7. Exponer Globalmente mediante un Helper
-
-Finalmente, para facilitar su uso en la capa de presentación u otros lugares que solo requieran invocar funciones, crea un helper en `src/shared/core/helpers/` que encapsule las llamadas al método.
+Instancia el generador en la capa de `di/` y **mantenlo privado al archivo**. Lo que se exporta son funciones en `camelCase` que encapsulan las llamadas a sus métodos; el resto del proyecto consume estas funciones. No crees helpers adicionales para ello.
 
 ```typescript
-// src/shared/core/helpers/[feature].helper.ts
-import { adapterFeatureGenerator } from "src/shared/core/adapters/[feature]/di/[feature].dependencies";
+// src/core/adapters/[feature]/di/[feature].dependencies.ts
+import { FeatureGeneratorSingleton } from "src/core/adapters/[feature]/infrastructure/generator/[feature].generator";
+
+const adapterFeatureGenerator = FeatureGeneratorSingleton.getInstance();
 
 export const featureHelper = (param: string): string => {
     return adapterFeatureGenerator.executeMethod(param);
 };
+```
+
+### 7. Ubicar los tipos compartidos en Domain
+
+Las capas `domain`, `application` e `infrastructure` no pueden importar de `di`. Si alguna necesita el tipo de la función para inyectarla por constructor, declara ese tipo en `domain` (ej. `ValidatorCreator` en `validators-strategy.interface.ts` o `UUIDHelper` en `src/core/common/domain/types/uuid.type.ts`) y pasa la función desde el archivo `di` de la feature.
+
+```typescript
+// src/core/adapters/[feature]/domain/interface/strategies/[feature]-strategy.interface.ts
+export type FeatureHelper = FeatureStrategy["executeMethod"];
 ```
 
 ## Beneficios

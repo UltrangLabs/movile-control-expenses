@@ -56,14 +56,14 @@ export class ExampleEntity {
 - Define una interfaz `[Feature]Mapper` con los métodos base (ej. `toEntity(rawObject: Record<string, unknown>): [Feature]Entity`).
 - Crea la clase de implementación `[Feature]MapperImpl` que implemente dicha interfaz.
 - Encárgate del mapeo seguro de objetos en bruto (ej. bases de datos, almacenamiento local) a instancias de la Entidad de Dominio.
-- **Manejo de Errores:** En caso de necesitar generar un error (por ejemplo, si faltan datos críticos), **SIEMPRE** debes usar la clase personalizada `CustomError` ubicada en `src/shared/core/errors/custom-error.error.ts` (ej. `throw CustomError.badRequest(...)`). No uses el `Error` nativo.
+- **Manejo de Errores:** En caso de necesitar generar un error (por ejemplo, si faltan datos críticos), **SIEMPRE** debes usar la clase personalizada `CustomError` ubicada en `src/core/errors/domain/entities/custom-error.error.ts` (ej. `throw CustomError.badRequest(...)`). No uses el `Error` nativo.
 
 ### DataSource Implementations (`datasources/[source]/[feature].datasource.ts`)
 
 - Crea una clase concreta (ej. `[Feature]DataSourcePreferences`) que implemente la clase abstracta de Dominio.
 - Inyecta sus dependencias por constructor (como Mappers, Helpers u otros servicios).
 - Realiza el acceso a datos real (APIs, Storage, etc.). **Evita en lo posible colocar lógica o reglas de validación que correspondan a reglas de negocio.** Esta capa debe estar enfocada exclusivamente al manejo, persistencia y obtención de los datos.
-- **Manejo de Errores:** En caso de necesitar generar o capturar una excepción, **SIEMPRE** debes usar la clase personalizada `CustomError` ubicada en `src/shared/core/errors/custom-error.error.ts` (ej. `throw CustomError.notFound(...)`). No uses el `Error` nativo.
+- **Manejo de Errores:** En caso de necesitar generar o capturar una excepción, **SIEMPRE** debes usar la clase personalizada `CustomError` ubicada en `src/core/errors/domain/entities/custom-error.error.ts` (ej. `throw CustomError.notFound(...)`). No uses el `Error` nativo.
 
 ### Repository Implementations (`repositories/[feature].repository.ts`)
 

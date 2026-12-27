@@ -9,7 +9,7 @@ Al conectar la capa de Presentación con los Casos de Uso de Aplicación, debes 
 
 ## 1. Interfaces de Retorno Obligatorias
 
-Todo hook que consuma un caso de uso debe retornar una de las siguientes interfaces estandarizadas ubicadas en `src/shared/presentation/interfaces/tan-stack.interface.ts`:
+Todo hook que consuma un caso de uso debe retornar una de las siguientes interfaces estandarizadas ubicadas en `src/shared/interfaces/tan-stack.interface.ts`:
 
 - **`QueryResult<TData, TError>`**: Se usa para peticiones de obtención de datos (Queries / GET).
 - **`MutationResult<TData, TError, TVariables>`**: Se usa para peticiones que modifican estado (Mutations / POST, PUT, DELETE, etc.).
@@ -30,7 +30,7 @@ Para obtener datos, utiliza `useQuery`. Importa el caso de uso pre-orquestado de
 
 ```typescript
 import { useQuery } from "@tanstack/react-query";
-import type { QueryResult } from "src/shared/presentation/interfaces/tan-stack.interface";
+import type { QueryResult } from "src/shared/interfaces/tan-stack.interface";
 import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
 import { ExecuteGetTransactionsUseCase } from "src/features/transactions/core/di/transaction.dependency";
 
@@ -62,7 +62,7 @@ En estas peticiones, es común usar el callback `onSuccess` para actualizar un e
 
 ```typescript
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { MutationResult } from "src/shared/presentation/interfaces/tan-stack.interface";
+import type { MutationResult } from "src/shared/interfaces/tan-stack.interface";
 import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
 import { ExecuteCreateTransactionUseCase } from "src/features/transactions/core/di/transaction.dependency";
 import type { BudgetActions } from "src/features/transactions/presentation/reducers/budget.reducer";

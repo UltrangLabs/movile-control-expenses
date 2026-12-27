@@ -16,7 +16,7 @@ A continuación, se detalla el flujo de trabajo para crear y consumir valores po
 - Crea un archivo específico para el generador de la entidad (ej. `default-categories.generator.ts`).
 - Define una interfaz `Default[Name]Generator` con un único método `create()` que retorne un arreglo de las Entidades de Dominio correspondientes (ej. `CategoryEntity[]`).
 - Crea la implementación `Default[Name]GeneratorImpl` que implemente la interfaz.
-- Inyecta por constructor cualquier helper o dependencia necesaria para la creación (como un `UUIDHelper` para generar IDs únicos).
+- Inyecta por constructor cualquier helper o dependencia necesaria para la creación (como un `UUIDHelper` para generar IDs únicos). El tipo `UUIDHelper` se importa desde `src/core/common/domain/types/uuid.type`, nunca desde `di`.
 - El método `create()` simplemente debe instanciar y retornar el arreglo de Entidades con los valores por defecto.
 
 **Ejemplo:**
@@ -73,7 +73,7 @@ public async getCategories(): Promise<CategoryEntity[]> {
 Para unir las piezas, debes instanciar el generador e inyectarlo en el lugar correspondiente dentro del archivo de inyección de dependencias.
 
 - Instancia el generador, típicamente bajo una sección inicial de _Generators_ o _Factories_.
-- Inyecta los helpers necesarios (como `uuidHelper`).
+- Inyecta los helpers necesarios (como `uuidHelper`, ubicado en `src/core/adapters/uuid/di/uuid.dependencies`).
 - Pasa la instancia del generador al DataSource (o al factory de DataSources).
 
 **Ejemplo:**

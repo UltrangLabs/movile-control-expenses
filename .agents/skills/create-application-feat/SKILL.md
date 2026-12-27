@@ -30,7 +30,6 @@ src/features/transactions/core/application/
 │       ├── get-transactions.use-case.ts
 │       └── update-transaction.use-case.ts
 └── validators
-    ├── di-feat-transaction.validator.ts
     ├── interface
     │   └── transaction-feat.interface.ts
     └── transaction
@@ -41,6 +40,10 @@ src/features/transactions/core/application/
         │   ├── create-transaction.schema.ts
         │   └── update-transaction.schema.ts
         └── transaction-container.validator.ts
+
+src/features/transactions/core/di/
+├── transaction-validators.dependency.ts
+└── transaction.dependency.ts
 ```
 
 ## 1. Validators (Validación con Zod)
@@ -59,12 +62,13 @@ src/features/transactions/core/application/
 ### Contenedor de Validadores (`validators/[feature]/[feature]-container.validator.ts`)
 
 - Crea la clase `[Feature]ZodValidatorContainer` que implemente la interfaz generadora.
-- Su constructor debe inyectar el helper `ValidatorCreator`.
+- Su constructor debe inyectar un `ValidatorCreator`, tipo importado desde `src/core/adapters/validators/domain/interfaces/strategies/validators-strategy.interface`.
 - El método de generación debe usar el helper junto con los esquemas de Zod para crear los validadores: `this.validatorCreator<[Feature]Dto>([Action][Feature]ValidateSchema)`.
 
-### Exportador General de Validadores (`validators/di-feat-[feature].validator.ts`)
+### Exportador General de Validadores (`core/di/[feature]-validators.dependency.ts`)
 
-- Instancia aquí los contenedores Zod creados inyectándoles la función `createValidator` de los helpers globales.
+- Instancia aquí los contenedores Zod creados inyectándoles la función `createValidator` de `src/core/adapters/validators/di/validator.dependencies`.
+- Este archivo vive en `di` y no en `application`, porque la capa de Application no puede importar de `di`.
 - Exporta un objeto constante (ej. `validator[Feature]FeatureContainer`) con el resultado de invocar los métodos generadores.
 
 ## 2. DTO Factories (`factories/`)
@@ -111,7 +115,7 @@ public static create(data: unknown, validator: EntityValidator<UpdateTransaction
     1. Instanciar el DTO usando el factory (si aplica).
     2. Ejecutar las reglas de negocio correspondientes a través del Repositorio.
     3. Retornar el resultado (generalmente la Entidad de Dominio).
-- **Manejo de Errores**: Si necesitas lanzar un error dentro de un caso de uso, **SIEMPRE** utiliza la clase personalizada `CustomError` ubicada en `src/shared/core/errors/custom-error.error.ts`.
+- **Manejo de Errores**: Si necesitas lanzar un error dentro de un caso de uso, **SIEMPRE** utiliza la clase personalizada `CustomError` ubicada en `src/core/errors/domain/entities/custom-error.error.ts`.
 
 ## 4. Dependency Injection (DI) (`di/[feature].dependency.ts`)
 
@@ -121,7 +125,7 @@ Centraliza la creación de instancias para el módulo. Respeta estrictamente el 
 2. **Mappers** (clases Impl).
 3. **DataSources** (ya sea directos o usando un DataSourceFactory inyectando los mappers).
 4. **Repositories** (inyectando sus respectivos DataSources).
-5. **Validators**: Desestructura los validadores desde `validator[Feature]FeatureContainer`.
+5. **Validators**: Desestructura los validadores desde `validator[Feature]FeatureContainer` (`di/[feature]-validators.dependency.ts`).
 6. **Factories**: Instancia los DTO Factories inyectando los validadores del paso anterior.
 7. **Use Cases**: Instancia todos los casos de uso inyectando los Repositorios y Factories necesarios.
 8. **Exportación de Acciones**: Exporta funciones puras vinculadas a los métodos `execute` usando `.bind` (ej. `export const ExecuteCreate[Feature]UseCase = create[Feature]UseCase.execute.bind(create[Feature]UseCase);`). Estas funciones son las que consumirá la capa de Presentación.

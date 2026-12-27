@@ -1,25 +1,24 @@
 import type { ReactElement } from "react";
 import { Plus, X } from "lucide-react";
 
-import { calculateTotalNet } from "src/core/adapters/calculations/di/calculations.dependencies";
 import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 
 import { ICON_SIZES, THEME_BORDERS, THEME_COLORS } from "src/shared/constants/theme.constant";
 
-import type { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
+import type { AccountWithBalance } from "src/features/accounts/core/domain/interfaces/account-with-balance.interface";
 
 import { ACCOUNT_TYPE_LABELS } from "src/features/accounts/presentation/constants/account-type-labels.constant";
+import { useAccountBalances } from "src/features/accounts/presentation/hooks/logic/accounts/use-account-balances.hook";
 
 interface AccountsSidebarProps {
-    accounts: AccountEntity[];
     isOpen: boolean;
     onClose: () => void;
     onAddAccount: () => void;
 }
 
 export const AccountsSidebar = (props: AccountsSidebarProps): ReactElement => {
-    const { accounts, isOpen, onClose: handleOnClose, onAddAccount: handleOnAddAccount } = props;
-    const totalNet = calculateTotalNet(accounts);
+    const { isOpen, onClose: handleOnClose, onAddAccount: handleOnAddAccount } = props;
+    const { accounts, totalNet } = useAccountBalances();
 
     return (
         <>
@@ -102,11 +101,11 @@ export const AccountsSidebar = (props: AccountsSidebarProps): ReactElement => {
 };
 
 interface AccountCardProps {
-    account: AccountEntity;
+    account: AccountWithBalance;
 }
 
 const AccountCard = ({ account }: AccountCardProps): ReactElement => {
-    const isNegative = account.initialBalance < 0;
+    const isNegative = account.balance < 0;
 
     return (
         <div
@@ -135,7 +134,7 @@ const AccountCard = ({ account }: AccountCardProps): ReactElement => {
                 className="text-sm font-bold flex-shrink-0"
                 style={{ color: isNegative ? THEME_COLORS.danger : THEME_COLORS.primaryLight }}
             >
-                {currencyFormatHelper(account.initialBalance)}
+                {currencyFormatHelper(account.balance)}
             </p>
         </div>
     );

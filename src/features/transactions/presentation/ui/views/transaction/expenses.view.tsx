@@ -1,17 +1,16 @@
 import { useState } from "react";
 
-import { currencyFormatHelper, dateFormatHelper, timeFormatHelper } from "src/core/adapters/format/di/format.dependencies";
+import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 
-import { useGetAccounts } from "src/features/accounts/presentation/hooks/use-cases/accounts/get-accounts.hook";
 import { useTransactionPanel } from "src/features/transactions/presentation/hooks/logic/transaction/use-transaction-panel.hook";
 import { useGetCategories } from "src/features/transactions/presentation/hooks/use-cases/categories/get-categories.hook";
 import { useGetTransactions } from "src/features/transactions/presentation/hooks/use-cases/transactions/get-transactions.hook";
+import { TransactionList } from "src/features/transactions/presentation/ui/components/transaction/transaction-list";
 import { TransactionPanel } from "src/features/transactions/presentation/ui/components/transaction/transaction-panel";
 
 type Filter = "all" | "expense" | "income";
 
 export function ExpensesView() {
-    const { data: accounts = [] } = useGetAccounts();
     const { data: transactions = [] } = useGetTransactions();
     //TODO: quitar el filtro en la vista y delegar esa logica al caso de uso (datasource)
     const { data: categories = [] } = useGetCategories();
@@ -125,47 +124,7 @@ export function ExpensesView() {
                     </p>
                 </div>
             ) : (
-                <div className="space-y-2">
-                    {filtered.map((transaction) => {
-                        const transactionCategory = categories.find(
-                            (categoryData) => categoryData.name === transaction.categoryName,
-                        ) ?? {
-                            color: "#85c9c0",
-                            icon: "❓",
-                        };
-                        const account = accounts.find((accountData) => accountData.id === transaction.accountId);
-                        return (
-                            <div
-                                key={transaction.id}
-                                className="flex items-center gap-3 p-3 rounded-xl"
-                                style={{ background: "#1a5862", border: "1px solid rgba(38,160,155,0.12)" }}
-                            >
-                                <div
-                                    className="w-10 h-10 rounded-full flex items-center justify-center text-lg flex-shrink-0"
-                                    style={{ background: `${transactionCategory.color}25` }}
-                                    aria-hidden="true"
-                                >
-                                    {transactionCategory.icon}
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                    <p className="text-sm font-semibold text-white truncate">{transaction.description}</p>
-                                    <p className="text-xs" style={{ color: "#85c9c0" }}>
-                                        {dateFormatHelper(new Date(transaction.date))} ·{" "}
-                                        {timeFormatHelper(new Date(transaction.date))} ·{" "}
-                                        <span style={{ color: "#dde8e6" }}>{account?.name ?? "—"}</span>
-                                    </p>
-                                </div>
-                                <p
-                                    className="text-sm font-bold flex-shrink-0"
-                                    style={{ color: transaction.type === "expense" ? "#ef4444" : "#39b8a2" }}
-                                >
-                                    {transaction.type === "expense" ? "-" : "+"}
-                                    {currencyFormatHelper(transaction.amount)}
-                                </p>
-                            </div>
-                        );
-                    })}
-                </div>
+                <TransactionList transactions={filtered} />
             )}
 
             {/* New expense CTA */}

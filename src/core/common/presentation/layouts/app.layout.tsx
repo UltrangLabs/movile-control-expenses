@@ -22,7 +22,7 @@ export const AppLayout = (): ReactElement => {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
     // The views read these same queries from the cache, so they only mount once the data is ready
-    const { data: accounts = [], isLoading: isLoadingAccounts } = useGetAccounts();
+    const { isLoading: isLoadingAccounts } = useGetAccounts();
     const { isLoading: isLoadingTransactions } = useGetTransactions();
     const { isLoading: isLoadingBudget } = useGetBudget();
 
@@ -48,16 +48,11 @@ export const AppLayout = (): ReactElement => {
             <NotificationToast />
 
             {/* ── Persistent left sidebar on md+ ── */}
-            <SideNav accounts={accounts} />
+            <SideNav />
 
             {/* ── Sliding accounts drawer (mobile) ── */}
             <div className="md:hidden">
-                <AccountsSidebar
-                    accounts={accounts}
-                    isOpen={isSidebarOpen}
-                    onClose={handleOnSidebarClose}
-                    onAddAccount={handleOnAddAccount}
-                />
+                <AccountsSidebar isOpen={isSidebarOpen} onClose={handleOnSidebarClose} onAddAccount={handleOnAddAccount} />
             </div>
 
             {/* ── Main content area ── */}

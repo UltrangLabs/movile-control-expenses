@@ -1,3 +1,5 @@
+import { CustomError } from "src/core/errors/domain/entities/custom-error.error";
+
 import { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
 import type { TransactionType } from "src/features/transactions/core/domain/enums/transaction.enum";
 
@@ -8,7 +10,13 @@ export interface TransactionMapper {
 
 export class TransactionMapperImpl implements TransactionMapper {
     public toEntity(rawObject: Record<string, unknown>): TransactionEntity {
-        if (!rawObject) throw new Error("Data is missing");
+        if (typeof rawObject?.accountId !== "string" || !rawObject.accountId) {
+            throw CustomError.badRequest({
+                payload: [{ message: "Hay una transacción sin cuenta", path: "accountId" }],
+                path: "accountId",
+            });
+        }
+
         return new TransactionEntity({
             id: rawObject.id as string,
             type: rawObject.type as TransactionType,
@@ -16,7 +24,7 @@ export class TransactionMapperImpl implements TransactionMapper {
             categoryId: rawObject.categoryId as string,
             categoryName: rawObject.categoryName as string,
             description: rawObject.description as string,
-            accountId: rawObject.accountId as string,
+            accountId: rawObject.accountId,
             date: new Date(rawObject.date as string | number | Date),
         });
     }

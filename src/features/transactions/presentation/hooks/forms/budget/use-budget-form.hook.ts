@@ -1,46 +1,43 @@
-import { type ChangeEvent, type SyntheticEvent, useMemo, useState } from "react";
+import { type ChangeEvent, type SyntheticEvent, useState } from "react";
 
-import { useBudgetContext } from "src/features/transactions/presentation/hooks/use-budget-context.hook";
+import { checkIsAmountInput, parseAmountInput } from "src/shared/helpers/amount-input.helper";
+import { getErrorMessage } from "src/shared/helpers/error-message.helper";
+
 import { useSaveBudget } from "src/features/transactions/presentation/hooks/use-cases/budget/save-budget.hook";
 
-interface BudgetFormReturn {
-    budget: number;
-    isValid: boolean;
-    isPending: boolean;
-    isSuccessful: boolean;
-    handleChange: (e: ChangeEvent<HTMLInputElement>) => void;
-    handleSubmit: (e: SyntheticEvent<HTMLFormElement>) => void;
+interface UseBudgetFormProps {
+    readonly currentBudget: number;
+    readonly onClose: () => void;
 }
 
-export const useBudgetForm = (): BudgetFormReturn => {
-    //* context
-    const { dispatch } = useBudgetContext();
+interface UseBudgetFormReturn {
+    amount: string;
+    isPending: boolean;
+    errorMessage: string;
+    handleAmountChange: (event: ChangeEvent<HTMLInputElement>) => void;
+    handleFormSubmit: (event: SyntheticEvent) => void;
+}
 
-    //* states
-    const [budget, setBudget] = useState(0);
+export const useBudgetForm = ({ currentBudget, onClose }: UseBudgetFormProps): UseBudgetFormReturn => {
+    const [amount, setAmount] = useState(currentBudget > 0 ? String(currentBudget) : "");
+    const { executeMutation, isPending, errorDetails } = useSaveBudget({ onSuccess: onClose });
 
-    //* memos
-    const isValid = useMemo(() => Number.isNaN(budget) || budget <= 0, [budget]);
-
-    //* use-cases
-    const { executeMutation, isPending, isSuccessful } = useSaveBudget({ dispatch });
-
-    //* handlers
-    const handleChange = (e: ChangeEvent<HTMLInputElement>): void => {
-        setBudget(e.target.valueAsNumber);
+    const handleAmountChange = (event: ChangeEvent<HTMLInputElement>): void => {
+        if (checkIsAmountInput(event.target.value)) {
+            setAmount(event.target.value);
+        }
     };
 
-    const handleSubmit = (e: SyntheticEvent<HTMLFormElement>): void => {
-        e.preventDefault();
-        executeMutation(budget);
+    const handleFormSubmit = (event: SyntheticEvent): void => {
+        event.preventDefault();
+        executeMutation(parseAmountInput(amount));
     };
 
     return {
-        budget,
-        isValid,
+        amount,
         isPending,
-        isSuccessful,
-        handleChange,
-        handleSubmit,
+        errorMessage: errorDetails ? getErrorMessage(errorDetails) : "",
+        handleAmountChange,
+        handleFormSubmit,
     };
 };

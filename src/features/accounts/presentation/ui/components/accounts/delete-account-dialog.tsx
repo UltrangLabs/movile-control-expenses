@@ -24,7 +24,7 @@ export const DeleteAccountDialog = (props: DeleteAccountDialogProps): ReactEleme
             title={hasTransactions ? "No se puede eliminar" : "Eliminar cuenta"}
             description={
                 hasTransactions
-                    ? `"${account.name}" tiene transacciones. Para eliminarla, primero elimina sus transacciones.`
+                    ? `"${account.name}" tiene transacciones. Para eliminarla, primero bórralas o cámbialas de cuenta.`
                     : `Se eliminará "${account.name}". Esta acción no se puede deshacer.`
             }
             confirmLabel="Eliminar"

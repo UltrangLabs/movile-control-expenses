@@ -9,11 +9,6 @@ export interface DefaultAccountsGenerator {
 }
 
 export class DefaultAccountsGeneratorImpl implements DefaultAccountsGenerator {
-    private readonly cashBalance = 850.0;
-    private readonly bankBalance = 3240.5;
-    private readonly cardBalance = -720.0;
-    private readonly savingsBalance = 5500.0;
-
     public constructor(private readonly uuidGenerator: UUIDHelper) {}
 
     public create(): AccountEntity[] {
@@ -23,28 +18,7 @@ export class DefaultAccountsGeneratorImpl implements DefaultAccountsGenerator {
                 name: "Efectivo",
                 type: ACCOUNT_TYPE.CASH,
                 icon: ACCOUNT_ICON.CASH,
-                initialBalance: this.cashBalance,
-            }),
-            new AccountEntity({
-                id: this.uuidGenerator(),
-                name: "Cuenta Banco",
-                type: ACCOUNT_TYPE.BANK,
-                icon: ACCOUNT_ICON.BANK,
-                initialBalance: this.bankBalance,
-            }),
-            new AccountEntity({
-                id: this.uuidGenerator(),
-                name: "Tarjeta de Crédito",
-                type: ACCOUNT_TYPE.CARD,
-                icon: ACCOUNT_ICON.CARD,
-                initialBalance: this.cardBalance,
-            }),
-            new AccountEntity({
-                id: this.uuidGenerator(),
-                name: "Ahorros",
-                type: ACCOUNT_TYPE.BANK,
-                icon: ACCOUNT_ICON.SAVINGS,
-                initialBalance: this.savingsBalance,
+                initialBalance: 0,
             }),
         ];
     }

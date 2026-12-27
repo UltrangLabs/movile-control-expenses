@@ -5,15 +5,13 @@ import type { MutationResult } from "src/shared/interfaces/tan-stack.interface";
 import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
 
 import { ExecuteCreateTransactionUseCase } from "src/features/transactions/core/di/transaction.dependency";
-import type { BudgetActions } from "src/features/transactions/presentation/reducers/budget.reducer";
 
 interface UseSaveTransactionProps {
-    readonly dispatch: (value: BudgetActions) => void;
     readonly onClose: () => void;
 }
 
 export const useCreateTransaction = (props: UseSaveTransactionProps): MutationResult<TransactionEntity, Error, unknown> => {
-    const { dispatch, onClose } = props;
+    const { onClose } = props;
 
     const queryClient = useQueryClient();
 
@@ -22,8 +20,7 @@ export const useCreateTransaction = (props: UseSaveTransactionProps): MutationRe
         mutationFn: (transactionDto: unknown) => {
             return ExecuteCreateTransactionUseCase(transactionDto);
         },
-        onSuccess(data) {
-            dispatch({ type: "add-transaction", payload: { transaction: data } });
+        onSuccess() {
             queryClient.invalidateQueries({ queryKey: ["transactions"] });
             onClose();
         },

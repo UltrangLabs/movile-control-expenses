@@ -1,11 +1,7 @@
 import { useState } from "react";
 import { Plus, TrendingDown, TrendingUp } from "lucide-react";
 
-import {
-    calculateMonthlyExpenses,
-    calculateMonthlyIncome,
-    calculateTotalNet,
-} from "src/core/adapters/calculations/di/calculations.dependencies";
+import { calculateMonthlyExpenses, calculateMonthlyIncome } from "src/core/adapters/calculations/di/calculations.dependencies";
 import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 
 import { ICON_SIZES } from "src/shared/constants/theme.constant";
@@ -13,17 +9,16 @@ import { FormPanel } from "src/shared/ui/components/form-panel";
 
 import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
 
+import { useAccountBalances } from "src/features/accounts/presentation/hooks/logic/accounts/use-account-balances.hook";
 import { useAccountPanel } from "src/features/accounts/presentation/hooks/logic/accounts/use-account-panel.hook";
-import { useGetAccounts } from "src/features/accounts/presentation/hooks/use-cases/accounts/get-accounts.hook";
 import { AccountCard } from "src/features/accounts/presentation/ui/components/accounts/account-card";
 import { AccountForm } from "src/features/accounts/presentation/ui/components/accounts/account-form";
 import { DeleteAccountDialog } from "src/features/accounts/presentation/ui/components/accounts/delete-account-dialog";
 import { useGetTransactions } from "src/features/transactions/presentation/hooks/use-cases/transactions/get-transactions.hook";
 
 export function AccountsView() {
-    const { data: accounts = [] } = useGetAccounts();
+    const { accounts, totalNet } = useAccountBalances();
     const { data: transactions = [] } = useGetTransactions();
-    const totalNet = calculateTotalNet(accounts);
     const totalIn = calculateMonthlyIncome(transactions);
     const totalOut = calculateMonthlyExpenses(transactions);
 

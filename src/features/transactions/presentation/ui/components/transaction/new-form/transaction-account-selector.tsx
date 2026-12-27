@@ -2,10 +2,27 @@ import { ChevronDown } from "lucide-react";
 
 import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 
+import { useAccountPanel } from "src/features/accounts/presentation/hooks/logic/accounts/use-account-panel.hook";
 import { useTransactionAccount } from "src/features/transactions/presentation/hooks/logic/transaction/use-transaction-account.hook";
 
 export function TransactionAccountSelector() {
     const { accounts, currentAccount, isAccountOpen, handleAccountToggleClick, handleAccountClick } = useTransactionAccount();
+    const { handleCreateOpen } = useAccountPanel();
+
+    if (accounts.length === 0) {
+        return (
+            <div className="rounded-2xl border border-border bg-surface p-4 text-center">
+                <p className="text-sm text-foreground-secondary">Necesitas una cuenta para registrar movimientos.</p>
+                <button
+                    type="button"
+                    onClick={handleCreateOpen}
+                    className="mt-3 min-h-12 w-full rounded-xl bg-primary text-sm font-semibold text-white"
+                >
+                    Crear cuenta
+                </button>
+            </div>
+        );
+    }
 
     return (
         <div>
@@ -24,13 +41,12 @@ export function TransactionAccountSelector() {
                             {currentAccount?.icon}
                         </span>
                         <div className="text-left">
-                            <p className="font-semibold text-white">{currentAccount?.name}</p>
-                            <p
-                                className="text-xs"
-                                style={{ color: currentAccount && currentAccount.initialBalance >= 0 ? "#39b8a2" : "#ef4444" }}
-                            >
-                                {currentAccount ? currencyFormatHelper(currentAccount.initialBalance) : "—"}
-                            </p>
+                            <p className="font-semibold text-white">{currentAccount?.name ?? "Selecciona una cuenta"}</p>
+                            {currentAccount && (
+                                <p className={`text-xs ${currentAccount.balance >= 0 ? "text-success" : "text-danger"}`}>
+                                    {currencyFormatHelper(currentAccount.balance)}
+                                </p>
+                            )}
                         </div>
                     </div>
                     <ChevronDown
@@ -57,8 +73,8 @@ export function TransactionAccountSelector() {
                                     {acc.icon}
                                 </span>
                                 <span className="flex-1 text-left text-white font-medium">{acc.name}</span>
-                                <span style={{ color: acc.initialBalance >= 0 ? "#39b8a2" : "#ef4444" }}>
-                                    {currencyFormatHelper(acc.initialBalance)}
+                                <span style={{ color: acc.balance >= 0 ? "#39b8a2" : "#ef4444" }}>
+                                    {currencyFormatHelper(acc.balance)}
                                 </span>
                             </button>
                         ))}

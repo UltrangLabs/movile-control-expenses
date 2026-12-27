@@ -1,31 +1,65 @@
+import type { ReactElement } from "react";
+import { X } from "lucide-react";
+
+import { ICON_SIZES } from "src/shared/constants/theme.constant";
+
 import { useBudgetForm } from "src/features/transactions/presentation/hooks/forms/budget/use-budget-form.hook";
 
-export default function BudgetForm() {
-    const { budget, isValid, handleChange, handleSubmit } = useBudgetForm();
+interface BudgetFormProps {
+    readonly currentBudget: number;
+    readonly onClose: () => void;
+}
+
+export const BudgetForm = ({ currentBudget, onClose: handleClose }: BudgetFormProps): ReactElement => {
+    const { amount, isPending, errorMessage, handleAmountChange, handleFormSubmit } = useBudgetForm({
+        currentBudget,
+        onClose: handleClose,
+    });
 
     return (
-        <form className="space-y-5" onSubmit={handleSubmit}>
-            <div className="flex flex-col space-y-5">
-                <label className="text-4xl text-primary font-bold text-center" htmlFor="budget">
-                    Definir Presupuesto
+        <form onSubmit={handleFormSubmit} className="flex min-h-full flex-col gap-5 px-5 pb-8 pt-10">
+            <div className="flex items-center justify-between">
+                <h2 className="text-lg font-bold text-white">Presupuesto Mensual</h2>
+                <button
+                    type="button"
+                    onClick={handleClose}
+                    aria-label="Cerrar"
+                    className="flex h-11 w-11 items-center justify-center rounded-full"
+                >
+                    <X size={ICON_SIZES.large} />
+                </button>
+            </div>
+
+            <div>
+                <label htmlFor="budget-amount" className="mb-2 block text-xs font-medium text-foreground-muted">
+                    ¿Cuánto quieres gastar como máximo al mes?
                 </label>
                 <input
-                    id="budget"
-                    className="w-full bg-bg-surface border border-border-main p-2"
-                    type="number"
-                    placeholder="Define tu presupuesto"
-                    name="budget"
-                    value={budget}
-                    onChange={handleChange}
+                    id="budget-amount"
+                    type="text"
+                    inputMode="decimal"
+                    value={amount}
+                    onChange={handleAmountChange}
+                    placeholder="0.00"
+                    autoComplete="off"
+                    className="w-full rounded-2xl border border-border-strong bg-surface p-4 text-base text-white outline-none placeholder:text-foreground-muted focus:border-primary-light"
                 />
             </div>
 
-            <input
-                type="submit"
-                value="Definir presupuesto"
-                className=" bg-primary hover:bg-primary-hover transition-colors text-white w-full cursor-pointer p-2 font-black uppercase disabled:opacity-40"
-                disabled={isValid}
-            />
+            <div className="mt-auto">
+                {errorMessage && (
+                    <p role="alert" className="mb-3 text-center text-sm text-danger">
+                        {errorMessage}
+                    </p>
+                )}
+                <button
+                    type="submit"
+                    disabled={isPending}
+                    className="w-full rounded-2xl bg-primary py-4 text-base font-bold text-white disabled:opacity-50"
+                >
+                    {isPending ? "Guardando..." : "Guardar Presupuesto"}
+                </button>
+            </div>
         </form>
     );
-}
+};

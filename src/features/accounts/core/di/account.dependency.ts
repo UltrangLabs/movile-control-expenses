@@ -4,7 +4,7 @@ import { DefaultAccountsGeneratorImpl } from "src/features/accounts/core/domain/
 import type { AccountUsageChecker } from "src/features/accounts/core/domain/types/account-usage-checker.type";
 
 import { AccountDataSourcePreferences } from "src/features/accounts/core/infrastructure/datasources/preferences/accounts.datasource";
-import { AccountMapper } from "src/features/accounts/core/infrastructure/mappers/account.mapper";
+import { AccountMapperImpl } from "src/features/accounts/core/infrastructure/mappers/account.mapper";
 import { AccountsRepositoryImpl } from "src/features/accounts/core/infrastructure/repositories/accounts.repository";
 
 import { AccountDtoFactoryImpl } from "src/features/accounts/core/application/factories/account-dto.factory";
@@ -18,7 +18,7 @@ import { ExecuteGetTransactionsUseCase } from "src/features/transactions/core/di
 
 //* Helpers / Generators / Mappers
 const defaultAccountsGenerator = new DefaultAccountsGeneratorImpl(uuidHelper);
-const accountMapper = new AccountMapper();
+const accountMapper = new AccountMapperImpl();
 
 const checkIsAccountInUse: AccountUsageChecker = async (accountId) => {
     const transactions = await ExecuteGetTransactionsUseCase();

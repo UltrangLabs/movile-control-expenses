@@ -1,5 +1,6 @@
 /* eslint-disable react/jsx-handler-names */
-import type { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
+import type { AccountWithBalance } from "src/features/accounts/core/domain/interfaces/account-with-balance.interface";
+import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
 
 import { TransactionFormProvider } from "src/features/transactions/presentation/provider/transaction-form.provider";
 import { TransactionAccountSelector } from "src/features/transactions/presentation/ui/components/transaction/new-form/transaction-account-selector";
@@ -12,13 +13,14 @@ import { TransactionSaveButton } from "src/features/transactions/presentation/ui
 import { TransactionTypeToggle } from "src/features/transactions/presentation/ui/components/transaction/new-form/transaction-type-toggle";
 
 interface NewExpenseViewProps {
-    readonly accounts: AccountEntity[];
+    readonly accounts: AccountWithBalance[];
+    readonly transaction: TransactionEntity | undefined;
     readonly onClose: () => void;
 }
 
-export function NewTransactionView({ accounts, onClose }: NewExpenseViewProps) {
+export function NewTransactionView({ accounts, transaction, onClose }: NewExpenseViewProps) {
     return (
-        <TransactionFormProvider accounts={accounts} onClose={onClose}>
+        <TransactionFormProvider accounts={accounts} transaction={transaction} onClose={onClose}>
             <div className="flex flex-col min-h-full animate-slide-up">
                 <TransactionHeader />
 

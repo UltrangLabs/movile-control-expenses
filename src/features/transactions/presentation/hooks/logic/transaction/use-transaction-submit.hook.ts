@@ -2,9 +2,11 @@ import { useContext } from "react";
 
 import { getErrorMessage } from "src/shared/helpers/error-message.helper";
 
+import { TRANSACTION_TYPE } from "src/features/transactions/core/domain/enums/transaction.enum";
+
 import { TransactionFormContext } from "src/features/transactions/presentation/context/transaction-form.context";
-import { useBudgetContext } from "src/features/transactions/presentation/hooks/use-budget-context.hook";
 import { useCreateTransaction } from "src/features/transactions/presentation/hooks/use-cases/transactions/create-transaction.hook";
+import { useUpdateTransaction } from "src/features/transactions/presentation/hooks/use-cases/transactions/update-transaction.hook";
 
 const TIME_STRING_LENGTH = 8;
 
@@ -16,56 +18,58 @@ export interface UseTransactionSubmitReturn {
     handleSaveClick: () => void;
 }
 
-export const useTransactionSubmit = (): UseTransactionSubmitReturn => {
-    const { state, dispatch: dispatchTransaction, categories, onClose } = useContext(TransactionFormContext);
-    const { dispatch: budgetDispatch } = useBudgetContext();
-    const {
-        executeMutation: createTransaction,
-        isPending,
-        errorDetails,
-    } = useCreateTransaction({
-        dispatch: budgetDispatch,
-        onClose,
-    });
+/** Joins the day chosen in the form with the time of another date. */
+const createDateWithTime = (day: string, timeSource: Date): Date => {
+    return new Date(`${day}T${timeSource.toTimeString().slice(0, TIME_STRING_LENGTH)}`);
+};
 
-    const numAmount = Number.parseFloat(state.amount);
-    const isValidAmount = state.amount !== "" && !Number.isNaN(numAmount) && numAmount > 0;
-    const isSaveDisabled = isPending || !isValidAmount;
-    const isExpense = state.txType === "expense";
+export const useTransactionSubmit = (): UseTransactionSubmitReturn => {
+    const { state, dispatch, categories, transaction, onClose } = useContext(TransactionFormContext);
+    const createMutation = useCreateTransaction({ onClose });
+    const updateMutation = useUpdateTransaction({ onClose });
+    const { isPending, errorDetails } = transaction ? updateMutation : createMutation;
+
+    const amount = Number.parseFloat(state.amount);
+    const isSaveDisabled = isPending || !(amount > 0);
+    const isExpense = state.txType === TRANSACTION_TYPE.EXPENSE;
 
     const submitError = errorDetails ? getErrorMessage(errorDetails) : "";
-    const errorMessage = state.error || submitError;
-
-    let buttonText = isExpense ? "Guardar Gasto" : "Guardar Ingreso";
-    if (isPending) buttonText = "Guardando...";
+    const typeLabel = isExpense ? "Gasto" : "Ingreso";
 
     const handleSaveClick = (): void => {
-        if (isSaveDisabled) return;
-
-        const selectedCategory = categories.find((c) => c.id === state.categoryId) ?? categories[0];
+        // Without a choice, the form highlights the first category
+        const selectedCategory = state.categoryId ? categories.find(({ id }) => id === state.categoryId) : categories[0];
 
         if (!selectedCategory) {
-            dispatchTransaction({ type: "set-error", payload: { error: "Categoría inválida" } });
+            dispatch({ type: "set-error", payload: { error: "Selecciona una categoría" } });
             return;
         }
 
-        dispatchTransaction({ type: "set-error", payload: { error: "" } });
-        createTransaction({
+        dispatch({ type: "set-error", payload: { error: "" } });
+
+        const transactionData = {
             type: state.txType,
-            amount: numAmount,
+            amount,
             categoryId: selectedCategory.id,
             categoryName: selectedCategory.name,
-            description: state.description !== "" ? state.description : selectedCategory.name,
+            description: state.description.trim() || selectedCategory.name,
             accountId: state.selectedAccount,
-            date: new Date(state.date + "T" + new Date().toTimeString().slice(0, TIME_STRING_LENGTH)),
-        });
+            date: createDateWithTime(state.date, transaction?.date ?? new Date()),
+        };
+
+        if (transaction) {
+            updateMutation.executeMutation({ id: transaction.id, data: transactionData });
+            return;
+        }
+
+        createMutation.executeMutation(transactionData);
     };
 
     return {
         isExpense,
         isSaveDisabled,
-        buttonText,
-        errorMessage,
+        buttonText: isPending ? "Guardando..." : `Guardar ${typeLabel}`,
+        errorMessage: state.error || submitError,
         handleSaveClick,
     };
 };

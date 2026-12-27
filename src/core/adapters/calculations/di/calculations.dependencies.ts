@@ -9,8 +9,12 @@ const adapterTotalNetGenerator = TotalNetGeneratorSingleton.getInstance();
 const adapterMonthlyExpensesGenerator = MonthlyExpensesGeneratorSingleton.getInstance();
 const adapterMonthlyIncomeGenerator = MonthlyIncomeGeneratorSingleton.getInstance();
 
-export const calculateTotalNet = (accounts: AccountEntity[]): number => {
-    return adapterTotalNetGenerator.calculateTotalNet(accounts);
+export const calculateAccountBalance = (account: AccountEntity, transactions: TransactionEntity[]): number => {
+    return adapterTotalNetGenerator.calculateAccountBalance(account, transactions);
+};
+
+export const calculateTotalNet = (accounts: AccountEntity[], transactions: TransactionEntity[]): number => {
+    return adapterTotalNetGenerator.calculateTotalNet(accounts, transactions);
 };
 
 export const calculateMonthlyExpenses = (transactions: TransactionEntity[]): number => {

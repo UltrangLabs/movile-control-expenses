@@ -9,6 +9,8 @@ export const createQueryClient = (): QueryClient => {
             queries: {
                 refetchOnWindowFocus: false,
                 retry: 1,
+                // Retrying on mount would alternate forever between the loading screen and the views
+                retryOnMount: false,
             },
         },
         queryCache: new QueryCache({

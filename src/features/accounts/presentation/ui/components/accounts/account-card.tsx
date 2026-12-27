@@ -6,7 +6,7 @@ import { currencyFormatHelper } from "src/core/adapters/format/di/format.depende
 
 import { ICON_SIZES } from "src/shared/constants/theme.constant";
 
-import type { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
+import type { AccountWithBalance } from "src/features/accounts/core/domain/interfaces/account-with-balance.interface";
 import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
 
 import { ACCOUNT_TYPE_LABELS } from "src/features/accounts/presentation/constants/account-type-labels.constant";
@@ -14,7 +14,7 @@ import { ACCOUNT_TYPE_LABELS } from "src/features/accounts/presentation/constant
 const ACTION_CLASS_NAME = "flex h-11 w-11 items-center justify-center rounded-full";
 
 interface AccountCardProps {
-    readonly account: AccountEntity;
+    readonly account: AccountWithBalance;
     readonly transactions: TransactionEntity[];
     readonly onEdit: (accountId: string) => void;
     readonly onDelete: (accountId: string) => void;
@@ -39,8 +39,8 @@ export const AccountCard = (props: AccountCardProps): ReactElement => {
                     <p className="truncate font-semibold text-white">{account.name}</p>
                     <p className="text-xs text-foreground-muted">{ACCOUNT_TYPE_LABELS[account.type]}</p>
                 </div>
-                <p className={`text-lg font-bold ${account.initialBalance < 0 ? "text-danger" : "text-success"}`}>
-                    {currencyFormatHelper(account.initialBalance)}
+                <p className={`text-lg font-bold ${account.balance < 0 ? "text-danger" : "text-success"}`}>
+                    {currencyFormatHelper(account.balance)}
                 </p>
             </div>
 

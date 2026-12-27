@@ -1,6 +1,7 @@
 import type { ChangeEvent, SyntheticEvent } from "react";
 import { useState } from "react";
 
+import { checkIsAmountInput, parseAmountInput } from "src/shared/helpers/amount-input.helper";
 import { getErrorMessage } from "src/shared/helpers/error-message.helper";
 
 import type { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
@@ -8,8 +9,6 @@ import { ACCOUNT_ICON, type AccountIcon } from "src/features/accounts/core/domai
 import { ACCOUNT_TYPE, type AccountType } from "src/features/accounts/core/domain/enums/account-type.enum";
 
 import { useSaveAccount } from "src/features/accounts/presentation/hooks/use-cases/accounts/save-account.hook";
-
-const AMOUNT_REGEX = /^\d*(?:[.,]\d{0,2})?$/;
 
 interface AccountFormValues {
     name: string;
@@ -50,7 +49,7 @@ const getInitialValues = (account: AccountEntity | undefined): AccountFormValues
 
 const parseBalance = ({ amount, isDebt }: AccountFormValues): number => {
     // An empty amount means that the account starts from zero
-    const balance = Number(amount.replace(",", "."));
+    const balance = parseAmountInput(amount);
 
     return isDebt && balance > 0 ? -balance : balance;
 };
@@ -66,7 +65,7 @@ export const useAccountForm = ({ account, onClose }: UseAccountFormProps): UseAc
     const handleAmountChange = (event: ChangeEvent<HTMLInputElement>): void => {
         const amount = event.target.value;
 
-        if (AMOUNT_REGEX.test(amount)) {
+        if (checkIsAmountInput(amount)) {
             updateValues({ amount });
         }
     };

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DefaultAccountsGeneratorImpl } from "src/features/accounts/core/domain/generators/default-accounts.generator";
 
 import { AccountDataSourcePreferences } from "src/features/accounts/core/infrastructure/datasources/preferences/accounts.datasource";
-import { AccountMapper } from "src/features/accounts/core/infrastructure/mappers/account.mapper";
+import { AccountMapperImpl } from "src/features/accounts/core/infrastructure/mappers/account.mapper";
 
 const storage = vi.hoisted(() => new Map<string, string>());
 
@@ -19,48 +19,39 @@ vi.mock("@capacitor/preferences", () => ({
 const { uuidHelper } = await import("src/core/adapters/uuid/di/uuid.dependencies");
 
 const createDatasource = (): AccountDataSourcePreferences => {
-    return new AccountDataSourcePreferences(new DefaultAccountsGeneratorImpl(uuidHelper), new AccountMapper(), uuidHelper);
-};
-
-const saveLegacyAccounts = (...accounts: object[]): void => {
-    storage.set("accounts", JSON.stringify(accounts));
+    return new AccountDataSourcePreferences(new DefaultAccountsGeneratorImpl(uuidHelper), new AccountMapperImpl(), uuidHelper);
 };
 
 describe("AccountDataSourcePreferences", () => {
     beforeEach(() => storage.clear());
 
-    it("keeps the balance of accounts saved without type or initial balance", async () => {
-        saveLegacyAccounts(
-            { id: "1", name: "Efectivo", balance: 850, icon: "💵" },
-            { id: "2", name: "Visa", balance: -720.5, icon: "💳" },
-            { id: "3", name: "Ahorros", balance: 0, icon: "🐷" },
-            { id: "4", name: "Otra", balance: 10, icon: "🎲" },
-        );
-
+    it("starts with an empty cash account and keeps the same one afterwards", async () => {
         const accounts = await createDatasource().getAccounts();
 
-        expect(accounts.map(({ type, initialBalance }) => [type, initialBalance])).toEqual([
-            ["cash", 850],
-            ["card", -720.5],
-            ["bank", 0],
-            ["cash", 10],
-        ]);
+        expect(accounts).toEqual([{ id: accounts[0].id, name: "Efectivo", type: "cash", icon: "💵", initialBalance: 0 }]);
+        expect(await createDatasource().getAccounts()).toEqual(accounts);
     });
 
-    it("keeps the other legacy accounts when one is edited", async () => {
-        saveLegacyAccounts(
-            { id: "1", name: "Efectivo", balance: 850, icon: "💵" },
-            { id: "2", name: "Visa", balance: -720, icon: "💳" },
-        );
+    it("only changes the edited account", async () => {
         const datasource = createDatasource();
+        const [cash] = await datasource.getAccounts();
+        const card = await datasource.createAccount({ name: "Visa", type: "card", icon: "💳", initialBalance: -720 });
 
-        await datasource.updateAccount("1", { name: "Billetera", type: "cash", icon: "💰", initialBalance: 5 });
+        const edited = await datasource.updateAccount(cash.id, {
+            name: "Billetera",
+            type: "cash",
+            icon: "💰",
+            initialBalance: 5,
+        });
 
-        const accounts = await datasource.getAccounts();
-        expect(accounts).toEqual([
-            { id: "1", name: "Billetera", type: "cash", icon: "💰", initialBalance: 5 },
-            { id: "2", name: "Visa", type: "card", icon: "💳", initialBalance: -720 },
-        ]);
+        expect(edited).toEqual({ id: cash.id, name: "Billetera", type: "cash", icon: "💰", initialBalance: 5 });
+        expect(await datasource.getAccounts()).toEqual([edited, card]);
+    });
+
+    it("rejects stored accounts without a valid type", async () => {
+        storage.set("accounts", JSON.stringify([{ id: "1", name: "Efectivo", icon: "💵", initialBalance: 5 }]));
+
+        await expect(createDatasource().getAccounts()).rejects.toThrow("Hay una cuenta con datos dañados");
     });
 
     it("does not restore the default accounts after deleting them all", async () => {

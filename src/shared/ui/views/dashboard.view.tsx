@@ -2,44 +2,33 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowDownRight, ChevronRight, Eye, EyeOff, Wallet } from "lucide-react";
 
-import {
-    calculateMonthlyExpenses,
-    calculateMonthlyIncome,
-    calculateTotalNet,
-} from "src/core/adapters/calculations/di/calculations.dependencies";
-import { currencyFormatHelper, dateFormatHelper, timeFormatHelper } from "src/core/adapters/format/di/format.dependencies";
+import { calculateMonthlyExpenses, calculateMonthlyIncome } from "src/core/adapters/calculations/di/calculations.dependencies";
+import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 import { APP_PATHS } from "src/core/common/presentation/routes/routes";
 
-import { ProgressRing } from "src/shared/ui/components/progress-ring";
-
-import { useGetAccounts } from "src/features/accounts/presentation/hooks/use-cases/accounts/get-accounts.hook";
+import { useAccountBalances } from "src/features/accounts/presentation/hooks/logic/accounts/use-account-balances.hook";
 import { useTransactionPanel } from "src/features/transactions/presentation/hooks/logic/transaction/use-transaction-panel.hook";
-import { useGetCategories } from "src/features/transactions/presentation/hooks/use-cases/categories/get-categories.hook";
+import { useGetBudget } from "src/features/transactions/presentation/hooks/use-cases/budget/get-budget.hook";
 import { useGetTransactions } from "src/features/transactions/presentation/hooks/use-cases/transactions/get-transactions.hook";
+import { BudgetCard } from "src/features/transactions/presentation/ui/components/budget/budget-card";
+import { TransactionList } from "src/features/transactions/presentation/ui/components/transaction/transaction-list";
 import { TransactionPanel } from "src/features/transactions/presentation/ui/components/transaction/transaction-panel";
 
-const MONTHLY_BUDGET = 2000;
-const MAX_SCORE = 100;
 const RECENT_EXPENSES_LIMIT = 5;
-const PROGRESS_RING_SIZE = 180;
-const PROGRESS_RING_STROKE_WIDTH = 14;
-
-const FALLBACK_CATEGORY = { icon: "📦", color: "#6b7280" };
 
 export function DashboardView() {
     const navigate = useNavigate();
-    const { data: accounts = [] } = useGetAccounts();
+    const { accounts, totalNet } = useAccountBalances();
     const { data: transactions = [] } = useGetTransactions();
 
     const [isBalanceVisible, setIsBalanceVisible] = useState<boolean>(true);
     const { handlePanelOpen: handleNewExpenseClick } = useTransactionPanel();
-    const { data: categories } = useGetCategories();
+    const { data: budgetData } = useGetBudget();
+    const budget = budgetData?.amount ?? 0;
 
-    const totalNet = calculateTotalNet(accounts);
     const totalSpent = calculateMonthlyExpenses(transactions);
     const totalIncome = calculateMonthlyIncome(transactions);
     const available = totalIncome - totalSpent;
-    const pctSpent = Math.min(MAX_SCORE, Math.round((totalSpent / MONTHLY_BUDGET) * MAX_SCORE));
 
     const recentExpenses = transactions
         .filter((t) => {
@@ -119,7 +108,7 @@ export function DashboardView() {
                                 {currencyFormatHelper(totalSpent)}
                             </p>
                             <p className="text-[10px] mt-0.5" style={{ color: "#85c9c0" }}>
-                                de {currencyFormatHelper(MONTHLY_BUDGET)}
+                                {budget > 0 ? `de ${currencyFormatHelper(budget)}` : "este mes"}
                             </p>
                         </div>
 
@@ -159,27 +148,7 @@ export function DashboardView() {
                                 Ver todos
                             </button>
                         </div>
-                        <div className="space-y-2">
-                            {recentExpenses.map((tx) => {
-                                const category = categories?.find((c) => c.name === tx.categoryName) ?? FALLBACK_CATEGORY;
-                                const account = accounts.find((a) => {
-                                    return a.id === tx.accountId;
-                                });
-                                return (
-                                    <TransactionItem
-                                        key={tx.id}
-                                        categoryIcon={category.icon}
-                                        categoryColor={category.color}
-                                        description={tx.description}
-                                        date={dateFormatHelper(tx.date)}
-                                        time={timeFormatHelper(tx.date)}
-                                        accountName={account?.name ?? "—"}
-                                        amount={tx.amount}
-                                        type={tx.type}
-                                    />
-                                );
-                            })}
-                        </div>
+                        <TransactionList transactions={recentExpenses} />
                     </div>
 
                     {/* New expense CTA */}
@@ -197,27 +166,7 @@ export function DashboardView() {
 
                 {/* Budget and accounts */}
                 <div className="flex flex-col gap-5">
-                    <div
-                        className="rounded-2xl p-5 flex flex-col items-center gap-4"
-                        style={{ background: "#1a5862", border: "1px solid rgba(38,160,155,0.2)" }}
-                    >
-                        <p className="text-sm font-semibold text-white self-start">Presupuesto Mensual</p>
-                        <ProgressRing percentage={pctSpent} size={PROGRESS_RING_SIZE} strokeWidth={PROGRESS_RING_STROKE_WIDTH} />
-                        <div className="w-full space-y-2">
-                            <div className="flex justify-between text-xs">
-                                <span style={{ color: "#85c9c0" }}>Gastado</span>
-                                <span style={{ color: "#ef4444" }}>{currencyFormatHelper(totalSpent)}</span>
-                            </div>
-                            <div className="flex justify-between text-xs">
-                                <span style={{ color: "#85c9c0" }}>Disponible</span>
-                                <span style={{ color: "#39b8a2" }}>{currencyFormatHelper(available)}</span>
-                            </div>
-                            <div className="flex justify-between text-xs">
-                                <span style={{ color: "#85c9c0" }}>Presupuesto</span>
-                                <span className="text-white">{currencyFormatHelper(MONTHLY_BUDGET)}</span>
-                            </div>
-                        </div>
-                    </div>
+                    <BudgetCard budget={budget} totalSpent={totalSpent} />
 
                     {/* Account quick list */}
                     <div className="rounded-2xl p-5" style={{ background: "#1a5862", border: "1px solid rgba(38,160,155,0.2)" }}>
@@ -232,9 +181,9 @@ export function DashboardView() {
                                         <span className="flex-1 text-xs text-white truncate">{acc.name}</span>
                                         <span
                                             className="text-xs font-semibold"
-                                            style={{ color: acc.initialBalance >= 0 ? "#39b8a2" : "#ef4444" }}
+                                            style={{ color: acc.balance >= 0 ? "#39b8a2" : "#ef4444" }}
                                         >
-                                            {currencyFormatHelper(acc.initialBalance)}
+                                            {currencyFormatHelper(acc.balance)}
                                         </span>
                                     </div>
                                 );
@@ -243,52 +192,6 @@ export function DashboardView() {
                     </div>
                 </div>
             </div>
-        </div>
-    );
-}
-
-interface TransactionItemProps {
-    readonly categoryIcon: string;
-    readonly categoryColor: string;
-    readonly description: string;
-    readonly date: string;
-    readonly time: string;
-    readonly accountName: string;
-    readonly amount: number;
-    readonly type: "expense" | "income";
-}
-
-function TransactionItem(props: TransactionItemProps) {
-    const { categoryIcon, categoryColor, description, date, time, accountName, amount, type } = props;
-
-    const isExpense = type === "expense";
-    return (
-        <div
-            className="flex items-center gap-3 p-3 rounded-xl"
-            style={{ background: "#1a5862", border: "1px solid rgba(38,160,155,0.12)" }}
-        >
-            {/* Category icon */}
-            <div
-                className="w-10 h-10 rounded-full flex items-center justify-center text-lg flex-shrink-0"
-                style={{ background: `${categoryColor}25` }}
-                aria-hidden="true"
-            >
-                {categoryIcon}
-            </div>
-
-            {/* Info */}
-            <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-white truncate">{description}</p>
-                <p className="text-xs" style={{ color: "#85c9c0" }}>
-                    {date} · {time} · <span style={{ color: "#dde8e6" }}>{accountName}</span>
-                </p>
-            </div>
-
-            {/* Amount */}
-            <p className="text-sm font-bold flex-shrink-0" style={{ color: isExpense ? "#ef4444" : "#39b8a2" }}>
-                {isExpense ? "-" : "+"}
-                {currencyFormatHelper(amount)}
-            </p>
         </div>
     );
 }

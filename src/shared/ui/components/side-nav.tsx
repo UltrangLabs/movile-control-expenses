@@ -2,28 +2,19 @@ import type { ReactElement } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Bell, Plus, Wallet } from "lucide-react";
 
-import { calculateTotalNet } from "src/core/adapters/calculations/di/calculations.dependencies";
 import { currencyFormatHelper, monthFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 import { APP_ROUTES } from "src/core/common/presentation/routes/routes";
 
 import { ICON_SIZES, THEME_BORDERS, THEME_COLORS, THEME_GRADIENTS, THEME_SHADOWS } from "src/shared/constants/theme.constant";
 
-import type { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
-
+import { useAccountBalances } from "src/features/accounts/presentation/hooks/logic/accounts/use-account-balances.hook";
 import { useTransactionPanel } from "src/features/transactions/presentation/hooks/logic/transaction/use-transaction-panel.hook";
 
-interface SideNavProps {
-    readonly accounts: AccountEntity[];
-}
-
-export const SideNav = (props: SideNavProps): ReactElement => {
-    const { accounts } = props;
-
+export const SideNav = (): ReactElement => {
+    const { accounts, totalNet } = useAccountBalances();
     const location = useLocation();
     const navigate = useNavigate();
     const { handlePanelOpen: handleOnNewTransaction } = useTransactionPanel();
-
-    const totalNet = calculateTotalNet(accounts);
 
     return (
         <aside
@@ -100,8 +91,7 @@ export const SideNav = (props: SideNavProps): ReactElement => {
                     className="text-lg font-bold"
                     style={{ color: totalNet >= 0 ? THEME_COLORS.primaryLight : THEME_COLORS.danger }}
                 >
-                    {totalNet < 0 ? "-" : ""}
-                    {currencyFormatHelper(Math.abs(totalNet))}
+                    {currencyFormatHelper(totalNet)}
                 </p>
                 <p className="text-[10px] mt-0.5" style={{ color: THEME_COLORS.muted }}>
                     {accounts.length} cuenta{accounts.length !== 1 ? "s" : ""}

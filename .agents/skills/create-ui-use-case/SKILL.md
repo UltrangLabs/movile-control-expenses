@@ -56,7 +56,7 @@ export const useGetTransactions = (): QueryResult<TransactionEntity[]> => {
 
 Para modificar datos, utiliza `useMutation`. El caso de uso se ejecuta dentro de `mutationFn`, recibiendo `unknown` (u otro tipo de variable de entrada). Mapea el resultado hacia `MutationResult`.
 
-En estas peticiones, es común usar el callback `onSuccess` para actualizar un estado local o invalidar queries previas usando `useQueryClient()`.
+En estas peticiones, usa el callback `onSuccess` para invalidar las queries afectadas con `useQueryClient()`. No copies los datos en un contexto o reducer: la caché de TanStack Query es la única fuente.
 
 **Ejemplo de implementación (Mutation):**
 
@@ -65,23 +65,22 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { MutationResult } from "src/shared/interfaces/tan-stack.interface";
 import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
 import { ExecuteCreateTransactionUseCase } from "src/features/transactions/core/di/transaction.dependency";
-import type { BudgetActions } from "src/features/transactions/presentation/reducers/budget.reducer";
 
 interface UseSaveTransactionProps {
-    dispatch: (value: BudgetActions) => void;
+    readonly onClose: () => void;
 }
 
 export const useCreateTransaction = (props: UseSaveTransactionProps): MutationResult<TransactionEntity, Error, unknown> => {
-    const { dispatch } = props;
+    const { onClose } = props;
     const queryClient = useQueryClient();
 
     const { mutate, isPending, isError, error } = useMutation({
         mutationFn: async (transactionDto: unknown) => {
             return await ExecuteCreateTransactionUseCase(transactionDto);
         },
-        onSuccess(data) {
-            dispatch({ type: "add-transaction", payload: { transaction: data } });
+        onSuccess() {
             queryClient.invalidateQueries({ queryKey: ["transactions"] });
+            onClose();
         },
         // NOTA: Sin 'onError' debido a que el sistema global ya lo maneja
     });

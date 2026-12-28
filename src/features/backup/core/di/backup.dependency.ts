@@ -6,12 +6,15 @@ import { BackupDataSourcePreferences } from "src/features/backup/core/infrastruc
 import { BackupRepositoryImpl } from "src/features/backup/core/infrastructure/repositories/backup.repository";
 
 import { BackupDtoFactoryImpl } from "src/features/backup/core/application/factories/backup-dto.factory";
+import { DeleteDataUseCase } from "src/features/backup/core/application/use-cases/backup/delete-data.use-case";
 import { ExportBackupUseCase } from "src/features/backup/core/application/use-cases/backup/export-backup.use-case";
 import { ReadBackupUseCase } from "src/features/backup/core/application/use-cases/backup/read-backup.use-case";
 import { RestoreBackupUseCase } from "src/features/backup/core/application/use-cases/backup/restore-backup.use-case";
 
 import { ExecuteGetAccountsUseCase } from "src/features/accounts/core/di/account.dependency";
 import { validatorBackupFeatureContainer } from "src/features/backup/core/di/backup-validators.dependency";
+import { ExecuteMarkNotificationsReadUseCase } from "src/features/notifications/core/di/notification.dependency";
+import { ExecuteGetCurrencyUseCase } from "src/features/settings/core/di/settings.dependency";
 import {
     ExecuteGetBudgetUseCase,
     ExecuteGetCategoriesUseCase,
@@ -24,6 +27,7 @@ const backupDataSource = new BackupDataSourcePreferences({
     readCategories: ExecuteGetCategoriesUseCase,
     readTransactions: ExecuteGetTransactionsUseCase,
     readBudget: ExecuteGetBudgetUseCase,
+    readCurrency: ExecuteGetCurrencyUseCase,
 });
 const backupFileDataSource = Capacitor.isNativePlatform() ? new NativeBackupFileDataSource() : new BrowserBackupFileDataSource();
 
@@ -37,8 +41,10 @@ const backupDtoFactory = new BackupDtoFactoryImpl(validatorBackupFeatureContaine
 const exportBackupUseCase = new ExportBackupUseCase(backupRepository);
 const readBackupUseCase = new ReadBackupUseCase(backupDtoFactory);
 const restoreBackupUseCase = new RestoreBackupUseCase(backupRepository);
+const deleteDataUseCase = new DeleteDataUseCase(backupRepository, () => ExecuteMarkNotificationsReadUseCase([]));
 
 //* Use Cases Actions
 export const ExecuteExportBackupUseCase = exportBackupUseCase.execute.bind(exportBackupUseCase);
 export const ExecuteReadBackupUseCase = readBackupUseCase.execute.bind(readBackupUseCase);
 export const ExecuteRestoreBackupUseCase = restoreBackupUseCase.execute.bind(restoreBackupUseCase);
+export const ExecuteDeleteDataUseCase = deleteDataUseCase.execute.bind(deleteDataUseCase);

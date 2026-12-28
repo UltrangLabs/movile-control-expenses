@@ -10,7 +10,6 @@ interface MoreItem {
     readonly icon: string;
     readonly label: string;
     readonly desc: string;
-    /** It is missing while the screen does not exist. */
     readonly path?: string;
     /** For the options that open a window instead of a screen. */
     readonly onSelect?: () => void;
@@ -36,8 +35,8 @@ export function MoreView() {
         },
         { icon: "🔔", label: "Notificaciones", desc: "Avisos sobre tus presupuestos", onSelect: handleNotificationsOpen },
         { icon: "🔒", label: "Seguridad", desc: "Verifica tu identidad al abrir la app", path: APP_PATHS.SECURITY },
-        { icon: "⚙️", label: "Configuración", desc: "Moneda, idioma y preferencias" },
-        { icon: "❓", label: "Ayuda", desc: "Centro de soporte y tutoriales" },
+        { icon: "⚙️", label: "Configuración", desc: "Elige tu moneda o borra tus datos", path: APP_PATHS.SETTINGS },
+        { icon: "❓", label: "Ayuda", desc: "Respuestas a las preguntas frecuentes", path: APP_PATHS.HELP },
         {
             icon: "📄",
             label: "Términos y Privacidad",

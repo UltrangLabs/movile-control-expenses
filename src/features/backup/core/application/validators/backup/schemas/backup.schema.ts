@@ -1,6 +1,7 @@
 import z from "zod";
 
 import { checkIsWholeCents } from "src/core/adapters/calculations/domain/helpers/money.helper";
+import { CURRENCY_CODES } from "src/core/adapters/format/domain/constants/currency.constant";
 
 import { ACCOUNT_TYPE } from "src/features/accounts/core/domain/enums/account-type.enum";
 import { BACKUP_VERSION } from "src/features/backup/core/domain/entities/backup.entity";
@@ -52,6 +53,8 @@ export const BackupValidateSchema = z
         categories: z.array(CategorySchema).min(1).refine(checkHasUniqueIds),
         transactions: z.array(TransactionSchema).refine(checkHasUniqueIds),
         budget: z.number().nonnegative().refine(checkIsWholeCents),
+        // Missing in the backups made before the currency could be chosen
+        currency: z.enum(CURRENCY_CODES).nullable().default(null),
     })
     .refine(({ accounts, categories, transactions }) => {
         const accountIds = new Set(accounts.map(({ id }) => id));

@@ -14,4 +14,8 @@ export class CurrencyFormatContext implements CurrencyFormatStrategy {
     public formatCurrency(amount: number): string {
         return this.strategy.formatCurrency(amount);
     }
+
+    public getSymbol(): string {
+        return this.strategy.getSymbol();
+    }
 }

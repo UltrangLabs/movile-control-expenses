@@ -17,6 +17,10 @@ export class BackupRepositoryImpl implements BackupRepository {
         return this.backupDatasource.restoreBackup(backup);
     }
 
+    public deleteData(): Promise<void> {
+        return this.backupDatasource.deleteData();
+    }
+
     public saveFile(fileName: string, content: string): Promise<string> {
         return this.backupFileDatasource.saveFile(fileName, content);
     }

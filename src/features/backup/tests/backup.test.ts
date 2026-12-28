@@ -33,7 +33,8 @@ vi.mock("src/features/backup/core/infrastructure/datasources/files/browser-backu
     },
 }));
 
-const { ExecuteExportBackupUseCase, ExecuteReadBackupUseCase, ExecuteRestoreBackupUseCase } =
+const { ExecuteSaveCurrencyUseCase } = await import("src/features/settings/core/di/settings.dependency");
+const { ExecuteDeleteDataUseCase, ExecuteExportBackupUseCase, ExecuteReadBackupUseCase, ExecuteRestoreBackupUseCase } =
     await import("src/features/backup/core/di/backup.dependency");
 const { ExecuteCreateAccountUseCase } = await import("src/features/accounts/core/di/account.dependency");
 const { ExecuteGetCategoriesUseCase, ExecuteSaveBudgetUseCase, ExecuteSaveCategoryLimitUseCase } =
@@ -46,6 +47,7 @@ const createAppData = async (): Promise<void> => {
     await ExecuteCreateAccountUseCase({ name: "Ahorros", type: "bank", icon: "🏦", initialBalance: 100 });
     await ExecuteSaveCategoryLimitUseCase(category.id, { amount: 60.5 });
 
+    await ExecuteSaveCurrencyUseCase("PEN");
     await ExecuteSaveBudgetUseCase({ amount: 500 });
     await ExecuteCreateTransactionUseCase({
         type: "expense",
@@ -115,6 +117,7 @@ describe("backup", () => {
             JSON.stringify({ ...backup, accounts: [] }),
             JSON.stringify({ ...backup, categories: [] }),
             JSON.stringify({ ...backup, budget: -1 }),
+            JSON.stringify({ ...backup, currency: "XXX" }),
             JSON.stringify({ ...backup, transactions: [transaction, transaction] }),
             JSON.stringify({ ...backup, transactions: [{ ...transaction, amount: "12" }] }),
             JSON.stringify({ ...backup, transactions: [{ ...transaction, amount: 0.333 }] }),
@@ -160,5 +163,25 @@ describe("backup", () => {
         const backup = await ExecuteReadBackupUseCase(createFile(JSON.stringify({ ...content, categories })));
 
         expect(backup.categories.every(({ monthlyLimit }) => monthlyLimit === null)).toBe(true);
+    });
+
+    it("keeps the current currency when the backup has none", async () => {
+        const content = JSON.parse(await exportContent());
+        await ExecuteSaveCurrencyUseCase("COP");
+
+        const backup = await ExecuteReadBackupUseCase(createFile(JSON.stringify({ ...content, currency: undefined })));
+        await ExecuteRestoreBackupUseCase(backup);
+
+        expect(storage.get("currency")).toBe("COP");
+    });
+
+    it("deletes all the data but not the preferences", async () => {
+        await createAppData();
+        storage.set("identityLock", "true");
+        storage.set("readNotifications", JSON.stringify(["a"]));
+
+        await ExecuteDeleteDataUseCase();
+
+        expect(Object.fromEntries(storage)).toEqual({ currency: "PEN", identityLock: "true", readNotifications: "[]" });
     });
 });

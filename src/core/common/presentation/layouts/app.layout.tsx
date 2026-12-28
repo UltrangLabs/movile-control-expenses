@@ -16,6 +16,8 @@ import { useGetAccounts } from "src/features/accounts/presentation/hooks/use-cas
 import { useCheckTermsAccepted } from "src/features/legal/presentation/hooks/use-cases/terms/check-terms-accepted.hook";
 import { TermsGate } from "src/features/legal/presentation/ui/components/legal/terms-gate";
 import { NotificationsDialog } from "src/features/notifications/presentation/ui/components/notifications/notifications-dialog";
+import { useGetCurrency } from "src/features/settings/presentation/hooks/use-cases/currency/get-currency.hook";
+import { CurrencyGate } from "src/features/settings/presentation/ui/components/settings/currency-gate";
 import { useGetBudget } from "src/features/transactions/presentation/hooks/use-cases/budget/get-budget.hook";
 import { useGetTransactions } from "src/features/transactions/presentation/hooks/use-cases/transactions/get-transactions.hook";
 
@@ -30,6 +32,7 @@ export const AppLayout = (): ReactElement => {
     const { isLoading: isLoadingBudget } = useGetBudget();
 
     const { data: isTermsAccepted, isLoading: isLoadingTerms } = useCheckTermsAccepted();
+    const { data: currency, isLoading: isLoadingCurrency } = useGetCurrency();
 
     const pageTitle = getPageTitle(pathname);
 
@@ -40,7 +43,7 @@ export const AppLayout = (): ReactElement => {
     };
     const handleOnMenuOpen = (): void => setIsSidebarOpen(true);
 
-    if (isLoadingAccounts || isLoadingTransactions || isLoadingBudget || isLoadingTerms) {
+    if (isLoadingAccounts || isLoadingTransactions || isLoadingBudget || isLoadingTerms || isLoadingCurrency) {
         return (
             <div className="flex h-screen items-center justify-center bg-background">
                 <span className="text-white font-semibold">Cargando...</span>
@@ -49,10 +52,12 @@ export const AppLayout = (): ReactElement => {
     }
 
     return (
-        <div className="flex h-screen overflow-hidden bg-background">
+        // The key renders every amount again when the currency changes
+        <div key={currency} className="flex h-screen overflow-hidden bg-background">
             <NotificationToast />
             <NotificationsDialog />
             {!isTermsAccepted && <TermsGate />}
+            {isTermsAccepted && currency === null && <CurrencyGate />}
 
             {/* ── Persistent left sidebar on md+ ── */}
             <SideNav />

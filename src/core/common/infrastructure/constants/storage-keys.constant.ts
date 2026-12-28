@@ -4,4 +4,5 @@ export const STORAGE_KEYS = {
     CATEGORIES: "categories",
     TRANSACTIONS: "transactions",
     BUDGET: "budget",
+    CURRENCY: "currency",
 } as const;

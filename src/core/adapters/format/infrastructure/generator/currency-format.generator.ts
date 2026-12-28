@@ -1,3 +1,4 @@
+import { DEFAULT_CURRENCY_CODE } from "src/core/adapters/format/domain/constants/currency.constant";
 import { CurrencyFormatContext } from "src/core/adapters/format/domain/context/currency-format.context";
 import type { CurrencyFormatGenerator } from "src/core/adapters/format/domain/interface/currency/currency-format-generator.interface";
 import type { CurrencyFormatStrategy } from "src/core/adapters/format/domain/interface/currency/currency-format-strategy.interface";
@@ -14,7 +15,7 @@ export class CurrencyFormatGeneratorSingleton implements CurrencyFormatGenerator
 
     public static getInstance(): CurrencyFormatGeneratorSingleton {
         if (!CurrencyFormatGeneratorSingleton.instance) {
-            const defaultStrategy = new IntlCurrencyFormatStrategy();
+            const defaultStrategy = new IntlCurrencyFormatStrategy(DEFAULT_CURRENCY_CODE);
             CurrencyFormatGeneratorSingleton.instance = new CurrencyFormatGeneratorSingleton(defaultStrategy);
         }
         return CurrencyFormatGeneratorSingleton.instance;
@@ -22,6 +23,10 @@ export class CurrencyFormatGeneratorSingleton implements CurrencyFormatGenerator
 
     public formatCurrency(amount: number): string {
         return this.formatContext.formatCurrency(amount);
+    }
+
+    public getSymbol(): string {
+        return this.formatContext.getSymbol();
     }
 
     public changeStrategy(strategy: CurrencyFormatStrategy): void {

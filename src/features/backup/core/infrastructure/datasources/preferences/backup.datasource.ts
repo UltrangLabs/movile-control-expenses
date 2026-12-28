@@ -18,11 +18,12 @@ export class BackupDataSourcePreferences implements BackupDatasource {
     public constructor(private readonly readers: BackupReaders) {}
 
     public async createBackup(): Promise<BackupEntity> {
-        const [accounts, categories, transactions, budget] = await Promise.all([
+        const [accounts, categories, transactions, budget, currency] = await Promise.all([
             this.readers.readAccounts(),
             this.readers.readCategories(),
             this.readers.readTransactions(),
             this.readers.readBudget(),
+            this.readers.readCurrency(),
         ]);
 
         return new BackupEntity({
@@ -32,28 +33,45 @@ export class BackupDataSourcePreferences implements BackupDatasource {
             categories,
             transactions,
             budget: budget.amount,
+            currency,
         });
     }
 
     public async restoreBackup(backup: BackupEntity): Promise<void> {
-        return await runExclusiveWrite(async () => {
-            const { accounts, categories, transactions, budget } = backup;
+        const { accounts, categories, transactions, budget, currency } = backup;
+
+        await this.replaceValues(
+            [
+                { key: STORAGE_KEYS.ACCOUNTS, value: JSON.stringify(accounts) },
+                { key: STORAGE_KEYS.CATEGORIES, value: JSON.stringify(categories) },
+                { key: STORAGE_KEYS.TRANSACTIONS, value: JSON.stringify(transactions) },
+                { key: STORAGE_KEYS.BUDGET, value: JSON.stringify(budget) },
+                // Without a currency in the backup, the current one stays
+                ...(currency ? [{ key: STORAGE_KEYS.CURRENCY, value: currency }] : []),
+            ],
+            "No se pudo restaurar el respaldo. Tus datos no cambiaron.",
+        );
+    }
+
+    public async deleteData(): Promise<void> {
+        const keys = Object.values(STORAGE_KEYS).filter((key) => key !== STORAGE_KEYS.CURRENCY);
+
+        await this.replaceValues(
+            keys.map((key) => ({ key, value: null })),
+            "No se pudieron borrar tus datos. No cambió nada.",
+        );
+    }
+
+    private async replaceValues(values: StoredValue[], errorMessage: string): Promise<void> {
+        await runExclusiveWrite(async () => {
             const previousValues = await this.readStoredValues();
 
             try {
-                await this.writeValues([
-                    { key: STORAGE_KEYS.ACCOUNTS, value: JSON.stringify(accounts) },
-                    { key: STORAGE_KEYS.CATEGORIES, value: JSON.stringify(categories) },
-                    { key: STORAGE_KEYS.TRANSACTIONS, value: JSON.stringify(transactions) },
-                    { key: STORAGE_KEYS.BUDGET, value: JSON.stringify(budget) },
-                ]);
+                await this.writeValues(values);
             } catch {
                 await this.writeValues(previousValues);
 
-                throw CustomError.internalServer({
-                    message: "No se pudo restaurar el respaldo. Tus datos no cambiaron.",
-                    path: "restoreBackup",
-                });
+                throw CustomError.internalServer({ message: errorMessage, path: "replaceValues" });
             }
         });
     }

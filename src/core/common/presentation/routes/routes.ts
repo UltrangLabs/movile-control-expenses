@@ -12,6 +12,8 @@ export const APP_PATHS = {
     REPORTS: "/more/reports",
     BACKUP: "/more/backup",
     SECURITY: "/more/security",
+    SETTINGS: "/more/settings",
+    HELP: "/more/help",
 } as const;
 
 export interface AppRoute {
@@ -36,6 +38,8 @@ const SUB_PAGES = [
     { path: APP_PATHS.REPORTS, title: "Reportes" },
     { path: APP_PATHS.BACKUP, title: "Respaldo y Restauración" },
     { path: APP_PATHS.SECURITY, title: "Seguridad" },
+    { path: APP_PATHS.SETTINGS, title: "Configuración" },
+    { path: APP_PATHS.HELP, title: "Ayuda" },
 ];
 
 export const getPageTitle = (pathname: string): string => {

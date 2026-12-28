@@ -1,3 +1,5 @@
+import { currencyFormatHelper, currencySymbolHelper } from "src/core/adapters/format/di/format.dependencies";
+
 import { useTransactionAmount } from "src/features/transactions/presentation/hooks/logic/transaction/use-transaction-amount.hook";
 
 export function TransactionAmountDisplay() {
@@ -9,7 +11,7 @@ export function TransactionAmountDisplay() {
                 Monto
             </label>
             <p className="text-4xl font-bold" style={{ color: isExpense ? "#ef4444" : "#39b8a2" }}>
-                {amount ? `${isExpense ? "-" : "+"}$${amount}` : "$0.00"}
+                {amount ? `${isExpense ? "-" : "+"}${currencySymbolHelper()}${amount}` : currencyFormatHelper(0)}
             </p>
         </div>
     );

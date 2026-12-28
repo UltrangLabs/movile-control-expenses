@@ -52,7 +52,7 @@ TUS DATOS SON TUYOS
 
 Diseñada para teléfonos y tabletas.
 
-PocketCap es una herramienta de registro personal. No es un banco, no mueve dinero y no ofrece asesoría financiera. Los montos se muestran en dólares ($).
+PocketCap es una herramienta de registro personal. No es un banco, no mueve dinero y no ofrece asesoría financiera. Puedes elegir tu moneda: solo cambia cómo se muestran los montos, sin convertirlos.
 
 ¿Tienes dudas o sugerencias? Escríbenos a ultrang.labs@gmail.com
 ```
@@ -100,8 +100,8 @@ Las capturas deben usar datos de ejemplo, nunca finanzas reales.
 
 - [ ] Publicar la política en una página web pública, sin inicio de sesión. No sirve un PDF.
 - [x] Acceso a la política dentro de la app: al abrirla por primera vez y en "Más".
-- [ ] Revisión legal de los textos de `src/features/legal/presentation/documents`, incluida la ley aplicable, que no está indicada.
+- [ ] Revisión legal de los textos de `src/features/legal/presentation/documents`, incluida la ley aplicable (Ecuador).
 - [ ] Actualizar la fecha de esos textos el día de la publicación.
-- [ ] Ocultar o terminar las opciones de "Más" que no hacen nada: Configuración y Ayuda.
-- [ ] Confirmar el identificador `com.zerostack.pocketcap`: no se puede cambiar después de publicar.
+- [x] Ocultar o terminar las opciones de "Más" que no hacen nada: Configuración y Ayuda.
+- [x] Identificador de la app: `com.ultrang.pocketcap`. No se puede cambiar después de publicar.
 - [ ] Si la cuenta de Play es personal y se creó después del 13 de noviembre de 2023: prueba cerrada con al menos 12 personas durante 14 días seguidos.

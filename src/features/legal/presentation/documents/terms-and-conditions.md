@@ -43,6 +43,10 @@ Los derechos sobre PocketCap, incluidos su diseño, logotipos, interfaz y códig
 
 Podemos actualizar estos Términos para reflejar cambios en la Aplicación o requisitos legales. Publicaremos la nueva versión en esta página con su fecha. Si sigues utilizando PocketCap después de un cambio, aceptas los nuevos términos.
 
-**8. Contacto**
+**8. Ley aplicable**
+
+Estos Términos se rigen por las leyes de la República del Ecuador. Si vives en otro país, conservas los derechos que la ley de tu país te reconozca como consumidor y que no se puedan renunciar.
+
+**9. Contacto**
 
 Si tienes dudas o reclamaciones sobre estos Términos, escríbenos a **ultrang.labs@gmail.com**.

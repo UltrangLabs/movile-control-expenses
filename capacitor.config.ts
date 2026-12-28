@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
-    appId: "com.zerostack.pocketcap",
+    appId: "com.ultrang.pocketcap",
     appName: "PocketCap",
     webDir: "dist",
     // Same as --color-background in src/index.css

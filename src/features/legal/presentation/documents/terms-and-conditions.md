@@ -1,6 +1,6 @@
 # Términos y Condiciones de Uso de PocketCap
 
-**Última actualización:** 26 de diciembre de 2026
+**Última actualización:** 27 de diciembre de 2026
 
 **1. Aceptación de los Términos**
 

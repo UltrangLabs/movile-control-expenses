@@ -32,7 +32,7 @@ scratch_replace.js
 # Keys and passwords: never in the repository
 .env
 .env.*
-!.env.example
+!.env.template
 *.jks
 *.keystore
 *.p12
@@ -41,3 +41,4 @@ keystore.properties
 google-services.json
 
 .docs/ultrang/
+.docs/terminos-condiciones.md

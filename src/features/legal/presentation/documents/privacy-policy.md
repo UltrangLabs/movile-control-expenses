@@ -1,6 +1,6 @@
 # Política de Privacidad
 
-**Última actualización:** 26 de diciembre de 2026
+**Última actualización:** 27 de diciembre de 2026
 
 **Ultrang** ("Empresa", "nosotros", "nos") está comprometida con la protección de la privacidad de sus datos personales. Esta Política de Privacidad ("Política") describe cómo se tratan sus datos cuando utiliza nuestra aplicación móvil PocketCap (la "Aplicación").
 
@@ -19,7 +19,7 @@ No es necesario crear una cuenta de usuario.
 La información se procesa solo en su dispositivo, para:
 
 - Calcular los saldos de sus cuentas y su patrimonio total.
-- Mostrar sus movimientos, su presupuesto y sus reportes.
+- Mostrar sus movimientos, su presupuesto, sus reportes y los avisos sobre sus presupuestos.
 - Crear y restaurar respaldos cuando usted lo pide.
 
 **3. Almacenamiento y copias de seguridad**
@@ -54,7 +54,8 @@ PocketCap no está dirigida a menores de 13 años, y no recopilamos información
 Usted tiene el control de sus datos, que se conservan mientras no los elimine.
 
 - **Dentro de la Aplicación:** puede eliminar sus transacciones, cuentas y categorías. Debe quedar al menos una categoría.
-- **Todos los datos:** desinstale la Aplicación o borre sus datos desde los ajustes de Android.
+- **Todos sus registros:** en "Más", "Configuración", use "Borrar todos mis datos". Se conservan la moneda, la opción de seguridad y la fecha en que aceptó estos documentos.
+- **Todo lo que guarda la Aplicación:** desinstálela o borre sus datos desde los ajustes de Android.
 - **Copias:** los archivos de respaldo y las copias de seguridad de Android no se eliminan al desinstalar. Debe borrarlos usted, desde donde los haya guardado o desde los ajustes de su cuenta de Google.
 
 Ultrang no guarda copias, así que no puede recuperar datos eliminados.

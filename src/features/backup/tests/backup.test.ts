@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { AesBackupCipherAdapter } from "src/features/backup/core/infrastructure/adapters/aes-backup-cipher.adapter";
+
 const { storage, failure, files } = vi.hoisted(() => ({
     storage: new Map<string, string>(),
     failure: { key: "" },
@@ -59,7 +61,11 @@ const createAppData = async (): Promise<void> => {
     });
 };
 
-const exportContent = async (): Promise<string> => files.get(await ExecuteExportBackupUseCase()) ?? "";
+const cipher = new AesBackupCipherAdapter("seed-for-tests");
+
+const exportFile = async (): Promise<string> => files.get(await ExecuteExportBackupUseCase()) ?? "";
+
+const exportContent = async (): Promise<string> => await cipher.decrypt(await exportFile());
 
 const createFile = (content: string): File => new File([content], "backup.json");
 
@@ -72,7 +78,7 @@ describe("backup", () => {
 
     it("leaves the data as it was when the backup was created", async () => {
         await createAppData();
-        const content = await exportContent();
+        const content = await exportFile();
         const savedData = new Map(storage);
 
         await createAppData();
@@ -183,5 +189,35 @@ describe("backup", () => {
         await ExecuteDeleteDataUseCase();
 
         expect(Object.fromEntries(storage)).toEqual({ currency: "PEN", identityLock: "true", readNotifications: "[]" });
+    });
+
+    it("hides the data, and the same data never gives the same file", async () => {
+        await createAppData();
+        const [first, second] = [await exportFile(), await exportFile()];
+
+        expect(Object.keys(JSON.parse(first))).toEqual(["salt", "iv", "data"]);
+        expect(first).not.toMatch(/Visa|Ahorros|12\.34/);
+        expect(first).not.toBe(second);
+    });
+
+    it("rejects an encrypted file that was changed or that has another seed", async () => {
+        const { data, ...rest } = JSON.parse(await exportFile());
+        const changedData = `${data.startsWith("A") ? "B" : "A"}${data.slice(1)}`;
+        const invalidContents = [
+            JSON.stringify({ ...rest, data: changedData }),
+            JSON.stringify({ ...rest, data: "no es base64" }),
+            JSON.stringify({ data }),
+            await new AesBackupCipherAdapter("another-seed").encrypt(await exportContent()),
+        ];
+
+        for (const content of invalidContents) {
+            await expect(ExecuteReadBackupUseCase(createFile(content)), content).rejects.toThrow("no es un respaldo válido");
+        }
+    });
+
+    it("encrypts and reads large backups", async () => {
+        const content = "ñ€😀".repeat(500_000);
+
+        expect((await cipher.decrypt(await cipher.encrypt(content))) === content).toBe(true);
     });
 });

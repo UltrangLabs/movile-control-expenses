@@ -51,7 +51,7 @@ export const HELP_TOPICS: readonly HelpTopic[] = [
             },
             {
                 question: "¿Cómo paso mis datos a otro teléfono?",
-                answer: "En Más → Respaldo y Restauración, crea un respaldo y envíalo a tu otro teléfono. Allí, abre la misma pantalla y restaura el archivo. No está cifrado, así que no lo compartas con otras personas.",
+                answer: "En Más → Respaldo y Restauración, crea un respaldo y envíalo a tu otro teléfono. Allí, abre la misma pantalla y restaura el archivo. El archivo contiene tu información financiera, así que no lo compartas con otras personas.",
             },
             {
                 question: "¿Qué pasa si desinstalo la app?",

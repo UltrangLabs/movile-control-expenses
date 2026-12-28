@@ -1,6 +1,7 @@
 import { CustomError } from "src/core/errors/domain/entities/custom-error.error";
 
 import { BACKUP_VERSION, BackupEntity } from "src/features/backup/core/domain/entities/backup.entity";
+import type { BackupCipher } from "src/features/backup/core/domain/interfaces/backup-cipher.interface";
 
 import type { BackupDtoFactory } from "src/features/backup/core/application/factories/interfaces/backup-dto-factory.interface";
 
@@ -15,7 +16,10 @@ interface BackupFile {
 
 /** Checks the whole file without changing any data, so the user can decide with its details in view. */
 export class ReadBackupUseCase {
-    public constructor(private readonly backupDtoFactory: BackupDtoFactory) {}
+    public constructor(
+        private readonly backupDtoFactory: BackupDtoFactory,
+        private readonly backupCipher: BackupCipher,
+    ) {}
 
     public async execute(file: BackupFile): Promise<BackupEntity> {
         // Checked before reading it, because a huge file could close the app
@@ -23,7 +27,7 @@ export class ReadBackupUseCase {
             throw this.createInvalidFileError();
         }
 
-        const rawBackup = this.parseContent(await file.text());
+        const rawBackup = await this.readContent(await file.text());
 
         if (this.checkIsNewerVersion(rawBackup)) {
             throw CustomError.conflict({
@@ -39,9 +43,16 @@ export class ReadBackupUseCase {
         }
     }
 
-    private parseContent(content: string): unknown {
+    private async readContent(content: string): Promise<unknown> {
         try {
-            return JSON.parse(content);
+            const rawBackup: unknown = JSON.parse(content);
+
+            // The backups created before the encryption have the version in view
+            if (typeof rawBackup === "object" && rawBackup !== null && "version" in rawBackup) {
+                return rawBackup;
+            }
+
+            return JSON.parse(await this.backupCipher.decrypt(content));
         } catch {
             throw this.createInvalidFileError();
         }

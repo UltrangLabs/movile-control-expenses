@@ -28,7 +28,7 @@ Ultrang te concede una licencia limitada, personal, no exclusiva, intransferible
 
 - **Tus datos son tuyos.** Se guardan en tu dispositivo, y Ultrang no tiene acceso a ellos.
 - **Pérdida de datos:** Ultrang no puede recuperar tu información en caso de pérdida, robo, daño o formateo del dispositivo, ni si borras los datos de la Aplicación o la desinstalas. Te recomendamos crear respaldos con frecuencia y guardarlos fuera del dispositivo.
-- **Archivos de respaldo:** no están cifrados. Eres responsable de guardarlos en un lugar seguro.
+- **Archivos de respaldo:** contienen tu información financiera. Eres responsable de guardarlos en un lugar seguro y de decidir con quién los compartes.
 - **Restauración:** restaurar un respaldo reemplaza todos los datos actuales de la Aplicación y no se puede deshacer.
 
 **5. Limitación de responsabilidad**

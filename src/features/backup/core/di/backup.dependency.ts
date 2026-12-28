@@ -1,5 +1,8 @@
 import { Capacitor } from "@capacitor/core";
 
+import { envs } from "src/core/config/domain/envs.config";
+
+import { AesBackupCipherAdapter } from "src/features/backup/core/infrastructure/adapters/aes-backup-cipher.adapter";
 import { BrowserBackupFileDataSource } from "src/features/backup/core/infrastructure/datasources/files/browser-backup-file.datasource";
 import { NativeBackupFileDataSource } from "src/features/backup/core/infrastructure/datasources/files/native-backup-file.datasource";
 import { BackupDataSourcePreferences } from "src/features/backup/core/infrastructure/datasources/preferences/backup.datasource";
@@ -34,12 +37,15 @@ const backupFileDataSource = Capacitor.isNativePlatform() ? new NativeBackupFile
 //* Repositories
 const backupRepository = new BackupRepositoryImpl(backupDataSource, backupFileDataSource);
 
+//* Adapters
+const backupCipher = new AesBackupCipherAdapter(envs.seedWord);
+
 //* Factories
 const backupDtoFactory = new BackupDtoFactoryImpl(validatorBackupFeatureContainer.backupValidator);
 
 //* Use Cases
-const exportBackupUseCase = new ExportBackupUseCase(backupRepository);
-const readBackupUseCase = new ReadBackupUseCase(backupDtoFactory);
+const exportBackupUseCase = new ExportBackupUseCase(backupRepository, backupCipher);
+const readBackupUseCase = new ReadBackupUseCase(backupDtoFactory, backupCipher);
 const restoreBackupUseCase = new RestoreBackupUseCase(backupRepository);
 const deleteDataUseCase = new DeleteDataUseCase(backupRepository, () => ExecuteMarkNotificationsReadUseCase([]));
 

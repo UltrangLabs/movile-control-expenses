@@ -48,7 +48,7 @@ TUS DATOS SON TUYOS
 • Tu información se guarda en tu dispositivo: nosotros no la recibimos.
 • Sin registro, sin anuncios y sin conexión con tu banco.
 • Si quieres, protege la app con la huella, el rostro o el PIN de tu teléfono.
-• Crea un respaldo en un archivo y restáuralo cuando cambies de teléfono. El archivo no está cifrado, así que guárdalo en un lugar seguro.
+• Crea un respaldo en un archivo y restáuralo cuando cambies de teléfono. Guárdalo en un lugar seguro.
 
 Diseñada para teléfonos y tabletas.
 

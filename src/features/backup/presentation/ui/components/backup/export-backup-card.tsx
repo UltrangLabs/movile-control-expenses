@@ -13,7 +13,7 @@ export const ExportBackupCard = (): ReactElement => {
         <BackupCard
             title="Crear respaldo"
             description="Guarda en un archivo tus cuentas, transacciones, categorías y presupuesto. Úsalo para cambiar de teléfono o recuperar tus datos."
-            warning="El archivo no está cifrado: quien lo tenga puede ver tus finanzas. Guárdalo en un lugar seguro."
+            warning="El archivo contiene tu información financiera. Guárdalo en un lugar seguro y no lo compartas."
             icon={<Download size={ICON_SIZES.huge} aria-hidden="true" />}
             errorMessage={errorMessage}
             successMessage={successMessage}

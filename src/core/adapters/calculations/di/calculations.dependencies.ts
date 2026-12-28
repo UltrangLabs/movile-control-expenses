@@ -1,3 +1,6 @@
+export { distributeUnits } from "src/core/adapters/calculations/domain/helpers/distribute.helper";
+export { sumAmounts } from "src/core/adapters/calculations/domain/helpers/money.helper";
+
 import { MonthlyExpensesGeneratorSingleton } from "src/core/adapters/calculations/infrastructure/generator/monthly-expenses.generator";
 import { MonthlyIncomeGeneratorSingleton } from "src/core/adapters/calculations/infrastructure/generator/monthly-income.generator";
 import { TotalNetGeneratorSingleton } from "src/core/adapters/calculations/infrastructure/generator/total-net.generator";

@@ -114,6 +114,7 @@ describe("backup", () => {
             JSON.stringify({ ...backup, budget: -1 }),
             JSON.stringify({ ...backup, transactions: [transaction, transaction] }),
             JSON.stringify({ ...backup, transactions: [{ ...transaction, amount: "12" }] }),
+            JSON.stringify({ ...backup, transactions: [{ ...transaction, amount: 0.333 }] }),
             JSON.stringify({ ...backup, transactions: [{ ...transaction, date: "ayer" }] }),
             JSON.stringify({ ...backup, transactions: [{ ...transaction, description: "a".repeat(1001) }] }),
             JSON.stringify(backup).replace('"budget":500', '"budget":1e999'),

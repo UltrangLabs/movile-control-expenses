@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 
+import { sumAmounts } from "src/core/adapters/calculations/di/calculations.dependencies";
 import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 
 import { FormPanel } from "src/shared/ui/components/form-panel";
@@ -20,7 +21,7 @@ export const BudgetCard = ({ budget, totalSpent }: BudgetCardProps): ReactElemen
     const { isPanelOpen, handlePanelOpen, handlePanelClose } = useBudgetPanel();
 
     const hasBudget = budget > 0;
-    const remaining = budget - totalSpent;
+    const remaining = sumAmounts([budget, -totalSpent]);
     const percentage = hasBudget ? Math.min(MAX_PERCENTAGE, Math.round((totalSpent / budget) * MAX_PERCENTAGE)) : 0;
 
     const rows = [

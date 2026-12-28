@@ -1,4 +1,4 @@
-import { roundToCents } from "src/core/adapters/calculations/domain/helpers/round-to-cents.helper";
+import { sumAmounts } from "src/core/adapters/calculations/domain/helpers/money.helper";
 
 import type { ReportsDatasource } from "src/features/reports/core/domain/datasources/reports.datasource";
 import { CategoryExpenseEntity } from "src/features/reports/core/domain/entities/category-expense.entity";
@@ -42,7 +42,7 @@ export class ReportsDataSourcePreferences implements ReportsDatasource {
 
         for (const expense of expenses) {
             const key = getKey(expense);
-            totals.set(key, roundToCents((totals.get(key) ?? 0) + expense.amount));
+            totals.set(key, sumAmounts([totals.get(key) ?? 0, expense.amount]));
         }
 
         return totals;

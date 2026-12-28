@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from "react";
 
+import { sumAmounts } from "src/core/adapters/calculations/di/calculations.dependencies";
 import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 
 import type { TransactionType } from "src/features/transactions/core/domain/enums/transaction.enum";
@@ -23,9 +24,7 @@ export function ExpensesView() {
     });
     const { handleCreateOpen: handleNewExpenseClick } = useTransactionPanel();
 
-    const totalShown = transactions.reduce((sum, transaction) => {
-        return transaction.type === "expense" ? sum - transaction.amount : sum + transaction.amount;
-    }, 0);
+    const totalShown = sumAmounts(transactions.map(({ type, amount }) => (type === "expense" ? -amount : amount)));
 
     //* handlers
     const handleFilterClick = (filterType: Filter) => () => {

@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
+import { sumAmounts } from "src/core/adapters/calculations/di/calculations.dependencies";
 import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 
 import { ICON_SIZES } from "src/shared/constants/theme.constant";
@@ -22,7 +23,7 @@ interface MonthlyReportProps {
 export const MonthlyReport = (props: MonthlyReportProps): ReactElement => {
     const { year, selectedMonth, onYearChange, onMonthSelect: handleMonthSelect } = props;
     const { data: expenses = [], isLoading } = useGetMonthlyExpenses(year);
-    const total = expenses.reduce((sum, expense) => sum + expense.total, 0);
+    const total = sumAmounts(expenses.map((expense) => expense.total));
 
     const handlePreviousClick = (): void => onYearChange(year - 1);
     const handleNextClick = (): void => onYearChange(year + 1);

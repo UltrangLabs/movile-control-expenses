@@ -5,14 +5,6 @@ import { currencyFormatHelper } from "src/core/adapters/format/di/format.depende
 import type { CategoryReportItem } from "src/features/reports/presentation/hooks/logic/reports/use-category-report.hook";
 import { CategoryIconImage } from "src/features/transactions/presentation/ui/components/category/category-icon-image";
 
-const FULL_PERCENTAGE = 100;
-
-const formatShare = (share: number): string => {
-    const percentage = Math.round(share * FULL_PERCENTAGE);
-
-    return percentage === 0 ? "<1%" : `${percentage}%`;
-};
-
 interface CategoryExpenseListProps {
     readonly items: CategoryReportItem[];
     readonly selectedId: string | null;
@@ -22,7 +14,7 @@ interface CategoryExpenseListProps {
 export const CategoryExpenseList = ({ items, selectedId, onSelect }: CategoryExpenseListProps): ReactElement => {
     return (
         <ul className="flex-1">
-            {items.map(({ id, name, icon, color, total, share }) => {
+            {items.map(({ id, name, icon, color, total, percentage }) => {
                 const isSelected = id === selectedId;
                 const handleItemClick = (): void => onSelect(id);
 
@@ -47,7 +39,7 @@ export const CategoryExpenseList = ({ items, selectedId, onSelect }: CategoryExp
                             <span className="min-w-0 flex-1 truncate text-white">{name}</span>
                             <span className="tabular-nums text-white">{currencyFormatHelper(total)}</span>
                             <span className="w-10 text-right text-xs tabular-nums text-foreground-muted">
-                                {formatShare(share)}
+                                {percentage === 0 ? "<1%" : `${percentage}%`}
                             </span>
                         </button>
                     </li>

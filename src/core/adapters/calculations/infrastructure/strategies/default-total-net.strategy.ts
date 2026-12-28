@@ -1,4 +1,4 @@
-import { roundToCents } from "src/core/adapters/calculations/domain/helpers/round-to-cents.helper";
+import { sumAmounts } from "src/core/adapters/calculations/domain/helpers/money.helper";
 import type { TotalNetStrategy } from "src/core/adapters/calculations/domain/interface/strategies/total-net-strategy.interface";
 
 import type { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
@@ -7,22 +7,14 @@ import { TRANSACTION_TYPE } from "src/features/transactions/core/domain/enums/tr
 
 export class DefaultTotalNetStrategy implements TotalNetStrategy {
     public calculateAccountBalance(account: AccountEntity, transactions: TransactionEntity[]): number {
-        const balance = transactions
+        const movements = transactions
             .filter((transaction) => transaction.accountId === account.id)
-            .reduce((accumulatedBalance, transaction) => {
-                const isIncome = transaction.type === TRANSACTION_TYPE.INCOME;
+            .map(({ type, amount }) => (type === TRANSACTION_TYPE.INCOME ? amount : -amount));
 
-                return isIncome ? accumulatedBalance + transaction.amount : accumulatedBalance - transaction.amount;
-            }, account.initialBalance);
-
-        return roundToCents(balance);
+        return sumAmounts([account.initialBalance, ...movements]);
     }
 
     public calculateTotalNet(accounts: AccountEntity[], transactions: TransactionEntity[]): number {
-        const totalNet = accounts.reduce((accumulatedBalance, account) => {
-            return accumulatedBalance + this.calculateAccountBalance(account, transactions);
-        }, 0);
-
-        return roundToCents(totalNet);
+        return sumAmounts(accounts.map((account) => this.calculateAccountBalance(account, transactions)));
     }
 }

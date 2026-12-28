@@ -2,7 +2,11 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowDownRight, ChevronRight, Eye, EyeOff, Wallet } from "lucide-react";
 
-import { calculateMonthlyExpenses, calculateMonthlyIncome } from "src/core/adapters/calculations/di/calculations.dependencies";
+import {
+    calculateMonthlyExpenses,
+    calculateMonthlyIncome,
+    sumAmounts,
+} from "src/core/adapters/calculations/di/calculations.dependencies";
 import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 import { APP_PATHS } from "src/core/common/presentation/routes/routes";
 
@@ -28,7 +32,7 @@ export function DashboardView() {
 
     const totalSpent = calculateMonthlyExpenses(transactions);
     const totalIncome = calculateMonthlyIncome(transactions);
-    const available = totalIncome - totalSpent;
+    const available = sumAmounts([totalIncome, -totalSpent]);
 
     const recentExpenses = transactions
         .filter((t) => {

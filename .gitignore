@@ -39,3 +39,5 @@ scratch_replace.js
 *.pem
 keystore.properties
 google-services.json
+
+ultrang/

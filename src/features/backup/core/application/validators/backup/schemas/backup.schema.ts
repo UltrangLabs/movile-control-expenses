@@ -1,5 +1,7 @@
 import z from "zod";
 
+import { checkIsWholeCents } from "src/core/adapters/calculations/domain/helpers/money.helper";
+
 import { ACCOUNT_TYPE } from "src/features/accounts/core/domain/enums/account-type.enum";
 import { BACKUP_VERSION } from "src/features/backup/core/domain/entities/backup.entity";
 import { CATEGORY_ICON } from "src/features/transactions/core/domain/enums/category-icon.enum";
@@ -17,7 +19,7 @@ const AccountSchema = z.object({
     name: z.string().min(1).max(MAX_TEXT_CHARACTERS),
     type: z.enum(ACCOUNT_TYPE),
     icon: z.string().min(1).max(MAX_TEXT_CHARACTERS),
-    initialBalance: z.number(),
+    initialBalance: z.number().refine(checkIsWholeCents),
 });
 
 const CategorySchema = z.object({
@@ -31,7 +33,7 @@ const CategorySchema = z.object({
 const TransactionSchema = z.object({
     id: z.uuid(),
     type: z.enum(TRANSACTION_TYPE),
-    amount: z.number().positive(),
+    amount: z.number().positive().refine(checkIsWholeCents),
     categoryId: z.uuid(),
     description: z.string().max(MAX_TEXT_CHARACTERS),
     accountId: z.uuid(),
@@ -47,7 +49,7 @@ export const BackupValidateSchema = z
         accounts: z.array(AccountSchema).refine(checkHasUniqueIds),
         categories: z.array(CategorySchema).min(1).refine(checkHasUniqueIds),
         transactions: z.array(TransactionSchema).refine(checkHasUniqueIds),
-        budget: z.number().nonnegative(),
+        budget: z.number().nonnegative().refine(checkIsWholeCents),
     })
     .refine(({ accounts, categories, transactions }) => {
         const accountIds = new Set(accounts.map(({ id }) => id));

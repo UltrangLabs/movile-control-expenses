@@ -40,7 +40,7 @@ describe("terms", () => {
 
     it.each([
         ["privacy policy", privacyPolicy, 10],
-        ["terms", termsAndConditions, 8],
+        ["terms", termsAndConditions, 9],
     ])("shows the whole %s without pending data", (_name, content, sections) => {
         const blocks = parseLegalDocument(content);
 

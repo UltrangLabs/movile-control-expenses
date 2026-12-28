@@ -5,4 +5,5 @@ import type { CreateBudgetDto } from "src/features/transactions/core/application
 export abstract class BudgetRepository {
     public abstract getBudget(): Promise<BudgetEntity>;
     public abstract saveBudget(createBudgetDto: CreateBudgetDto): Promise<BudgetEntity>;
+    public abstract deleteBudget(): Promise<void>;
 }

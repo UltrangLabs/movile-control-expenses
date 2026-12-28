@@ -6,7 +6,8 @@ import { getErrorMessage } from "src/shared/helpers/error-message.helper";
 import { useSaveBudget } from "src/features/transactions/presentation/hooks/use-cases/budget/save-budget.hook";
 
 interface UseBudgetFormProps {
-    readonly currentBudget: number;
+    readonly currentAmount: number;
+    readonly categoryId: string | undefined;
     readonly onClose: () => void;
 }
 
@@ -18,9 +19,9 @@ interface UseBudgetFormReturn {
     handleFormSubmit: (event: SyntheticEvent) => void;
 }
 
-export const useBudgetForm = ({ currentBudget, onClose }: UseBudgetFormProps): UseBudgetFormReturn => {
-    const [amount, setAmount] = useState(currentBudget > 0 ? String(currentBudget) : "");
-    const { executeMutation, isPending, errorDetails } = useSaveBudget({ onSuccess: onClose });
+export const useBudgetForm = ({ currentAmount, categoryId, onClose }: UseBudgetFormProps): UseBudgetFormReturn => {
+    const [amount, setAmount] = useState(currentAmount > 0 ? String(currentAmount) : "");
+    const { executeMutation, isPending, errorDetails } = useSaveBudget({ categoryId, onSuccess: onClose });
 
     const handleAmountChange = (event: ChangeEvent<HTMLInputElement>): void => {
         if (checkIsAmountInput(event.target.value)) {

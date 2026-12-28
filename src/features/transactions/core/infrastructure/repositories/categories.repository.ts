@@ -19,6 +19,10 @@ export class CategoriesRepositoryImpl implements CategoriesRepository {
         return this.categoryDatasource.updateCategory(id, categoryDto);
     }
 
+    public changeMonthlyLimit(id: string, monthlyLimit: number | null): Promise<CategoryEntity> {
+        return this.categoryDatasource.changeMonthlyLimit(id, monthlyLimit);
+    }
+
     public deleteCategory(id: string): Promise<void> {
         return this.categoryDatasource.deleteCategory(id);
     }

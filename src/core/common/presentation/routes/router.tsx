@@ -10,6 +10,7 @@ import { AccountsView } from "src/features/accounts/presentation/ui/views/accoun
 import { BackupView } from "src/features/backup/presentation/ui/views/backup.view";
 import { ReportsView } from "src/features/reports/presentation/ui/views/reports.view";
 import { SecurityView } from "src/features/security/presentation/ui/views/security.view";
+import { BudgetsView } from "src/features/transactions/presentation/ui/views/budget/budgets.view";
 import { CategoriesView } from "src/features/transactions/presentation/ui/views/category/categories.view";
 import { ExpensesView } from "src/features/transactions/presentation/ui/views/transaction/expenses.view";
 
@@ -23,6 +24,7 @@ export const router = createBrowserRouter([
             { path: APP_PATHS.ACCOUNTS, element: <AccountsView /> },
             { path: APP_PATHS.MORE, element: <MoreView /> },
             { path: APP_PATHS.CATEGORIES, element: <CategoriesView /> },
+            { path: APP_PATHS.BUDGETS, element: <BudgetsView /> },
             { path: APP_PATHS.REPORTS, element: <ReportsView /> },
             { path: APP_PATHS.BACKUP, element: <BackupView /> },
             { path: APP_PATHS.SECURITY, element: <SecurityView /> },

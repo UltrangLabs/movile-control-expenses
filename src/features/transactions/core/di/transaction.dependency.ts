@@ -13,18 +13,19 @@ import { TransactionRepositoryImpl } from "src/features/transactions/core/infras
 import { BudgetDtoFactoryImpl } from "src/features/transactions/core/application/factories/budget-dto.factory";
 import { CategoryDtoFactoryImpl } from "src/features/transactions/core/application/factories/category-dto.factory";
 import { TransactionDtoFactoryImpl } from "src/features/transactions/core/application/factories/transaction-dto.factory";
+import { DeleteBudgetUseCase } from "src/features/transactions/core/application/use-cases/budget/delete-budget.use-case";
 import { GetBudgetUseCase } from "src/features/transactions/core/application/use-cases/budget/get-budget.use-case";
 import { SaveBudgetUseCase } from "src/features/transactions/core/application/use-cases/budget/save-budget.use-case";
 import { CreateCategoryUseCase } from "src/features/transactions/core/application/use-cases/categories/create-category.use-case";
 import { DeleteCategoryUseCase } from "src/features/transactions/core/application/use-cases/categories/delete-category.use-case";
+import { DeleteCategoryLimitUseCase } from "src/features/transactions/core/application/use-cases/categories/delete-category-limit.use-case";
 import { GetCategoriesUseCase } from "src/features/transactions/core/application/use-cases/categories/get-categories.use-case";
 import { ReorderCategoriesUseCase } from "src/features/transactions/core/application/use-cases/categories/reorder-categories.use-case";
+import { SaveCategoryLimitUseCase } from "src/features/transactions/core/application/use-cases/categories/save-category-limit.use-case";
 import { UpdateCategoryUseCase } from "src/features/transactions/core/application/use-cases/categories/update-category.use-case";
-import { CreateTransactionUseCase } from "src/features/transactions/core/application/use-cases/transactions/create-transaction.use-case";
 import { DeleteTransactionUseCase } from "src/features/transactions/core/application/use-cases/transactions/delete-transaction.use-case";
 import { GetFilteredTransactionsUseCase } from "src/features/transactions/core/application/use-cases/transactions/get-filtered-transactions.use-case";
 import { GetTransactionsUseCase } from "src/features/transactions/core/application/use-cases/transactions/get-transactions.use-case";
-import { UpdateTransactionUseCase } from "src/features/transactions/core/application/use-cases/transactions/update-transaction.use-case";
 
 import { validatorTransactionFeatureContainer } from "src/features/transactions/core/di/transaction-validators.dependency";
 
@@ -50,7 +51,7 @@ const budgetDataSource = dataSourceFactory.createBudgetDataSource();
 const categoriesDataSource = dataSourceFactory.createCategoryDataSource();
 
 //* 3. Repositories
-const transactionRepository = new TransactionRepositoryImpl(transactionDataSource);
+export const transactionRepository = new TransactionRepositoryImpl(transactionDataSource);
 const budgetRepository = new BudgetRepositoryImpl(budgetDataSource);
 const categoriesRepository = new CategoriesRepositoryImpl(categoriesDataSource);
 
@@ -62,7 +63,7 @@ const { createTransactionValidator, updateTransactionValidator } = transactionVa
 const { createBudgetValidator } = budgetValidatorContainer;
 
 //* 5. Factories
-const transactionDtoFactory = new TransactionDtoFactoryImpl(createTransactionValidator, updateTransactionValidator);
+export const transactionDtoFactory = new TransactionDtoFactoryImpl(createTransactionValidator, updateTransactionValidator);
 const categoryDtoFactory = new CategoryDtoFactoryImpl(categoryValidatorContainer.saveCategoryValidator);
 const budgetDtoFactory = new BudgetDtoFactoryImpl(createBudgetValidator);
 
@@ -70,32 +71,32 @@ const budgetDtoFactory = new BudgetDtoFactoryImpl(createBudgetValidator);
 // Transaction Use Cases
 const getTransactionsUseCase = new GetTransactionsUseCase(transactionRepository);
 const getFilteredTransactionsUseCase = new GetFilteredTransactionsUseCase(transactionRepository);
-const createTransactionUseCase = new CreateTransactionUseCase(transactionRepository, transactionDtoFactory);
-const updateTransactionUseCase = new UpdateTransactionUseCase(transactionRepository, transactionDtoFactory);
 const deleteTransactionUseCase = new DeleteTransactionUseCase(transactionRepository);
 
 // Budget Use Cases
 const getBudgetUseCase = new GetBudgetUseCase(budgetRepository);
 const saveBudgetUseCase = new SaveBudgetUseCase(budgetRepository, budgetDtoFactory);
+const deleteBudgetUseCase = new DeleteBudgetUseCase(budgetRepository);
 
 // Categories Use Cases
 const getCategoriesUseCase = new GetCategoriesUseCase(categoriesRepository);
 const createCategoryUseCase = new CreateCategoryUseCase(categoriesRepository, categoryDtoFactory);
 const updateCategoryUseCase = new UpdateCategoryUseCase(categoriesRepository, categoryDtoFactory);
 const deleteCategoryUseCase = new DeleteCategoryUseCase(categoriesRepository, transactionRepository);
+const saveCategoryLimitUseCase = new SaveCategoryLimitUseCase(categoriesRepository, budgetDtoFactory);
+const deleteCategoryLimitUseCase = new DeleteCategoryLimitUseCase(categoriesRepository);
 const reorderCategoriesUseCase = new ReorderCategoriesUseCase(categoriesRepository);
 
 //* 7. Use Cases Actions
 // Transactions actions
 export const ExecuteGetTransactionsUseCase = getTransactionsUseCase.execute.bind(getTransactionsUseCase);
 export const ExecuteGetFilteredTransactionsUseCase = getFilteredTransactionsUseCase.execute.bind(getFilteredTransactionsUseCase);
-export const ExecuteCreateTransactionUseCase = createTransactionUseCase.execute.bind(createTransactionUseCase);
-export const ExecuteUpdateTransactionUseCase = updateTransactionUseCase.execute.bind(updateTransactionUseCase);
 export const ExecuteDeleteTransactionUseCase = deleteTransactionUseCase.execute.bind(deleteTransactionUseCase);
 
 // Budget actions
 export const ExecuteGetBudgetUseCase = getBudgetUseCase.execute.bind(getBudgetUseCase);
 export const ExecuteSaveBudgetUseCase = saveBudgetUseCase.execute.bind(saveBudgetUseCase);
+export const ExecuteDeleteBudgetUseCase = deleteBudgetUseCase.execute.bind(deleteBudgetUseCase);
 
 // Categories actions
 export const ExecuteGetCategoriesUseCase = getCategoriesUseCase.execute.bind(getCategoriesUseCase);
@@ -103,3 +104,5 @@ export const ExecuteCreateCategoryUseCase = createCategoryUseCase.execute.bind(c
 export const ExecuteUpdateCategoryUseCase = updateCategoryUseCase.execute.bind(updateCategoryUseCase);
 export const ExecuteDeleteCategoryUseCase = deleteCategoryUseCase.execute.bind(deleteCategoryUseCase);
 export const ExecuteReorderCategoriesUseCase = reorderCategoriesUseCase.execute.bind(reorderCategoriesUseCase);
+export const ExecuteSaveCategoryLimitUseCase = saveCategoryLimitUseCase.execute.bind(saveCategoryLimitUseCase);
+export const ExecuteDeleteCategoryLimitUseCase = deleteCategoryLimitUseCase.execute.bind(deleteCategoryLimitUseCase);

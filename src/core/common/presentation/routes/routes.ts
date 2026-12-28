@@ -8,6 +8,7 @@ export const APP_PATHS = {
     ACCOUNTS: "/accounts",
     MORE: "/more",
     CATEGORIES: "/more/categories",
+    BUDGETS: "/more/budgets",
     REPORTS: "/more/reports",
     BACKUP: "/more/backup",
     SECURITY: "/more/security",
@@ -31,6 +32,7 @@ export const APP_ROUTES: AppRoute[] = [
 /** Pages without their own button in the navigation bars. */
 const SUB_PAGES = [
     { path: APP_PATHS.CATEGORIES, title: "Categorías" },
+    { path: APP_PATHS.BUDGETS, title: "Presupuestos" },
     { path: APP_PATHS.REPORTS, title: "Reportes" },
     { path: APP_PATHS.BACKUP, title: "Respaldo y Restauración" },
     { path: APP_PATHS.SECURITY, title: "Seguridad" },

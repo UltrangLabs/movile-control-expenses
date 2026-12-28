@@ -1,6 +1,7 @@
 import { Preferences } from "@capacitor/preferences";
 
 import { STORAGE_KEYS } from "src/core/common/infrastructure/constants/storage-keys.constant";
+import { runExclusiveWrite } from "src/core/common/infrastructure/helpers/exclusive-write.helper";
 
 import { BudgetDataSource } from "src/features/transactions/core/domain/datasources/budget.datasource";
 import { BudgetEntity } from "src/features/transactions/core/domain/entities/budget.entity";
@@ -21,10 +22,16 @@ export class BudgetDataSourcePreferences implements BudgetDataSource {
     }
 
     public async saveBudget(createBudgetDto: CreateBudgetDto): Promise<BudgetEntity> {
-        await Preferences.set({
-            key: this.storageKey,
-            value: JSON.stringify(createBudgetDto.amount),
+        await runExclusiveWrite(async () => {
+            await Preferences.set({ key: this.storageKey, value: JSON.stringify(createBudgetDto.amount) });
         });
+
         return new BudgetEntity(createBudgetDto.amount);
+    }
+
+    public async deleteBudget(): Promise<void> {
+        await runExclusiveWrite(async () => {
+            await Preferences.remove({ key: this.storageKey });
+        });
     }
 }

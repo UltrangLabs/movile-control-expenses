@@ -18,19 +18,19 @@ const { ExecuteCreateAccountUseCase, ExecuteGetAccountsUseCase, ExecuteUpdateAcc
     await import("src/features/accounts/core/di/account.dependency");
 const {
     ExecuteCreateCategoryUseCase,
-    ExecuteCreateTransactionUseCase,
     ExecuteDeleteTransactionUseCase,
     ExecuteGetCategoriesUseCase,
     ExecuteGetTransactionsUseCase,
     ExecuteReorderCategoriesUseCase,
 } = await import("src/features/transactions/core/di/transaction.dependency");
+const { ExecuteCreateTransactionUseCase } = await import("src/features/transactions/core/di/register-transaction.dependency");
 
 const createTransaction = async (description: string): Promise<{ id: string }> => {
     const [account] = await ExecuteGetAccountsUseCase();
     const [category] = await ExecuteGetCategoriesUseCase();
 
     return await ExecuteCreateTransactionUseCase({
-        type: "expense",
+        type: "income",
         amount: 5,
         categoryId: category.id,
         description,

@@ -28,6 +28,8 @@ const CategorySchema = z.object({
     // As when the app opens, an unknown icon does not invalidate the category
     icon: z.enum(CATEGORY_ICON).catch(CATEGORY_ICON.OTHER),
     color: z.string().regex(COLOR_REGEX),
+    // Missing in the backups made before the budgets existed
+    monthlyLimit: z.number().positive().refine(checkIsWholeCents).nullable().default(null),
 });
 
 const TransactionSchema = z.object({

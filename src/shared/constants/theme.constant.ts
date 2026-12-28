@@ -6,6 +6,7 @@ export const THEME_COLORS = {
     danger: "#ef4444",
     muted: "#85c9c0",
     white: "#ffffff",
+    black: "#000000",
     foregroundSecondary: "#dde8e6",
     transparent: "transparent",
     warning: "#eab308",
@@ -41,10 +42,8 @@ export const ICON_SIZES = {
 };
 
 export const PROGRESS_RING = {
-    defaultSize: 200,
-    defaultStrokeWidth: 14,
-    thresholdWarning: 50,
-    thresholdDanger: 80,
-    minPercentage: 0,
-    maxPercentage: 100,
+    size: 180,
+    center: 90,
+    radius: 83,
+    strokeWidth: 14,
 };

@@ -8,7 +8,7 @@
 
 **1. Información que trata la Aplicación**
 
-- **Información que usted registra:** nombre, tipo, ícono y saldo inicial de sus cuentas; monto, fecha, categoría, cuenta y descripción de sus gastos e ingresos; sus categorías y su presupuesto. Usted decide qué escribir. No necesita indicar su nombre, su correo ni números de cuenta o de tarjeta, y le recomendamos no escribirlos en los nombres ni en las descripciones.
+- **Información que usted registra:** nombre, tipo, ícono y saldo inicial de sus cuentas; monto, fecha, categoría, cuenta y descripción de sus gastos e ingresos; sus categorías, su presupuesto y el máximo de gasto de cada categoría. Usted decide qué escribir. No necesita indicar su nombre, su correo ni números de cuenta o de tarjeta, y le recomendamos no escribirlos en los nombres ni en las descripciones.
 - **Información recopilada automáticamente:** solo la fecha en que acepta estos documentos, que se guarda en su dispositivo. La Aplicación no usa herramientas de análisis, publicidad ni identificadores de seguimiento, y no accede a su ubicación, contactos, cámara ni micrófono.
 - **Información de terceros:** ninguna. La Aplicación no se conecta a bancos, tarjetas ni otros servicios financieros.
 

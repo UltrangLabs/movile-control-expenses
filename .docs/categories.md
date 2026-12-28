@@ -4,7 +4,7 @@ Reglas de negocio e íconos de las categorías. El código está en `src/feature
 
 ## Datos
 
-Cada categoría guarda `id`, `name`, `icon` y `color`. El orden es el de la lista guardada.
+Cada categoría guarda `id`, `name`, `icon`, `color` y `monthlyLimit`, el máximo de dinero al mes (ver [Presupuestos](budgets.md)). El orden es el de la lista guardada.
 
 Las transacciones solo guardan `categoryId`. El nombre, el ícono y el color se leen de la categoría, así que un cambio se ve en todas sus transacciones.
 

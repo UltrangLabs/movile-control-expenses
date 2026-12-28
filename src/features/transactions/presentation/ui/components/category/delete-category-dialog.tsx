@@ -19,6 +19,7 @@ export const DeleteCategoryDialog = (props: DeleteCategoryDialogProps): ReactEle
     const { executeMutation, isPending } = useDeleteCategory({ onSettled: handleClose });
 
     const isInUse = transactionCount > 0;
+    const limitNotice = category.monthlyLimit ? " También se quitará su máximo al mes." : "";
 
     const handleReplacementChange = (event: ChangeEvent<HTMLSelectElement>): void => setReplacementId(event.target.value);
     const handleDeleteConfirm = (): void => {
@@ -41,7 +42,7 @@ export const DeleteCategoryDialog = (props: DeleteCategoryDialogProps): ReactEle
         return (
             <ConfirmDialog
                 title="Eliminar categoría"
-                description={`Se eliminará "${category.name}". Esta acción no se puede deshacer.`}
+                description={`Se eliminará "${category.name}". Esta acción no se puede deshacer.${limitNotice}`}
                 confirmLabel="Eliminar"
                 isPending={isPending}
                 onClose={handleClose}
@@ -55,7 +56,7 @@ export const DeleteCategoryDialog = (props: DeleteCategoryDialogProps): ReactEle
     return (
         <ConfirmDialog
             title="Eliminar categoría"
-            description={`"${category.name}" tiene ${countLabel}. Elige a qué categoría pasarán antes de eliminarla.`}
+            description={`"${category.name}" tiene ${countLabel}. Elige a qué categoría pasarán antes de eliminarla.${limitNotice}`}
             confirmLabel="Eliminar"
             isPending={isPending}
             isConfirmDisabled={!replacementId}

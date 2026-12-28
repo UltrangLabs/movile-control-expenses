@@ -2,24 +2,29 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import type { MutationResult } from "src/shared/interfaces/tan-stack.interface";
 
-import type { BudgetEntity } from "src/features/transactions/core/domain/entities/budget.entity";
-
-import { ExecuteSaveBudgetUseCase } from "src/features/transactions/core/di/transaction.dependency";
+import {
+    ExecuteSaveBudgetUseCase,
+    ExecuteSaveCategoryLimitUseCase,
+} from "src/features/transactions/core/di/transaction.dependency";
 
 interface UseSaveBudgetProps {
+    /** When it is missing, the general budget is saved. */
+    readonly categoryId: string | undefined;
     readonly onSuccess: () => void;
 }
 
-export const useSaveBudget = ({ onSuccess }: UseSaveBudgetProps): MutationResult<BudgetEntity, Error, unknown> => {
+export const useSaveBudget = ({ categoryId, onSuccess }: UseSaveBudgetProps): MutationResult<unknown, Error, unknown> => {
     const queryClient = useQueryClient();
 
     const { mutate, isPending, isError, error } = useMutation({
         meta: { hasInlineError: true },
-        mutationFn: async (budgetAmount: unknown) => {
-            return await ExecuteSaveBudgetUseCase({ amount: budgetAmount });
+        mutationFn: async (amount: unknown): Promise<unknown> => {
+            return categoryId
+                ? await ExecuteSaveCategoryLimitUseCase(categoryId, { amount })
+                : await ExecuteSaveBudgetUseCase({ amount });
         },
-        onSuccess() {
-            queryClient.invalidateQueries({ queryKey: ["budget"] });
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({ queryKey: [categoryId ? "categories" : "budget"] });
             onSuccess();
         },
     });

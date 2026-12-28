@@ -36,12 +36,15 @@ vi.mock("src/features/backup/core/infrastructure/datasources/files/browser-backu
 const { ExecuteExportBackupUseCase, ExecuteReadBackupUseCase, ExecuteRestoreBackupUseCase } =
     await import("src/features/backup/core/di/backup.dependency");
 const { ExecuteCreateAccountUseCase } = await import("src/features/accounts/core/di/account.dependency");
-const { ExecuteCreateTransactionUseCase, ExecuteGetCategoriesUseCase, ExecuteSaveBudgetUseCase } =
+const { ExecuteGetCategoriesUseCase, ExecuteSaveBudgetUseCase, ExecuteSaveCategoryLimitUseCase } =
     await import("src/features/transactions/core/di/transaction.dependency");
+const { ExecuteCreateTransactionUseCase } = await import("src/features/transactions/core/di/register-transaction.dependency");
 
 const createAppData = async (): Promise<void> => {
     const account = await ExecuteCreateAccountUseCase({ name: "Visa", type: "card", icon: "💳", initialBalance: -20.5 });
     const [category] = await ExecuteGetCategoriesUseCase();
+    await ExecuteCreateAccountUseCase({ name: "Ahorros", type: "bank", icon: "🏦", initialBalance: 100 });
+    await ExecuteSaveCategoryLimitUseCase(category.id, { amount: 60.5 });
 
     await ExecuteSaveBudgetUseCase({ amount: 500 });
     await ExecuteCreateTransactionUseCase({
@@ -147,5 +150,15 @@ describe("backup", () => {
 
         expect(backup).not.toHaveProperty("script");
         expect({}).not.toHaveProperty("isAdmin");
+    });
+
+    it("restores backups made before the categories had a maximum", async () => {
+        await createAppData();
+        const content = JSON.parse(await exportContent());
+        const categories = content.categories.map((category: object) => ({ ...category, monthlyLimit: undefined }));
+
+        const backup = await ExecuteReadBackupUseCase(createFile(JSON.stringify({ ...content, categories })));
+
+        expect(backup.categories.every(({ monthlyLimit }) => monthlyLimit === null)).toBe(true);
     });
 });

@@ -4,7 +4,7 @@ import type { MutationResult } from "src/shared/interfaces/tan-stack.interface";
 
 import type { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
 
-import { ExecuteUpdateTransactionUseCase } from "src/features/transactions/core/di/transaction.dependency";
+import { ExecuteUpdateTransactionUseCase } from "src/features/transactions/core/di/register-transaction.dependency";
 
 interface UseUpdateTransactionProps {
     readonly onClose: () => void;

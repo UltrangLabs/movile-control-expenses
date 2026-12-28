@@ -5,6 +5,7 @@ import { getErrorMessage } from "src/shared/helpers/error-message.helper";
 import { TRANSACTION_TYPE } from "src/features/transactions/core/domain/enums/transaction.enum";
 
 import { TransactionFormContext } from "src/features/transactions/presentation/context/transaction-form.context";
+import { useExpenseNotices } from "src/features/transactions/presentation/hooks/logic/transaction/use-expense-notices.hook";
 import { useCreateTransaction } from "src/features/transactions/presentation/hooks/use-cases/transactions/create-transaction.hook";
 import { useUpdateTransaction } from "src/features/transactions/presentation/hooks/use-cases/transactions/update-transaction.hook";
 
@@ -29,8 +30,10 @@ export const useTransactionSubmit = (): UseTransactionSubmitReturn => {
     const updateMutation = useUpdateTransaction({ onClose });
     const { isPending, errorDetails } = transaction ? updateMutation : createMutation;
 
+    const { hasFunds } = useExpenseNotices();
+
     const amount = Number.parseFloat(state.amount);
-    const isSaveDisabled = isPending || !(amount > 0);
+    const isSaveDisabled = isPending || !(amount > 0) || !hasFunds;
     const isExpense = state.txType === TRANSACTION_TYPE.EXPENSE;
 
     const submitError = errorDetails ? getErrorMessage(errorDetails) : "";

@@ -14,4 +14,8 @@ export class BudgetRepositoryImpl implements BudgetRepository {
     public saveBudget(createBudgetDto: CreateBudgetDto): Promise<BudgetEntity> {
         return this.budgetDataSource.saveBudget(createBudgetDto);
     }
+
+    public deleteBudget(): Promise<void> {
+        return this.budgetDataSource.deleteBudget();
+    }
 }

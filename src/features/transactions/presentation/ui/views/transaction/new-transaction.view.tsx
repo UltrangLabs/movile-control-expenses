@@ -7,6 +7,7 @@ import { TransactionAmountDisplay } from "src/features/transactions/presentation
 import { TransactionCategorySelector } from "src/features/transactions/presentation/ui/components/transaction/new-form/transaction-category-selector";
 import { TransactionFormInputs } from "src/features/transactions/presentation/ui/components/transaction/new-form/transaction-form-inputs";
 import { TransactionHeader } from "src/features/transactions/presentation/ui/components/transaction/new-form/transaction-header";
+import { TransactionNotices } from "src/features/transactions/presentation/ui/components/transaction/new-form/transaction-notices";
 import { TransactionNumericKeypad } from "src/features/transactions/presentation/ui/components/transaction/new-form/transaction-numeric-keypad";
 import { TransactionSaveButton } from "src/features/transactions/presentation/ui/components/transaction/new-form/transaction-save-button";
 import { TransactionTypeToggle } from "src/features/transactions/presentation/ui/components/transaction/new-form/transaction-type-toggle";
@@ -33,6 +34,8 @@ export function NewTransactionView({ accounts, transaction, onClose: handleClose
                     <TransactionFormInputs />
 
                     <TransactionAmountDisplay />
+
+                    <TransactionNotices />
 
                     <TransactionNumericKeypad />
                 </div>

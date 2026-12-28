@@ -15,6 +15,7 @@ import { useTransactionPanel } from "src/features/transactions/presentation/hook
 import { useGetBudget } from "src/features/transactions/presentation/hooks/use-cases/budget/get-budget.hook";
 import { useGetTransactions } from "src/features/transactions/presentation/hooks/use-cases/transactions/get-transactions.hook";
 import { BudgetCard } from "src/features/transactions/presentation/ui/components/budget/budget-card";
+import { CategoryBudgetsLink } from "src/features/transactions/presentation/ui/components/budget/category-budgets-link";
 import { TransactionList } from "src/features/transactions/presentation/ui/components/transaction/transaction-list";
 import { TransactionPanel } from "src/features/transactions/presentation/ui/components/transaction/transaction-panel";
 
@@ -170,7 +171,9 @@ export function DashboardView() {
 
                 {/* Budget and accounts */}
                 <div className="flex flex-col gap-5">
-                    <BudgetCard budget={budget} totalSpent={totalSpent} />
+                    <BudgetCard budget={budget} totalSpent={totalSpent}>
+                        <CategoryBudgetsLink />
+                    </BudgetCard>
 
                     {/* Account quick list */}
                     <div className="rounded-2xl p-5" style={{ background: "#1a5862", border: "1px solid rgba(38,160,155,0.2)" }}>

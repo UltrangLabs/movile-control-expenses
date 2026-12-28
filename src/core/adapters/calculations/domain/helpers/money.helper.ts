@@ -1,6 +1,6 @@
 const CENTS_PER_UNIT = 100;
 
-const toCents = (amount: number): number => Math.round(amount * CENTS_PER_UNIT);
+export const toCents = (amount: number): number => Math.round(amount * CENTS_PER_UNIT);
 
 /** Adds whole cents, because adding decimals has errors: 0.1 + 0.2 is not 0.3. To subtract, use a negative amount. */
 export const sumAmounts = (amounts: number[]): number => {

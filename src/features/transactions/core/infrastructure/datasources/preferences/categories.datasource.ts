@@ -39,21 +39,20 @@ export class CategoryDataSourcePreferences implements CategoryDatasource {
     }
 
     public async updateCategory(id: string, categoryDto: SaveCategoryDto): Promise<CategoryEntity> {
-        return await runExclusiveWrite(async () => {
-            const categories = await this.readOrCreateCategories();
-            this.validateExistence(categories, id);
+        return await this.changeCategory(id, categoryDto);
+    }
 
-            const updatedCategory = new CategoryEntity({ id, ...categoryDto });
-            await this.saveCategories(categories.map((category) => (category.id === id ? updatedCategory : category)));
-
-            return updatedCategory;
-        });
+    public async changeMonthlyLimit(id: string, monthlyLimit: number | null): Promise<CategoryEntity> {
+        return await this.changeCategory(id, { monthlyLimit });
     }
 
     public async deleteCategory(id: string): Promise<void> {
         return await runExclusiveWrite(async () => {
             const categories = await this.readOrCreateCategories();
-            this.validateExistence(categories, id);
+
+            if (!categories.some((category) => category.id === id)) {
+                throw this.createNotFoundError();
+            }
 
             await this.saveCategories(categories.filter((category) => category.id !== id));
         });
@@ -67,6 +66,23 @@ export class CategoryDataSourcePreferences implements CategoryDatasource {
             const remainingCategories = categories.filter((category) => !orderedIds.includes(category.id));
 
             await this.saveCategories([...orderedCategories, ...remainingCategories]);
+        });
+    }
+
+    /** Keeps the data that is not in the changes. */
+    private async changeCategory(id: string, changes: Partial<CategoryEntity>): Promise<CategoryEntity> {
+        return await runExclusiveWrite(async () => {
+            const categories = await this.readOrCreateCategories();
+            const category = categories.find((savedCategory) => savedCategory.id === id);
+
+            if (!category) {
+                throw this.createNotFoundError();
+            }
+
+            const updatedCategory = new CategoryEntity({ ...category, ...changes });
+            await this.saveCategories(categories.map((item) => (item.id === id ? updatedCategory : item)));
+
+            return updatedCategory;
         });
     }
 
@@ -90,10 +106,8 @@ export class CategoryDataSourcePreferences implements CategoryDatasource {
         return defaultCategories;
     }
 
-    private validateExistence(categories: CategoryEntity[], id: string): void {
-        if (!categories.some((category) => category.id === id)) {
-            throw CustomError.notFound({ message: "La categoría ya no existe", path: "id" });
-        }
+    private createNotFoundError(): CustomError {
+        return CustomError.notFound({ message: "La categoría ya no existe", path: "id" });
     }
 
     private async saveCategories(categories: CategoryEntity[]): Promise<void> {

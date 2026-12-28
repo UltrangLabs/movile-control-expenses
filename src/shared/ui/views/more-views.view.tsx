@@ -24,7 +24,7 @@ export function MoreView() {
 
     const items: MoreItem[] = [
         { icon: "🏷️", label: "Categorías", desc: "Crea, ordena y personaliza tus categorías", path: APP_PATHS.CATEGORIES },
-        { icon: "🎯", label: "Presupuestos", desc: "Define límites de gasto por categoría" },
+        { icon: "🎯", label: "Presupuestos", desc: "Decide cuánto gastar al mes y mira tu avance", path: APP_PATHS.BUDGETS },
         { icon: "📊", label: "Reportes", desc: "Análisis detallado de tus finanzas", path: APP_PATHS.REPORTS },
         {
             icon: "💾",

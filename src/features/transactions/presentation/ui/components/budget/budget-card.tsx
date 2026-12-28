@@ -1,40 +1,33 @@
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 
-import { sumAmounts } from "src/core/adapters/calculations/di/calculations.dependencies";
 import { currencyFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 
 import { FormPanel } from "src/shared/ui/components/form-panel";
 import { ProgressRing } from "src/shared/ui/components/progress-ring";
 
+import { calculateBudgetProgress } from "src/features/transactions/core/domain/helpers/budget-progress.helper";
+
+import { BUDGET_STATUS_COLORS } from "src/features/transactions/presentation/constants/budget-status.constant";
+import { getBudgetMessage } from "src/features/transactions/presentation/helpers/budget-message.helper";
 import { useBudgetPanel } from "src/features/transactions/presentation/hooks/logic/budget/use-budget-panel.hook";
 import { BudgetForm } from "src/features/transactions/presentation/ui/components/budget/budget-form";
-
-const MAX_PERCENTAGE = 100;
-const RING_SIZE = 180;
 
 interface BudgetCardProps {
     readonly budget: number;
     readonly totalSpent: number;
+    /** Notices below the progress. */
+    readonly children?: ReactNode;
 }
 
-export const BudgetCard = ({ budget, totalSpent }: BudgetCardProps): ReactElement => {
+export const BudgetCard = ({ budget, totalSpent, children }: BudgetCardProps): ReactElement => {
     const { isPanelOpen, handlePanelOpen, handlePanelClose } = useBudgetPanel();
-
-    const hasBudget = budget > 0;
-    const remaining = sumAmounts([budget, -totalSpent]);
-    const percentage = hasBudget ? Math.min(MAX_PERCENTAGE, Math.round((totalSpent / budget) * MAX_PERCENTAGE)) : 0;
-
-    const rows = [
-        { label: "Presupuesto", amount: budget, className: "text-white" },
-        { label: "Gastado", amount: totalSpent, className: "text-danger" },
-        { label: "Restante", amount: remaining, className: remaining < 0 ? "text-danger" : "text-success" },
-    ];
+    const progress = budget > 0 ? calculateBudgetProgress(totalSpent, budget) : null;
 
     return (
         <section className="flex flex-col items-center gap-4 rounded-2xl border border-border bg-surface p-5">
             <div className="flex w-full items-center justify-between">
                 <h2 className="text-sm font-semibold text-white">Presupuesto Mensual</h2>
-                {hasBudget && (
+                {progress && (
                     <button
                         type="button"
                         onClick={handlePanelOpen}
@@ -46,16 +39,23 @@ export const BudgetCard = ({ budget, totalSpent }: BudgetCardProps): ReactElemen
                 )}
             </div>
 
-            {hasBudget ? (
+            {progress ? (
                 <>
-                    <ProgressRing percentage={percentage} size={RING_SIZE} />
-                    <dl className="w-full space-y-2 text-xs">
-                        {rows.map(({ label, amount, className }) => (
-                            <div key={label} className="flex justify-between">
-                                <dt className="text-foreground-muted">{label}</dt>
-                                <dd className={className}>{currencyFormatHelper(amount)}</dd>
-                            </div>
-                        ))}
+                    <ProgressRing
+                        percentage={progress.percentage}
+                        color={BUDGET_STATUS_COLORS[progress.status]}
+                        label={`${progress.percentage}% del presupuesto gastado`}
+                    />
+                    <p className="text-center text-sm font-semibold text-white">{getBudgetMessage(progress)}</p>
+                    <dl className="w-full space-y-2 text-sm">
+                        <div className="flex justify-between">
+                            <dt className="text-foreground-muted">Presupuesto</dt>
+                            <dd className="text-white">{currencyFormatHelper(budget)}</dd>
+                        </div>
+                        <div className="flex justify-between">
+                            <dt className="text-foreground-muted">Gastado</dt>
+                            <dd className="text-white">{currencyFormatHelper(totalSpent)}</dd>
+                        </div>
                     </dl>
                 </>
             ) : (
@@ -73,9 +73,11 @@ export const BudgetCard = ({ budget, totalSpent }: BudgetCardProps): ReactElemen
                 </>
             )}
 
+            {children}
+
             {isPanelOpen && (
                 <FormPanel label="Presupuesto mensual" onClose={handlePanelClose}>
-                    <BudgetForm currentBudget={budget} onClose={handlePanelClose} />
+                    <BudgetForm currentAmount={budget} onClose={handlePanelClose} />
                 </FormPanel>
             )}
         </section>

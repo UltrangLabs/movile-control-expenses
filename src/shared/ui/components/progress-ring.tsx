@@ -1,80 +1,32 @@
 import type { ReactElement } from "react";
 
 import { PROGRESS_RING, THEME_COLORS } from "src/shared/constants/theme.constant";
+import { getProgressShares } from "src/shared/helpers/progress-shares.helper";
 
 interface ProgressRingProps {
-    percentage: number;
-    size?: number;
-    strokeWidth?: number;
+    /** It can be above 100. The excess is shown in black. */
+    readonly percentage: number;
+    readonly color: string;
+    readonly label: string;
 }
 
-export const ProgressRing = (props: ProgressRingProps): ReactElement => {
-    const { percentage, size = PROGRESS_RING.defaultSize, strokeWidth = PROGRESS_RING.defaultStrokeWidth } = props;
-
-    const clampedPercentage = Math.min(PROGRESS_RING.maxPercentage, Math.max(PROGRESS_RING.minPercentage, percentage));
-
-    const radiusPromed = 2;
-    const radius = (size - strokeWidth) / radiusPromed;
-
-    const circumConstant = 2;
-    const circumference = circumConstant * Math.PI * radius;
-    const offset = circumference - (clampedPercentage / PROGRESS_RING.maxPercentage) * circumference;
-
-    // Color transitions: green → yellow → red
-    const ringColor =
-        clampedPercentage < PROGRESS_RING.thresholdWarning
-            ? THEME_COLORS.primaryLight
-            : clampedPercentage < PROGRESS_RING.thresholdDanger
-              ? THEME_COLORS.warning
-              : THEME_COLORS.danger;
-
-    const circuleX = 2;
-    const circuleY = 2;
+export const ProgressRing = ({ percentage, color, label }: ProgressRingProps): ReactElement => {
+    const { size, strokeWidth, center, radius } = PROGRESS_RING;
+    const { base, excess } = getProgressShares(percentage);
+    const circle = { cx: center, cy: center, r: radius, fill: "none", strokeWidth, pathLength: 1 };
 
     return (
-        <div
-            role="img"
-            aria-label={`${clampedPercentage}% del presupuesto gastado`}
-            className="relative flex items-center justify-center"
-            style={{ width: size, height: size }}
-        >
-            <svg
-                width={size}
-                height={size}
-                viewBox={`0 0 ${size} ${size}`}
-                style={{ transform: "rotate(-90deg)" }}
-                aria-hidden="true"
-            >
-                {/* Track */}
-                <circle
-                    cx={size / circuleX}
-                    cy={size / circuleY}
-                    r={radius}
-                    fill="none"
-                    stroke={THEME_COLORS.primaryHover}
-                    strokeWidth={strokeWidth}
-                />
-                {/* Progress */}
-                <circle
-                    cx={size / circuleX}
-                    cy={size / circuleY}
-                    r={radius}
-                    fill="none"
-                    stroke={ringColor}
-                    strokeWidth={strokeWidth}
-                    strokeLinecap="round"
-                    strokeDasharray={circumference}
-                    strokeDashoffset={offset}
-                    style={{ transition: "stroke-dashoffset 0.6s ease, stroke 0.4s ease" }}
-                />
+        <div role="img" aria-label={label} className="relative flex items-center justify-center">
+            <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden="true">
+                <circle {...circle} stroke={THEME_COLORS.primaryHover} />
+                <circle {...circle} stroke={color} strokeDasharray={`${base} 1`} />
+                {excess > 0 && (
+                    <circle {...circle} stroke={THEME_COLORS.black} strokeDasharray={`${excess} 1`} strokeDashoffset={-base} />
+                )}
             </svg>
-
-            {/* Center text */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-4xl font-bold text-white leading-none">{Math.round(clampedPercentage)}%</span>
-                <span className="text-xs mt-1 font-medium" style={{ color: THEME_COLORS.muted }}>
-                    Gastado
-                </span>
+            <div aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-4xl font-bold leading-none text-white">{percentage}%</span>
+                <span className="mt-1 text-xs font-medium text-foreground-muted">Gastado</span>
             </div>
         </div>
     );

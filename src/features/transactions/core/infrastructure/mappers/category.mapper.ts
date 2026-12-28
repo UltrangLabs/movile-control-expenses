@@ -10,7 +10,7 @@ export interface CategoryMapper {
 
 export class CategoryMapperImpl implements CategoryMapper {
     public toEntity(rawObject: unknown): CategoryEntity {
-        const { id, name, icon, color } = rawObject as Record<string, unknown>;
+        const { id, name, icon, color, monthlyLimit } = rawObject as Record<string, unknown>;
 
         if (!id || typeof id !== "string")
             throw CustomError.badRequest({
@@ -34,6 +34,8 @@ export class CategoryMapperImpl implements CategoryMapper {
             // An icon outside the catalog must not prevent the app from opening
             icon: Object.values(CATEGORY_ICON).find((knownIcon) => knownIcon === icon) ?? CATEGORY_ICON.OTHER,
             color,
+            // Without a valid maximum the category still works
+            monthlyLimit: typeof monthlyLimit === "number" && monthlyLimit > 0 ? monthlyLimit : null,
         });
     }
 

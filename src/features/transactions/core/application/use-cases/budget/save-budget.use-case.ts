@@ -9,9 +9,9 @@ export class SaveBudgetUseCase {
         private readonly budgetDtoFactory: BudgetDtoFactory,
     ) {}
 
-    public execute(rawData: unknown): Promise<BudgetEntity> {
+    public async execute(rawData: unknown): Promise<BudgetEntity> {
         const dto = this.budgetDtoFactory.createCreateBudgetDto(rawData);
 
-        return this.budgetRepository.saveBudget(dto);
+        return await this.budgetRepository.saveBudget(dto);
     }
 }

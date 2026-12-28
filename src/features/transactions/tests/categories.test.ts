@@ -13,19 +13,19 @@ vi.mock("@capacitor/preferences", () => ({
 
 const {
     ExecuteCreateCategoryUseCase,
-    ExecuteCreateTransactionUseCase,
     ExecuteDeleteCategoryUseCase,
     ExecuteGetCategoriesUseCase,
     ExecuteGetTransactionsUseCase,
     ExecuteReorderCategoriesUseCase,
     ExecuteUpdateCategoryUseCase,
 } = await import("src/features/transactions/core/di/transaction.dependency");
+const { ExecuteCreateTransactionUseCase } = await import("src/features/transactions/core/di/register-transaction.dependency");
 
 const CATEGORY = { name: "Mascotas", icon: "pets", color: "#22c55e" };
 
 const createTransaction = async (categoryId: string): Promise<void> => {
     await ExecuteCreateTransactionUseCase({
-        type: "expense",
+        type: "income",
         amount: 10,
         categoryId,
         description: "",

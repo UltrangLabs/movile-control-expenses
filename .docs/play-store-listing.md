@@ -102,6 +102,6 @@ Las capturas deben usar datos de ejemplo, nunca finanzas reales.
 - [x] Acceso a la política dentro de la app: al abrirla por primera vez y en "Más".
 - [ ] Revisión legal de los textos de `src/features/legal/presentation/documents`, incluida la ley aplicable, que no está indicada.
 - [ ] Actualizar la fecha de esos textos el día de la publicación.
-- [ ] Ocultar o terminar las opciones de "Más" que no hacen nada: Notificaciones, Configuración y Ayuda. También la campana.
+- [ ] Ocultar o terminar las opciones de "Más" que no hacen nada: Configuración y Ayuda.
 - [ ] Confirmar el identificador `com.zerostack.pocketcap`: no se puede cambiar después de publicar.
 - [ ] Si la cuenta de Play es personal y se creó después del 13 de noviembre de 2023: prueba cerrada con al menos 12 personas durante 14 días seguidos.

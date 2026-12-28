@@ -15,6 +15,7 @@ import { useAccountPanel } from "src/features/accounts/presentation/hooks/logic/
 import { useGetAccounts } from "src/features/accounts/presentation/hooks/use-cases/accounts/get-accounts.hook";
 import { useCheckTermsAccepted } from "src/features/legal/presentation/hooks/use-cases/terms/check-terms-accepted.hook";
 import { TermsGate } from "src/features/legal/presentation/ui/components/legal/terms-gate";
+import { NotificationsDialog } from "src/features/notifications/presentation/ui/components/notifications/notifications-dialog";
 import { useGetBudget } from "src/features/transactions/presentation/hooks/use-cases/budget/get-budget.hook";
 import { useGetTransactions } from "src/features/transactions/presentation/hooks/use-cases/transactions/get-transactions.hook";
 
@@ -50,6 +51,7 @@ export const AppLayout = (): ReactElement => {
     return (
         <div className="flex h-screen overflow-hidden bg-background">
             <NotificationToast />
+            <NotificationsDialog />
             {!isTermsAccepted && <TermsGate />}
 
             {/* ── Persistent left sidebar on md+ ── */}

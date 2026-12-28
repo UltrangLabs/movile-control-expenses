@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Bell, Plus, Wallet } from "lucide-react";
+import { Plus, Wallet } from "lucide-react";
 
 import { currencyFormatHelper, monthFormatHelper } from "src/core/adapters/format/di/format.dependencies";
 import { APP_ROUTES, checkIsActiveRoute } from "src/core/common/presentation/routes/routes";
@@ -8,6 +8,7 @@ import { APP_ROUTES, checkIsActiveRoute } from "src/core/common/presentation/rou
 import { ICON_SIZES, THEME_BORDERS, THEME_COLORS, THEME_GRADIENTS, THEME_SHADOWS } from "src/shared/constants/theme.constant";
 
 import { useAccountBalances } from "src/features/accounts/presentation/hooks/logic/accounts/use-account-balances.hook";
+import { NotificationBell } from "src/features/notifications/presentation/ui/components/notifications/notification-bell";
 import { useTransactionPanel } from "src/features/transactions/presentation/hooks/logic/transaction/use-transaction-panel.hook";
 
 export const SideNav = (): ReactElement => {
@@ -103,12 +104,7 @@ export const SideNav = (): ReactElement => {
                 className="flex items-center justify-between px-5 py-4 flex-shrink-0"
                 style={{ borderTop: `1px solid ${THEME_BORDERS.light}` }}
             >
-                <button
-                    aria-label="Notificaciones"
-                    className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
-                >
-                    <Bell size={ICON_SIZES.medium} color={THEME_COLORS.muted} />
-                </button>
+                <NotificationBell />
                 <div className="flex flex-col items-end">
                     <span className="text-xs font-medium text-white">Mi cuenta</span>
                     <span className="text-[10px]" style={{ color: THEME_COLORS.muted }}>

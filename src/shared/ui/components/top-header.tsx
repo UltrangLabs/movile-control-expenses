@@ -1,7 +1,9 @@
 import type { ReactElement } from "react";
-import { Bell, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 
 import { ICON_SIZES, THEME_COLORS } from "src/shared/constants/theme.constant";
+
+import { NotificationBell } from "src/features/notifications/presentation/ui/components/notifications/notification-bell";
 
 interface TopHeaderProps {
     onMenuOpen: () => void;
@@ -22,12 +24,7 @@ export const TopHeader = (props: TopHeaderProps): ReactElement => {
 
             <h1 className="text-lg font-bold tracking-wide text-white">PocketCap</h1>
 
-            <button
-                aria-label="Notificaciones"
-                className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
-            >
-                <Bell size={ICON_SIZES.extraLarge} color={THEME_COLORS.foregroundSecondary} />
-            </button>
+            <NotificationBell />
         </header>
     );
 };

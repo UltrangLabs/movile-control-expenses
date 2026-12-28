@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { APP_PATHS } from "src/core/common/presentation/routes/routes";
 
 import { LegalDialog } from "src/features/legal/presentation/ui/components/legal/legal-dialog";
+import { useNotificationsPanel } from "src/features/notifications/presentation/hooks/logic/notifications/use-notifications-panel.hook";
 
 interface MoreItem {
     readonly icon: string;
@@ -17,6 +18,7 @@ interface MoreItem {
 
 export function MoreView() {
     const navigate = useNavigate();
+    const { handlePanelOpen: handleNotificationsOpen } = useNotificationsPanel();
     const [isLegalOpen, setIsLegalOpen] = useState(false);
 
     const handleLegalOpen = (): void => setIsLegalOpen(true);
@@ -32,7 +34,7 @@ export function MoreView() {
             desc: "Guarda tus datos en un archivo o recupéralos",
             path: APP_PATHS.BACKUP,
         },
-        { icon: "🔔", label: "Notificaciones", desc: "Alertas y recordatorios" },
+        { icon: "🔔", label: "Notificaciones", desc: "Avisos sobre tus presupuestos", onSelect: handleNotificationsOpen },
         { icon: "🔒", label: "Seguridad", desc: "Verifica tu identidad al abrir la app", path: APP_PATHS.SECURITY },
         { icon: "⚙️", label: "Configuración", desc: "Moneda, idioma y preferencias" },
         { icon: "❓", label: "Ayuda", desc: "Centro de soporte y tutoriales" },

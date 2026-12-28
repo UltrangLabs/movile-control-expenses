@@ -16,6 +16,15 @@ Reglas del presupuesto mensual, del máximo por categoría y del dinero disponib
 - **Pasarse del presupuesto o de un máximo se permite.** Solo avisa.
 - **No se puede gastar más que el Patrimonio Total.** Una cuenta puede quedar en negativo mientras las demás cubran el gasto. El total puede llegar a $0.00, pero no bajar de ahí por un gasto.
 
+## Notificaciones
+
+La campana muestra los presupuestos y máximos del mes que están cerca o superados, del más reciente al más antiguo. El código está en `src/features/notifications`.
+
+- Se calculan con los datos: si el gasto se corrige o se borra, el aviso desaparece.
+- La fecha es la del gasto que lo causó.
+- Un aviso leído vuelve a ser nuevo si cambia de estado, de máximo o de mes.
+- Solo se guarda cuáles se leyeron, en el dispositivo y fuera del respaldo.
+
 ## Casos límite
 
 | Caso                                              | Qué ocurre                                                                 |

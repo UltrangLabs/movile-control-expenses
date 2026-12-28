@@ -4,6 +4,7 @@ import { RootLayout } from "src/core/common/presentation/layouts/root.layout";
 import { APP_PATHS } from "src/core/common/presentation/routes/routes";
 
 import { DashboardView } from "src/shared/ui/views/dashboard.view";
+import { ErrorView } from "src/shared/ui/views/error.view";
 import { MoreView } from "src/shared/ui/views/more-views.view";
 
 import { AccountsView } from "src/features/accounts/presentation/ui/views/accounts.view";
@@ -20,6 +21,7 @@ export const router = createBrowserRouter([
     {
         path: APP_PATHS.HOME,
         element: <RootLayout />,
+        errorElement: <ErrorView />,
         children: [
             { index: true, element: <DashboardView /> },
             { path: APP_PATHS.TRANSACTIONS, element: <ExpensesView /> },

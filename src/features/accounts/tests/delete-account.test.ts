@@ -16,7 +16,7 @@ describe("DeleteAccountUseCase", () => {
         const repository = createRepository();
         const useCase = new DeleteAccountUseCase(repository, async () => true);
 
-        await expect(useCase.execute("1")).rejects.toThrow("No puedes eliminar una cuenta con transacciones");
+        await expect(useCase.execute("1")).rejects.toThrow("Esta cuenta tiene transacciones");
         expect(repository.deleteAccount).not.toHaveBeenCalled();
     });
 

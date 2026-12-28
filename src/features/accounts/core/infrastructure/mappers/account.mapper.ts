@@ -1,3 +1,4 @@
+import { ERROR_MESSAGES } from "src/core/errors/domain/constants/error-messages.constant";
 import { CustomError } from "src/core/errors/domain/entities/custom-error.error";
 
 import { AccountEntity } from "src/features/accounts/core/domain/entities/account.entity";
@@ -42,6 +43,6 @@ export class AccountMapperImpl implements AccountMapper {
     }
 
     private createInvalidFieldError(path: string): CustomError {
-        return CustomError.badRequest({ payload: [{ message: "Hay una cuenta con datos dañados", path }], path });
+        return CustomError.badRequest({ payload: [{ message: ERROR_MESSAGES.DAMAGED_DATA, path }], path });
     }
 }

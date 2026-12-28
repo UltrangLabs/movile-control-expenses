@@ -13,7 +13,10 @@ export class DeleteAccountUseCase {
         const isInUse = await this.checkIsAccountInUse(id);
 
         if (isInUse) {
-            throw CustomError.conflict({ message: "No puedes eliminar una cuenta con transacciones", path: "id" });
+            throw CustomError.conflict({
+                message: "Esta cuenta tiene transacciones. Elimínalas o cámbialas de cuenta primero.",
+                path: "id",
+            });
         }
 
         await this.repository.deleteAccount(id);

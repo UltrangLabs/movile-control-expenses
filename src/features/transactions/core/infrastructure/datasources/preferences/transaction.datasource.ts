@@ -58,36 +58,29 @@ export class TransactionDataSourcePreferences implements TransactionDataSource {
 
     public async saveTransaction(transaction: TransactionEntity): Promise<void> {
         return await runExclusiveWrite(async () => {
-            try {
-                const transactions = await this.getTransactions();
-                const index = transactions.findIndex((t) => t.id === transaction.id);
+            const transactions = await this.getTransactions();
+            const index = transactions.findIndex((t) => t.id === transaction.id);
 
-                const newTransaction = new TransactionEntity({
-                    id: transaction.id,
-                    type: transaction.type,
-                    amount: transaction.amount,
-                    categoryId: transaction.categoryId,
-                    description: transaction.description,
-                    accountId: transaction.accountId,
-                    date: transaction.date,
-                });
+            const newTransaction = new TransactionEntity({
+                id: transaction.id,
+                type: transaction.type,
+                amount: transaction.amount,
+                categoryId: transaction.categoryId,
+                description: transaction.description,
+                accountId: transaction.accountId,
+                date: transaction.date,
+            });
 
-                if (index !== -1) {
-                    transactions[index] = newTransaction;
-                } else {
-                    transactions.push(newTransaction);
-                }
-
-                await Preferences.set({
-                    key: this.storageKey,
-                    value: JSON.stringify(transactions),
-                });
-            } catch {
-                throw CustomError.internalServer({
-                    message: "No se pudo guardar la transacción",
-                    path: "saveTransaction",
-                });
+            if (index !== -1) {
+                transactions[index] = newTransaction;
+            } else {
+                transactions.push(newTransaction);
             }
+
+            await Preferences.set({
+                key: this.storageKey,
+                value: JSON.stringify(transactions),
+            });
         });
     }
 

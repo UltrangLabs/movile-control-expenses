@@ -4,7 +4,7 @@ import { AesBackupCipherAdapter } from "src/features/backup/core/infrastructure/
 
 const { storage, failure, files } = vi.hoisted(() => ({
     storage: new Map<string, string>(),
-    failure: { key: "" },
+    failure: { key: "", isPermanent: false },
     files: new Map<string, string>(),
 }));
 
@@ -13,7 +13,7 @@ vi.mock("@capacitor/preferences", () => ({
         get: async ({ key }: { key: string }): Promise<{ value: string | null }> => ({ value: storage.get(key) ?? null }),
         set: async ({ key, value }: { key: string; value: string }): Promise<void> => {
             if (key === failure.key) {
-                failure.key = "";
+                failure.key = failure.isPermanent ? key : "";
                 throw new Error("Storage is full");
             }
 
@@ -74,6 +74,7 @@ describe("backup", () => {
         storage.clear();
         files.clear();
         failure.key = "";
+        failure.isPermanent = false;
     });
 
     it("leaves the data as it was when the backup was created", async () => {
@@ -219,5 +220,13 @@ describe("backup", () => {
         const content = "ñ€😀".repeat(500_000);
 
         expect((await cipher.decrypt(await cipher.encrypt(content))) === content).toBe(true);
+    });
+
+    it("does not say that nothing changed when the previous data cannot be recovered", async () => {
+        await createAppData();
+        const backup = await ExecuteReadBackupUseCase(createFile(await exportFile()));
+        Object.assign(failure, { key: "transactions", isPermanent: true });
+
+        await expect(ExecuteRestoreBackupUseCase(backup)).rejects.toThrow("algunos datos pueden haber cambiado");
     });
 });

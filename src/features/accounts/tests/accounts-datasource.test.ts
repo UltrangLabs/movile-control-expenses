@@ -51,7 +51,7 @@ describe("AccountDataSourcePreferences", () => {
     it("rejects stored accounts without a valid type", async () => {
         storage.set("accounts", JSON.stringify([{ id: "1", name: "Efectivo", icon: "💵", initialBalance: 5 }]));
 
-        await expect(createDatasource().getAccounts()).rejects.toThrow("Hay una cuenta con datos dañados");
+        await expect(createDatasource().getAccounts()).rejects.toThrow("Algunos de tus datos están dañados");
     });
 
     it("does not restore the default accounts after deleting them all", async () => {

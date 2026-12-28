@@ -14,7 +14,7 @@ export class SaveCurrencyUseCase {
     public async execute(code: unknown): Promise<void> {
         if (!checkIsCurrencyCode(code)) {
             throw CustomError.badRequest({
-                payload: [{ message: "La moneda no es válida", path: "currency" }],
+                payload: [{ message: "Elige una moneda de la lista", path: "currency" }],
                 path: "currency",
             });
         }

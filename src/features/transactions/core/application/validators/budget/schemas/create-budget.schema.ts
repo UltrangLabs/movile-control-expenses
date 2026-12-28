@@ -4,7 +4,7 @@ import { checkIsWholeCents } from "src/core/adapters/calculations/domain/helpers
 
 export const CreateBudgeValidatetSchema = z.object({
     amount: z
-        .number({ message: "El monto no es válido" })
-        .positive("El presupuesto debe ser mayor que cero")
+        .number({ message: "Escribe un monto válido" })
+        .positive("El monto debe ser mayor que cero")
         .refine(checkIsWholeCents, "Usa como máximo 2 decimales"),
 });

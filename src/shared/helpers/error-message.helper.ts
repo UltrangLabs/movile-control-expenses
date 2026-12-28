@@ -1,11 +1,11 @@
+import { ERROR_MESSAGES } from "src/core/errors/domain/constants/error-messages.constant";
 import { CustomError } from "src/core/errors/domain/entities/custom-error.error";
 
-const DEFAULT_ERROR_MESSAGE = "Ocurrió un error inesperado";
-
-export const getErrorMessage = (error: unknown): string => {
+/** The only way for an error to reach the screen. Errors that are not ours are replaced by the fallback. */
+export const getErrorMessage = (error: unknown, fallback: string = ERROR_MESSAGES.UNEXPECTED): string => {
     if (!(error instanceof CustomError)) {
-        return DEFAULT_ERROR_MESSAGE;
+        return fallback;
     }
 
-    return error.errors[0]?.message ?? DEFAULT_ERROR_MESSAGE;
+    return error.errors[0]?.message || fallback;
 };

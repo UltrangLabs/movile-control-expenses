@@ -38,7 +38,7 @@ describe("currency", () => {
     });
 
     it("rejects unknown currencies and asks again if the saved one is damaged", async () => {
-        await expect(ExecuteSaveCurrencyUseCase("XXX")).rejects.toThrow("La moneda no es válida");
+        await expect(ExecuteSaveCurrencyUseCase("XXX")).rejects.toThrow("Elige una moneda de la lista");
         storage.set("currency", "XXX");
 
         expect(await ExecuteGetCurrencyUseCase()).toBeNull();

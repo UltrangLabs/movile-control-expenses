@@ -1,3 +1,4 @@
+import { ERROR_MESSAGES } from "src/core/errors/domain/constants/error-messages.constant";
 import { CustomError } from "src/core/errors/domain/entities/custom-error.error";
 
 import { TransactionEntity } from "src/features/transactions/core/domain/entities/transaction.entity";
@@ -12,7 +13,7 @@ export class TransactionMapperImpl implements TransactionMapper {
     public toEntity(rawObject: Record<string, unknown>): TransactionEntity {
         if (typeof rawObject?.accountId !== "string" || !rawObject.accountId) {
             throw CustomError.badRequest({
-                payload: [{ message: "Hay una transacción sin cuenta", path: "accountId" }],
+                payload: [{ message: ERROR_MESSAGES.DAMAGED_DATA, path: "accountId" }],
                 path: "accountId",
             });
         }
@@ -22,7 +23,7 @@ export class TransactionMapperImpl implements TransactionMapper {
         // An invalid date would be lost when the list is saved again
         if (Number.isNaN(date.getTime())) {
             throw CustomError.badRequest({
-                payload: [{ message: "Hay una transacción con la fecha dañada", path: "date" }],
+                payload: [{ message: ERROR_MESSAGES.DAMAGED_DATA, path: "date" }],
                 path: "date",
             });
         }

@@ -1,6 +1,6 @@
 interface Environments {
-    /** Encrypts the backups. With another value, the backups created before cannot be read. */
     readonly seedWord: string;
+    readonly isDevelopment: boolean;
 }
 
 const readVariable = (name: string): string => {
@@ -13,7 +13,7 @@ const readVariable = (name: string): string => {
     return value;
 };
 
-/** The only place that reads the environment. The app does not start if a variable is missing. */
 export const envs: Environments = {
     seedWord: readVariable("VITE_SEED_WORD"),
+    isDevelopment: import.meta.env.DEV,
 };

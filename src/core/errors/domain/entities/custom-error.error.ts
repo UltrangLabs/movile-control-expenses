@@ -1,3 +1,4 @@
+import { ERROR_MESSAGES } from "src/core/errors/domain/constants/error-messages.constant";
 import { ErrorCodes } from "src/core/errors/domain/enums/error-enums.error";
 import type { FormattedErrorResponse } from "src/core/errors/domain/interfaces/format-error-response.interface";
 
@@ -7,7 +8,8 @@ interface PropsBadRequest {
 }
 
 interface Props {
-    message?: string;
+    /** Shown to the user: say what happened and what to do, without technical details. */
+    message: string;
     path: string;
 }
 
@@ -16,7 +18,7 @@ export class CustomError extends Error {
     public readonly errors: Array<FormattedErrorResponse>;
 
     private constructor(statusCode: number, errors: Array<FormattedErrorResponse>) {
-        const defaultMessage = errors.length > 0 ? errors[0].message : "An unexpected error occurred";
+        const defaultMessage = errors[0]?.message ?? ERROR_MESSAGES.UNEXPECTED;
 
         super(defaultMessage);
 
@@ -27,36 +29,30 @@ export class CustomError extends Error {
     }
 
     public static badRequest(props: PropsBadRequest): CustomError {
-        const { payload, path } = props;
-        const formattedErrors = typeof payload === "string" ? [{ message: payload, path }] : payload;
-
-        return new CustomError(ErrorCodes.BAD_REQUEST, formattedErrors);
+        return new CustomError(ErrorCodes.BAD_REQUEST, props.payload);
     }
 
-    public static unauthorized({ message = "No autorizado", path }: Props): CustomError {
+    public static unauthorized({ message, path }: Props): CustomError {
         return new CustomError(ErrorCodes.UNAUTHORIZED, [{ message, path }]);
     }
 
-    public static forbidden({ message = "No autorizado", path }: Props): CustomError {
+    public static forbidden({ message, path }: Props): CustomError {
         return new CustomError(ErrorCodes.FORBIDDEN, [{ message, path }]);
     }
 
-    public static notFound({ message = "No encontrado", path }: Props): CustomError {
+    public static notFound({ message, path }: Props): CustomError {
         return new CustomError(ErrorCodes.NOT_FOUND, [{ message, path }]);
     }
 
-    public static conflict({ message = "Conflicto", path }: Props): CustomError {
+    public static conflict({ message, path }: Props): CustomError {
         return new CustomError(ErrorCodes.CONFLICT, [{ message, path }]);
     }
 
-    public static internalServer({ message = "Error interno del servidor", path = "desconocido" }: Props): CustomError {
+    public static internalServer({ message, path }: Props): CustomError {
         return new CustomError(ErrorCodes.INTERNAL_SERVER, [{ message, path }]);
     }
 
-    public static serviceUnavailable({
-        message = "Servicio no disponible temporalmente",
-        path = "desconocido",
-    }: Props): CustomError {
+    public static serviceUnavailable({ message, path }: Props): CustomError {
         return new CustomError(ErrorCodes.SERVICE_UNAVAILABLE, [{ message, path }]);
     }
 }

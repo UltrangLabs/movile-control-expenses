@@ -1,5 +1,6 @@
 import { Preferences } from "@capacitor/preferences";
 
+import { ERROR_MESSAGES } from "src/core/errors/domain/constants/error-messages.constant";
 import { CustomError } from "src/core/errors/domain/entities/custom-error.error";
 
 import { STORAGE_KEYS } from "src/core/common/infrastructure/constants/storage-keys.constant";
@@ -69,11 +70,20 @@ export class BackupDataSourcePreferences implements BackupDatasource {
             try {
                 await this.writeValues(values);
             } catch {
-                await this.writeValues(previousValues);
+                await this.recoverValues(previousValues);
 
                 throw CustomError.internalServer({ message: errorMessage, path: "replaceValues" });
             }
         });
+    }
+
+    /** If this also fails, saying that nothing changed would be false. */
+    private async recoverValues(values: StoredValue[]): Promise<void> {
+        try {
+            await this.writeValues(values);
+        } catch {
+            throw CustomError.internalServer({ message: ERROR_MESSAGES.INCOMPLETE_CHANGE, path: "recoverValues" });
+        }
     }
 
     private async readStoredValues(): Promise<StoredValue[]> {

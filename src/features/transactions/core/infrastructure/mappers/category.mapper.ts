@@ -1,3 +1,4 @@
+import { ERROR_MESSAGES } from "src/core/errors/domain/constants/error-messages.constant";
 import { CustomError } from "src/core/errors/domain/entities/custom-error.error";
 
 import { CategoryEntity } from "src/features/transactions/core/domain/entities/category.entity";
@@ -14,17 +15,17 @@ export class CategoryMapperImpl implements CategoryMapper {
 
         if (!id || typeof id !== "string")
             throw CustomError.badRequest({
-                payload: [{ message: "Hay una categoría con datos dañados", path: "id" }],
+                payload: [{ message: ERROR_MESSAGES.DAMAGED_DATA, path: "id" }],
                 path: "id",
             });
         if (!name || typeof name !== "string")
             throw CustomError.badRequest({
-                payload: [{ message: "Hay una categoría con datos dañados", path: "name" }],
+                payload: [{ message: ERROR_MESSAGES.DAMAGED_DATA, path: "name" }],
                 path: "name",
             });
         if (!color || typeof color !== "string")
             throw CustomError.badRequest({
-                payload: [{ message: "Hay una categoría con datos dañados", path: "color" }],
+                payload: [{ message: ERROR_MESSAGES.DAMAGED_DATA, path: "color" }],
                 path: "color",
             });
 
@@ -43,7 +44,7 @@ export class CategoryMapperImpl implements CategoryMapper {
         // An empty list would be saved over the damaged data with the next change
         if (!Array.isArray(rawArray))
             throw CustomError.badRequest({
-                payload: [{ message: "Las categorías guardadas están dañadas", path: "categories" }],
+                payload: [{ message: ERROR_MESSAGES.DAMAGED_DATA, path: "categories" }],
                 path: "categories",
             });
 

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android crops the splash icon to a circle of 2/3 of its size. The inset makes the image fill that circle -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/splash_wallet"
+    android:inset="16.7%" />
